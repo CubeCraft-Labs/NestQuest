@@ -23,6 +23,7 @@ def test_inputs_and_reconciliation_triggers() -> None:
         "weekday_cutoff",
         "weekend_cutoff",
     }
+    assert inputs["present_sensor"]["default"] == []
     assert inputs["weekday_cutoff"]["default"] == "18:25:00"
     assert inputs["weekend_cutoff"]["default"] == "14:00:00"
     assert inputs["remaining_sensor"]["selector"]["entity"]["filter"] == [
@@ -63,7 +64,8 @@ def test_inputs_and_reconciliation_triggers() -> None:
         for trigger in triggers
     )
     assert any(
-        trigger.get("entity_id") == BlueprintInput("present_sensor")
+        trigger["trigger"] == "state"
+        and trigger.get("entity_id") == BlueprintInput("present_sensor")
         for trigger in triggers
     )
     assert any(
@@ -83,6 +85,8 @@ def test_inputs_and_reconciliation_triggers() -> None:
         (datetime(2026, 10, 19, 19, 0), "unknown", "on", True),
         (datetime(2026, 10, 19, 19, 0), "2", "off", False),  # On travels
         (datetime(2026, 10, 19, 19, 0), "2", "unavailable", False),
+        (datetime(2026, 10, 19, 19, 0), "2", "unknown", False),
+        (datetime(2026, 10, 19, 19, 0), "2", None, False),  # legacy configuration
         (datetime(2026, 10, 17, 13, 59), "1", "on", False),  # Saturday
         (datetime(2026, 10, 17, 14, 0), "1", "on", True),
         (datetime(2026, 10, 18, 14, 0), "0", "on", False),  # Sunday
@@ -90,16 +94,25 @@ def test_inputs_and_reconciliation_triggers() -> None:
     ],
 )
 def test_access_decision(
-    when: datetime, remaining: str, presence: str, should_block: bool
+    when: datetime, remaining: str, presence: str | None, should_block: bool
 ) -> None:
-    decision = _blueprint()["actions"][0]["variables"]["should_block"]
+    bp = _blueprint()
+    remaining_entity_id = "sensor.selected_child"
+    presence_entity_id = "binary_sensor.selected_child_present_today"
+    entity_states = {remaining_entity_id: remaining}
+    if presence is None:
+        present_sensor = bp["blueprint"]["input"]["present_sensor"]["default"]
+    else:
+        entity_states[presence_entity_id] = presence
+        present_sensor = presence_entity_id
+    decision = bp["actions"][0]["variables"]["should_block"]
     actual = render(
         decision,
         now=lambda: when,
-        states=lambda entity_id: remaining,
-        is_state=lambda entity_id, state: presence == state,
-        remaining_sensor="sensor.selected_child",
-        present_sensor="binary_sensor.selected_child_present_today",
+        states=entity_states.get,
+        is_state=lambda entity_id, state: entity_states.get(entity_id) == state,
+        remaining_sensor=remaining_entity_id,
+        present_sensor=present_sensor,
         weekday_cutoff="18:25:00",
         weekend_cutoff="14:00:00",
     ).strip()
