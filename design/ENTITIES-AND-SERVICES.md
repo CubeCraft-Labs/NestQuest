@@ -28,11 +28,12 @@ pattern, from that pattern's anchor date (never ISO week numbers or parity); `0`
 child has a pattern.
 
 Per-instance data is too granular for entity state. The cards read the day's instance list
-from an attribute payload on the per-child sensor (or a websocket command —
-implementer's call), shaped:
+from the attributes of `sensor.nestquest_<child>_quests_due_today`. The `today` attribute
+is the NestQuest calendar date (ISO `YYYY-MM-DD`) from the same snapshot as `instances`.
 
 ```json
 {
+  "today": "2026-12-06",
   "instances": [
     { "id": 4821, "definition_id": 12, "child_id": 3, "title": "Fill bird feeder",
       "icon": "lucide:bird", "window": "afternoon", "due_time": "17:00",
@@ -43,6 +44,10 @@ implementer's call), shaped:
 
 `state` ∈ `open` | `completed`. Missed instances are **omitted** from panel payloads
 (decision 5) and included in admin payloads.
+
+`sensor.nestquest_household_quests_due_today` also publishes the NestQuest date in
+`today` from the same snapshot as `child_roster` and `timezone`, even when the
+roster is empty.
 
 ## 2. Services the cards call
 

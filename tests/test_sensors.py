@@ -224,6 +224,7 @@ async def test_due_today_attributes_carry_the_panel_payload(
         "child_id",
         "child_name",
         "present",
+        "today",
     }
     assert attributes["child_id"] == ADA
     assert attributes["child_name"] == "Ada"
@@ -260,6 +261,32 @@ async def test_due_today_attributes_carry_the_panel_payload(
     assert bo_instance["state"] == "open"
     assert bo_instance["completed_at"] is None
     assert bo_instance["on_time"] is None
+
+
+async def test_due_sensor_today_matches_the_instance_snapshot(
+    hass, make_entry
+) -> None:
+    first_day = _payload([_child(ADA, "Ada", [_instance(7, ADA)])])
+    first_day["today_iso"] = "2026-12-06"
+    next_day = _payload([_child(ADA, "Ada", [_instance(27, ADA)])])
+    next_day["today_iso"] = "2026-12-07"
+    child_removed = dict(next_day, children=[])
+    _entry, coordinator, _client = await _setup_entry(
+        hass, make_entry, first_day, next_day, child_removed
+    )
+    due_entity = _sensor(hass, ADA, "quests_due_today")
+
+    attributes = due_entity.extra_state_attributes
+    assert attributes["today"] == "2026-12-06"
+    assert [instance["id"] for instance in attributes["instances"]] == [7]
+
+    await coordinator.async_refresh()
+    attributes = due_entity.extra_state_attributes
+    assert attributes["today"] == "2026-12-07"
+    assert [instance["id"] for instance in attributes["instances"]] == [27]
+
+    await coordinator.async_refresh()
+    assert due_entity.extra_state_attributes is None
 
 
 async def test_due_today_payload_omits_missed_admin_equals_panel(
@@ -639,19 +666,36 @@ async def test_duplicate_display_names_get_registry_suffix_slugs(
     ]
 
 
-async def test_empty_household_publishes_an_empty_roster(
+async def test_household_due_sensor_today_matches_the_roster_snapshot(
     hass, make_entry
 ) -> None:
-    """An empty household is a valid 0: the roster is an empty list,
-    and the card's discovery of it renders the not-set-up notice."""
-    entry, _coordinator, _client = await _setup_entry(
-        hass, make_entry, _payload([])
+    empty_household = {
+        **_payload([]),
+        "today_iso": "2026-12-06",
+        "timezone": "Pacific/Auckland",
+    }
+    next_day = {
+        **_payload([_child(ADA, "Ada")]),
+        "today_iso": "2026-12-07",
+        "timezone": "America/New_York",
+    }
+    _entry, coordinator, _client = await _setup_entry(
+        hass, make_entry, empty_household, next_day
     )
-    attributes = hass.entities[
-        "nestquest_household_quests_due_today"
-    ].extra_state_attributes
+    due_entity = hass.entities["nestquest_household_quests_due_today"]
+    attributes = due_entity.extra_state_attributes
     assert attributes["child_roster"] == []
     assert attributes["children"] == {}
+    assert attributes["today"] == "2026-12-06"
+    assert attributes["timezone"] == "Pacific/Auckland"
+
+    await coordinator.async_refresh()
+    attributes = due_entity.extra_state_attributes
+    assert attributes["child_roster"] == [
+        {"child_id": ADA, "name": "Ada", "slug": "ada"},
+    ]
+    assert attributes["today"] == "2026-12-07"
+    assert attributes["timezone"] == "America/New_York"
 
 
 def test_slugify_mirrors_home_assistant_entity_id_derivation() -> None:
