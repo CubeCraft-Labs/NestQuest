@@ -40,7 +40,7 @@ from .coordinator import (
     NestQuestCoordinator,
     QuestInstanceView,
 )
-from .core.snapshot import instance_payload
+from .core.snapshot import NestQuestSnapshot, instance_payload
 
 #: HA's state machine refuses states longer than 255
 #: characters (its hard recorder/state limit).  These sensors' states
@@ -183,8 +183,11 @@ class _NestQuestChildDaySensor(CoordinatorEntity, SensorEntity):
     def _child(self) -> ChildDaySnapshot | None:
         """Return the child's current day snapshot, or None."""
         data = self.coordinator.data
-        if data is None:
-            return None
+        return self._child_in_snapshot(data) if data is not None else None
+
+    def _child_in_snapshot(
+        self, data: NestQuestSnapshot
+    ) -> ChildDaySnapshot | None:
         for child in data.children:
             if child.child_id == self._child_id:
                 return child
@@ -232,7 +235,10 @@ class NestQuestQuestsDueTodaySensor(_NestQuestChildDaySensor):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        child = self._child
+        data = self.coordinator.data
+        if data is None:
+            return None
+        child = self._child_in_snapshot(data)
         if child is None:
             return None
         return {
@@ -245,6 +251,7 @@ class NestQuestQuestsDueTodaySensor(_NestQuestChildDaySensor):
             "child_id": child.child_id,
             "child_name": child.child_name,
             "present": child.present,
+            "today": data.today_iso,
         }
 
 
@@ -441,6 +448,7 @@ class NestQuestHouseholdDueTodaySensor(_NestQuestHouseholdSensor):
                 for child in data.children
             },
             "child_roster": _child_roster(data.children),
+            "today": data.today_iso,
             # The API's effective application timezone ("" only when
             # it could not name one): the panel cards format their
             # visible date and clock in it.
