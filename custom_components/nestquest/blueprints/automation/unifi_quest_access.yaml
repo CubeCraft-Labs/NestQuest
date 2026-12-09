@@ -2,13 +2,15 @@ blueprint:
   name: NestQuest UniFi quest access
   description: >-
     One automation per child. Completely block the selected UniFi clients
-    after the local weekday/weekend cutoff while that child has quests
-    remaining TODAY. Restore network access immediately when the count
-    reaches zero, and at midnight even if yesterday was incomplete.
-    A missing or unavailable quest sensor is treated as still open after
-    the cutoff; verify the sensor before enabling this automation. The
-    selected UniFi client switches are ON when access is allowed and
-    OFF when blocked. Do not select infrastructure or adult devices.
+    after the local weekday/weekend cutoff while the child is present
+    and has quests remaining TODAY. Restore network access immediately
+    when the count reaches zero or the child is no longer marked present,
+    and at midnight even if yesterday was incomplete.
+    A missing or unavailable presence sensor leaves access allowed.
+    For a present child, a missing or unavailable quest sensor counts as
+    still open after the cutoff. The selected UniFi client switches are ON
+    when access is allowed and OFF when blocked. Do not select infrastructure
+    or adult devices.
   domain: automation
   input:
     remaining_sensor:
@@ -19,6 +21,19 @@ blueprint:
           filter:
             - integration: nestquest
               domain: sensor
+    present_sensor:
+      name: Child's present today sensor
+      description: >-
+        Select this child's NestQuest present today sensor. If you are
+        upgrading an existing automation, select this sensor to resume
+        quest-based blocking.
+      # An empty list leaves the presence state trigger inactive.
+      default: []
+      selector:
+        entity:
+          filter:
+            - integration: nestquest
+              domain: binary_sensor
     client_switches:
       name: Child's UniFi client access switches
       description: >-
@@ -45,6 +60,7 @@ mode: restart
 
 variables:
   remaining_sensor: !input remaining_sensor
+  present_sensor: !input present_sensor
   client_switches: !input client_switches
   weekday_cutoff: !input weekday_cutoff
   weekend_cutoff: !input weekend_cutoff
@@ -52,6 +68,8 @@ variables:
 triggers:
   - trigger: state
     entity_id: !input remaining_sensor
+  - trigger: state
+    entity_id: !input present_sensor
   - trigger: time
     at: !input weekday_cutoff
   - trigger: time
@@ -71,7 +89,9 @@ conditions:
 actions:
   - variables:
       should_block: >-
-        {{ now().strftime('%H:%M') >=
+        {{ present_sensor is string
+           and is_state(present_sensor, 'on')
+           and now().strftime('%H:%M') >=
            (weekday_cutoff[:5] if now().weekday() < 5 else weekend_cutoff[:5])
            and (states(remaining_sensor) | int(-1)) != 0 }}
   - repeat:

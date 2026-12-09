@@ -1,5 +1,38 @@
 # NestQuest Release Notes
 
+## Version 0.10.5 — 2026-12-08
+
+### Scope
+
+- The household quests-due-today sensor and each child's quests-due-today
+  sensor now expose the date of the snapshot they describe as `today`. This
+  lets CubeCentral distinguish current quests from cached data after a day
+  rollover. Existing sensor attributes remain available. See PR #5.
+- The UniFi quest access blueprint grants access only when the child is
+  confirmed present. It does not change existing Home Assistant automations
+  automatically. See PR #3.
+
+### Requirements
+
+- Home Assistant 2024.6.0 or later, unchanged.
+
+### Breaking changes
+
+- None. The sensor attribute is additive. Database schema remains at version
+  9. There is no migration.
+
+### Known limitations
+
+- Install and load the updated integration in Home Assistant before enabling
+  the NestQuest kiosk screen. Verify that the household sensor and every
+  roster child's quest sensor publish a current, matching snapshot date.
+
+### Rollback
+
+- The integration can roll back to 0.10.4 without a database schema restore.
+  Disable the NestQuest kiosk screen before rolling back because the older
+  integration does not expose the snapshot date.
+
 ## Version 0.10.4 — 2026-10-06
 
 ### Scope
