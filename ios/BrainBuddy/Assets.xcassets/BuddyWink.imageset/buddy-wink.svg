@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none"><title>Brain Buddy — a little smile</title>
+<ellipse cx="120" cy="220" rx="66" ry="7" fill="#DBD8E6"/>
+<path d="M88 199v12q0 7 10 7h10v-19m24 0v19h10q10 0 10-7v-12" fill="#93C5C2" stroke="#42555C" stroke-width="3" stroke-linejoin="round"/>
+<rect x="33" y="130" width="20" height="42" rx="9" fill="#A6D1CE" stroke="#42555C" stroke-width="3"/><path d="M40 141v18" stroke="#E5F6EF" stroke-width="3" stroke-linecap="round"/>
+<rect x="187" y="130" width="20" height="42" rx="9" fill="#A6D1CE" stroke="#42555C" stroke-width="3"/><path d="M200 141v18" stroke="#E5F6EF" stroke-width="3" stroke-linecap="round"/>
+<rect x="49" y="103" width="142" height="101" rx="34" fill="#C4DFDC" stroke="#42555C" stroke-width="3"/>
+<path d="M65 169v9q0 13 16 13h78" stroke="#A0C5C3" stroke-width="4" stroke-linecap="round"/>
+<path d="M59 111C44 101 45 79 57 70C52 55 64 40 78 40C83 21 107 20 120 32C133 20 157 21 162 40C178 40 188 55 183 70C197 81 194 101 181 111C159 126 80 126 59 111Z" fill="#E8BDDB" stroke="#805B85" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M120 34v73M80 42c-10 8-7 23 4 25m-26 9c14-10 29 1 24 15m22-48c-12 3-12 18-2 23m-10 33c-2-12 7-21 17-17m51-40c10 8 7 23-4 25m26 9c-14-10-29 1-24 15m-22-48c12 3 12 18 2 23m10 33c2-12-7-21-17-17" stroke="#A678A7" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M67 107q53 17 106 0" stroke="#F6DCEF" stroke-width="3" stroke-linecap="round"/>
+<rect x="64" y="123" width="112" height="62" rx="22" fill="#30283F"/>
+<rect x="87" y="137" width="9" height="15" rx="4.5" fill="#D8FFE9"/><path d="M141 146q8-9 16 0M103 160q17 20 34 0" stroke="#D8FFE9" stroke-width="4" stroke-linecap="round"/><path d="M76 160h7m74 0h7" stroke="#A9B9ED" stroke-width="3" stroke-linecap="round"/>
+<circle cx="172" cy="191" r="3" fill="#587E7A"/>
+</svg>
