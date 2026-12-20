@@ -1,33 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
-  <title>Brain Buddy, winking</title>
-  <ellipse cx="120" cy="219" rx="72" ry="7" fill="#544667" opacity=".18"/>
+  <title>Brain Buddy, winking and waving</title>
+  <ellipse cx="120" cy="213" rx="78" ry="8" fill="#55446D" opacity=".17"/>
 
-  <!-- Mint metal limbs mount directly to the brain shell. -->
-  <g stroke="#3E5960" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M58 111l-22 9-8 18 8 4 10-12 17-6z" fill="#B5DCD6"/>
-    <path d="m183 109 20-10 9-17 8 5-7 22-25 15z" fill="#B5DCD6"/>
-    <path d="M25 138a11 11 0 1 0 12 17l-6-5 6-6a11 11 0 0 0-12-6Z" fill="#A2CFC9"/>
-    <path d="M212 85a11 11 0 1 0 5-20l1 8-8 1a11 11 0 0 0 2 11Z" fill="#A2CFC9"/>
-    <path d="M88 163v31h15l3-27m28 0 3 27h15v-31" fill="#B5DCD6"/>
-    <path d="M83 192h22v15q0 5-5 5H75q-5 0-5-5v-2c0-8 6-13 13-13Z" fill="#A2CFC9"/>
-    <path d="M157 192h-22v15q0 5 5 5h25q5 0 5-5v-2c0-8-6-13-13-13Z" fill="#A2CFC9"/>
-    <path d="M74 204h26m40 0h26" stroke="#6A9694" stroke-width="2.5"/>
+  <!-- The far arm and boot are partially hidden in the three-quarter pose. -->
+  <g stroke="#355859" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 123l-17 5-12 18 9 7 14-14 16-5z" fill="#7BB5AF"/>
+    <path d="M28 141c-7-1-12 4-12 10 0 4 2 7 5 9l7-6 7 2c3-5 0-13-7-15Z" fill="#A7D8D0"/>
+    <path d="m91 149-5 33-9 10 11 6 12-12 6-31" fill="#8FC7BF"/>
+    <path d="M88 190h-9c-9 0-16 5-16 11 0 3 2 5 6 5h24c4 0 6-2 6-5v-6c0-3-4-5-11-5Z" fill="#A7D8D0"/>
   </g>
 
-  <path d="M120 37c-13-16-36-13-45 4-15-1-28 12-27 27-12 8-16 25-8 37-6 14 0 28 11 35 3 14 15 23 29 23 8 15 26 18 40 7 14 11 32 8 40-7 14 0 26-9 29-23 11-7 17-21 11-35 8-12 4-29-8-37 1-15-12-28-27-27-9-17-32-20-45-4Z" fill="#E8BADA" stroke="#774E7B" stroke-width="4.5" stroke-linejoin="round"/>
-  <path d="M43 113c4 13 16 14 20 25 6 13 14 14 24 15 7 11 22 13 33 6 11 7 26 5 33-6 10-1 18-2 24-15 4-11 16-12 20-25-1 13-2 19-11 25-3 14-14 22-27 22-8 14-25 17-39 6-14 11-31 8-39-6-13 0-24-8-27-22-9-6-10-12-11-25Z" fill="#D99DCB"/>
-  <path d="M120 39c-6 9-7 23-2 33m4 7c4 7 5 12 2 18M76 43c-7 11-4 20 5 26m24-18c-10 1-13 9-12 17M49 72c12-6 25 2 26 13m90-42c7 11 4 20-5 26m-25-18c10 1 13 9 12 17m44 4c-12-6-25 2-26 13" stroke="#A76A9F" stroke-width="3.7" stroke-linecap="round"/>
-  <path d="M83 39c6-6 16-7 23-3m28 0c7-4 17-3 23 3M61 59l3-3m112 0 3 3" stroke="#F9DFEF" stroke-width="3" stroke-linecap="round"/>
+  <!-- A visible far hemisphere and a distinct, ribbed cerebellum establish the angle. -->
+  <path d="M53 67c3-17 22-28 40-24 8-12 25-16 38-10 12-9 34-5 41 9 16-2 34 7 38 23 10 4 15 16 11 26l-50 12Z"
+        fill="#D595C3" stroke="#713E71" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M157 124c12-9 37-14 49-4 10 7 10 22 1 32-6 10-22 15-38 12l-14-13Z"
+        fill="#CD88BA" stroke="#713E71" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M182 154c12-2 20-8 22-16m-22 7c9-2 15-6 18-12m-20 4c6-2 10-4 12-8"
+        stroke="#8B5088" stroke-width="3.2" stroke-linecap="round"/>
 
-  <!-- Two small LED eyes sit in the shell, along with Buddy's smile. -->
-  <rect x="77" y="99" width="19" height="26" rx="9.5" fill="#32273F"/>
-  <rect x="83" y="104" width="7" height="12" rx="3.5" fill="#CFF7E4"/>
-  <path d="M143 113q9-11 19 0" stroke="#32273F" stroke-width="7" stroke-linecap="round"/>
-  <path d="M108 128q12 16 24 0" stroke="#32273F" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M64 125l-4 4m8 0-4 4m108-4 4 4m0-8 4 4" stroke="#B66CA6" stroke-width="3" stroke-linecap="round"/>
+  <!-- The main brain shell has an overhanging forehead and a tapered back. -->
+  <path d="M40 81c-1-14 10-25 23-26 5-13 20-19 33-14 10-12 29-15 41-4 14-8 30-2 36 9 15-1 28 9 30 23 10 7 14 19 9 30 1 17-12 29-28 28-5 11-18 16-30 13-5 11-17 17-29 14-8 11-23 12-34 5-10 4-23 0-29-8-13 0-24-6-25-18-11-4-15-15-10-24-4-11 2-22 13-28Z"
+        fill="#EEB8DA" stroke="#713E71" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M37 126c6 7 10 8 19 8 5 11 15 13 27 10 9 7 17 6 25 0 11 7 22 3 28-7 13 3 28-3 32-14 17 1 35-6 41-22-1 16-13 26-26 24-6 11-18 15-30 13-6 12-18 17-29 14-10 10-23 10-33 5-11 4-21-1-28-8-14 0-23-7-26-17Z" fill="#DB91C0"/>
 
-  <g fill="#D1EDE5" stroke="#567B7E" stroke-width="2.5">
-    <circle cx="51" cy="116" r="7"/>
-    <circle cx="189" cy="116" r="7"/>
+  <!-- Long folds and smaller branches remain legible in the checklist. -->
+  <path d="M63 57c-1 7 5 11 13 11 9 0 15 7 13 14-1 4-5 7-9 8
+           M43 81c6-4 16-4 22 2
+           M97 43c-6 6-3 13 5 17 13 5 17 13 14 22-2 6-8 8-13 8-7 1-12 5-12 12
+           M136 39c-6 6-8 15 0 22 7 6 8 15 2 22-4 5-10 8-15 7
+           M172 48c-11 0-19 5-21 14
+           M156 72c11-8 28-4 32 7 4 10-4 21-16 21-8 0-13 4-16 9
+           M201 71c-4 0-8 2-11 5
+           M207 101c-6 7-13 9-20 8-9-1-17 3-22 10-3 5-7 7-12 7
+           M96 129c4-9 11-14 20-14 9 1 15-4 17-11
+           M78 140c5 5 15 5 21-1"
+        stroke="#9A528E" stroke-width="4.3" stroke-linecap="round"/>
+  <path d="M47 74c2-6 6-9 10-10m14-13c6-5 13-7 19-4m23-6c6-2 12-1 16 2m39 11c-5-2-9-1-12 1"
+        stroke="#FBE1F0" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- A foreshortened face sits on the front of the brain. -->
+  <ellipse cx="42" cy="105" rx="5" ry="8.5" fill="#32243E"/>
+  <path d="M42 102v3" stroke="#D8FAEB" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M65 108q6-8 13 0M48 120q8 12 18 0" stroke="#32243E" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M71 119l5-3m-2 8 5-3" stroke="#B862A0" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- The near arm bolts to the brain, and the near boot faces left. -->
+  <g stroke="#355859" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m142 151 5 26-7 17 13 3 9-19-4-28" fill="#A7D8D0"/>
+    <path d="M148 190h-14c-9 0-16 6-16 13 0 3 3 5 7 5h30c4 0 7-3 7-6v-5c0-4-5-7-14-7Z" fill="#B8E3D8"/>
+    <path d="M124 200h31m-86 0h22" stroke="#679F98" stroke-width="2.6"/>
+    <path d="M132 131l18 13 13-12 7 7-18 18-23-12Z" fill="#A7D8D0"/>
+    <path d="M161 133c-3-6 0-13 6-15l3 7 7-6c5 3 6 8 2 13-4 6-12 8-18 1Z" fill="#B8E3D8"/>
+    <circle cx="128" cy="136" r="9" fill="#C9EBE1"/>
+    <circle cx="128" cy="136" r="2.8" fill="#65928C" stroke="none"/>
   </g>
 </svg>
