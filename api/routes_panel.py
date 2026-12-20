@@ -66,8 +66,8 @@ from pydantic import BaseModel, field_validator
 from api.database import DatabaseState
 from api.dependencies import require_panel_token
 from api.nestquest_core import (
+    core_brain_buddy,
     core_completion,
-    core_events,
     core_settings_store,
     core_snapshot,
 )
@@ -125,6 +125,8 @@ class PanelChildPayload(BaseModel):
     remaining_today: int
     completion_pct: int
     instances: list[PanelInstancePayload]
+    brain_buddy_enabled: bool = False
+    brain_buddy_next_id: int | None = None
 
 
 class PanelSnapshotResponse(BaseModel):
@@ -141,6 +143,7 @@ class PanelSnapshotResponse(BaseModel):
     cycle_day: int
     timezone: str
     children: list[PanelChildPayload]
+    brain_buddy_window: str | None = None
 
 
 class PanelCompleteRequest(BaseModel):
@@ -223,14 +226,22 @@ async def panel_snapshot(request: Request) -> PanelSnapshotResponse:
     snapshot = await core_snapshot.build_snapshot(
         state.database, settings, now
     )
+    enabled = await core_brain_buddy.BrainBuddyStore(state.database).enabled_ids()
+    window = core_brain_buddy.routine_window(now)
     return PanelSnapshotResponse(
         today_iso=snapshot.today_iso,
+        brain_buddy_window=window,
         cycle_day=snapshot.cycle_day,
         timezone=host_zone.effective_timezone(snapshot.timezone),
         children=[
             PanelChildPayload(
                 child_id=child.child_id,
                 child_name=child.child_name,
+                brain_buddy_enabled=child.child_id in enabled,
+                brain_buddy_next_id=(
+                    core_brain_buddy.next_instance_id(child.instances, window)
+                    if child.child_id in enabled else None
+                ),
                 present=child.present,
                 next_present=child.next_present,
                 due_today=child.due_today,
@@ -330,23 +341,8 @@ async def panel_complete_instance(
     # ``result.appended`` distinguishes them for callers that care —
     # the panel route returns the same success either way.
     if result.appended:
-        # An ACTUAL transition: publish the SSE transition event.  The
-        # payload is built by the core builder (never hand-built here)
-        # and fan-out is fire-and-forget (see api/events.py).
-        event_type, payload = await core_events.build_quest_completed_event(
-            database, instance_id, was_on_time=result.was_on_time
-        )
-        request.app.state.publisher.publish(event_type, payload)
-        # THEN evaluate the day-complete rule off the completed event's
-        # payload (the core builder decides when the child's whole day
-        # is cleared — a zero-quest day and a non-today instance never
-        # fire it).  ``today`` comes from the route's single clock read
-        # so the calendar date can never disagree with the completion's.
-        await api_transitions.publish_child_day_complete(
-            database,
-            payload,
-            now.date(),
-            request.app.state.publisher,
+        await api_transitions.publish_quest_completed(
+            database, instance_id, result.was_on_time, now.date(), request.app.state.publisher
         )
     return {"status": str(result)}
 

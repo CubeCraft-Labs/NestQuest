@@ -25,7 +25,7 @@ export default function App() {
         {/* Every tab is a built screen that owns its header (ADMIN-SPEC §1); the
             generic shell header stays only as a visually hidden page heading. */}
         <header className="admin-header visually-hidden">
-          <h1 className="admin-title">NestQuest Admin</h1>
+          <h1 className="admin-title">Brain Buddy Admin</h1>
           <p className="admin-subline">Admin console</p>
         </header>
         <main

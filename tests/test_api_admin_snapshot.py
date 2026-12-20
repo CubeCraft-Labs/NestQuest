@@ -246,7 +246,15 @@ async def test_admin_jwt_returns_documented_snapshot(
         "/api/v1/panel/snapshot", headers=_panel_headers()
     )
     assert panel.status_code == 200
-    assert panel.json() == {**body, "timezone": "UTC"}
+    assert panel.json() == {
+        **body,
+        "timezone": "UTC",
+        "brain_buddy_window": "afternoon",
+        "children": [
+            {**child, "brain_buddy_enabled": False, "brain_buddy_next_id": None}
+            for child in body["children"]
+        ],
+    }
 
 
 async def test_admin_keeps_missed_instance_panel_omits_it(

@@ -1,0 +1,19 @@
+.buddy-pilot-card {
+  display: grid;
+  align-items: start;
+  gap: .85rem;
+  padding: 1rem;
+}
+.buddy-pilot-card > button { justify-self: start; }
+.buddy-pilot-card label { display: grid; gap: .4rem; }
+.buddy-pilot-card label.buddy-pilot-toggle { display: flex; align-items: center; }
+.buddy-pilot-card select { font: inherit; padding: .55rem; }
+.buddy-pilot-card p, .buddy-pilot-card h4 { margin: 0; }
+.buddy-pilot-card code { display: block; margin-top: .5rem; font-size: 1.1em; }
+.buddy-pilot-card ul { display: grid; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.buddy-pilot-card li, .buddy-pilot-devices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}

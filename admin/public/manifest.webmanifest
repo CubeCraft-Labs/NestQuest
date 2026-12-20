@@ -1,6 +1,6 @@
 {
-  "name": "NestQuest Admin",
-  "short_name": "NestQuest",
+  "name": "Brain Buddy Admin",
+  "short_name": "Brain Buddy",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

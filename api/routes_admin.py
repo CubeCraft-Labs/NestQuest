@@ -1453,12 +1453,14 @@ async def admin_set_child_active(
     core's real-bool check unreachable from this route.
     """
     state: DatabaseState = request.app.state.db
-    try:
-        record = await core_children.set_child_active(
-            state.database, child_id, body.is_active
-        )
-    except ValueError as error:
-        _raise_child_error(error)
+    async with request.app.state.brain_buddy_lock:
+        try:
+            record = await core_children.set_child_active(
+                state.database, child_id, body.is_active
+            )
+        except ValueError as error:
+            _raise_child_error(error)
+        request.app.state.publisher.publish("brain_buddy_profiles_changed", {})
     return _child_response(record)
 
 

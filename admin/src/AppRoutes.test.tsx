@@ -66,7 +66,7 @@ describe("AppRoutes auth gating", () => {
     render(<AppRoutes />);
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "NestQuest Admin" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Brain Buddy Admin" })).toBeTruthy();
     });
     for (const label of ["Today", "Tasks", "Schedule", "History"]) {
       expect(screen.getByRole("tab", { name: label })).toBeTruthy();

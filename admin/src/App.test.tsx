@@ -11,7 +11,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 let settingsResponse: () => Promise<Response>;
 
-describe("NestQuest Admin shell", () => {
+describe("Brain Buddy Admin shell", () => {
   beforeEach(() => {
     settingsResponse = () =>
       Promise.resolve(jsonResponse({ timezone: "", effective_timezone: "Europe/London" }));
@@ -35,7 +35,7 @@ describe("NestQuest Admin shell", () => {
   it("renders the title and all four tab labels", () => {
     render(<App />);
 
-    expect(screen.getByRole("heading", { name: "NestQuest Admin" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Brain Buddy Admin" })).toBeTruthy();
     for (const label of ["Today", "Tasks", "Schedule", "History"]) {
       expect(screen.getByRole("tab", { name: label })).toBeTruthy();
     }
