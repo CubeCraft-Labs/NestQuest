@@ -1,14 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none"><title>Brain Buddy — a little smile</title>
-<ellipse cx="120" cy="220" rx="66" ry="7" fill="#DBD8E6"/>
-<path d="M88 199v12q0 7 10 7h10v-19m24 0v19h10q10 0 10-7v-12" fill="#93C5C2" stroke="#42555C" stroke-width="3" stroke-linejoin="round"/>
-<rect x="33" y="130" width="20" height="42" rx="9" fill="#A6D1CE" stroke="#42555C" stroke-width="3"/><path d="M40 141v18" stroke="#E5F6EF" stroke-width="3" stroke-linecap="round"/>
-<rect x="187" y="130" width="20" height="42" rx="9" fill="#A6D1CE" stroke="#42555C" stroke-width="3"/><path d="M200 141v18" stroke="#E5F6EF" stroke-width="3" stroke-linecap="round"/>
-<rect x="49" y="103" width="142" height="101" rx="34" fill="#C4DFDC" stroke="#42555C" stroke-width="3"/>
-<path d="M65 169v9q0 13 16 13h78" stroke="#A0C5C3" stroke-width="4" stroke-linecap="round"/>
-<path d="M59 111C44 101 45 79 57 70C52 55 64 40 78 40C83 21 107 20 120 32C133 20 157 21 162 40C178 40 188 55 183 70C197 81 194 101 181 111C159 126 80 126 59 111Z" fill="#E8BDDB" stroke="#805B85" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M120 34v73M80 42c-10 8-7 23 4 25m-26 9c14-10 29 1 24 15m22-48c-12 3-12 18-2 23m-10 33c-2-12 7-21 17-17m51-40c10 8 7 23-4 25m26 9c-14-10-29 1-24 15m-22-48c12 3 12 18 2 23m10 33c2-12-7-21-17-17" stroke="#A678A7" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M67 107q53 17 106 0" stroke="#F6DCEF" stroke-width="3" stroke-linecap="round"/>
-<rect x="64" y="123" width="112" height="62" rx="22" fill="#30283F"/>
-<rect x="87" y="137" width="9" height="15" rx="4.5" fill="#D8FFE9"/><path d="M141 146q8-9 16 0M103 160q17 20 34 0" stroke="#D8FFE9" stroke-width="4" stroke-linecap="round"/><path d="M76 160h7m74 0h7" stroke="#A9B9ED" stroke-width="3" stroke-linecap="round"/>
-<circle cx="172" cy="191" r="3" fill="#587E7A"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <title>Brain Buddy, winking</title>
+  <ellipse cx="120" cy="219" rx="72" ry="7" fill="#544667" opacity=".18"/>
+
+  <!-- Mint metal limbs mount directly to the brain shell. -->
+  <g stroke="#3E5960" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 111l-22 9-8 18 8 4 10-12 17-6z" fill="#B5DCD6"/>
+    <path d="m183 109 20-10 9-17 8 5-7 22-25 15z" fill="#B5DCD6"/>
+    <path d="M25 138a11 11 0 1 0 12 17l-6-5 6-6a11 11 0 0 0-12-6Z" fill="#A2CFC9"/>
+    <path d="M212 85a11 11 0 1 0 5-20l1 8-8 1a11 11 0 0 0 2 11Z" fill="#A2CFC9"/>
+    <path d="M88 163v31h15l3-27m28 0 3 27h15v-31" fill="#B5DCD6"/>
+    <path d="M83 192h22v15q0 5-5 5H75q-5 0-5-5v-2c0-8 6-13 13-13Z" fill="#A2CFC9"/>
+    <path d="M157 192h-22v15q0 5 5 5h25q5 0 5-5v-2c0-8-6-13-13-13Z" fill="#A2CFC9"/>
+    <path d="M74 204h26m40 0h26" stroke="#6A9694" stroke-width="2.5"/>
+  </g>
+
+  <path d="M120 37c-13-16-36-13-45 4-15-1-28 12-27 27-12 8-16 25-8 37-6 14 0 28 11 35 3 14 15 23 29 23 8 15 26 18 40 7 14 11 32 8 40-7 14 0 26-9 29-23 11-7 17-21 11-35 8-12 4-29-8-37 1-15-12-28-27-27-9-17-32-20-45-4Z" fill="#E8BADA" stroke="#774E7B" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M43 113c4 13 16 14 20 25 6 13 14 14 24 15 7 11 22 13 33 6 11 7 26 5 33-6 10-1 18-2 24-15 4-11 16-12 20-25-1 13-2 19-11 25-3 14-14 22-27 22-8 14-25 17-39 6-14 11-31 8-39-6-13 0-24-8-27-22-9-6-10-12-11-25Z" fill="#D99DCB"/>
+  <path d="M120 39c-6 9-7 23-2 33m4 7c4 7 5 12 2 18M76 43c-7 11-4 20 5 26m24-18c-10 1-13 9-12 17M49 72c12-6 25 2 26 13m90-42c7 11 4 20-5 26m-25-18c10 1 13 9 12 17m44 4c-12-6-25 2-26 13" stroke="#A76A9F" stroke-width="3.7" stroke-linecap="round"/>
+  <path d="M83 39c6-6 16-7 23-3m28 0c7-4 17-3 23 3M61 59l3-3m112 0 3 3" stroke="#F9DFEF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Two small LED eyes sit in the shell, along with Buddy's smile. -->
+  <rect x="77" y="99" width="19" height="26" rx="9.5" fill="#32273F"/>
+  <rect x="83" y="104" width="7" height="12" rx="3.5" fill="#CFF7E4"/>
+  <path d="M143 113q9-11 19 0" stroke="#32273F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M108 128q12 16 24 0" stroke="#32273F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M64 125l-4 4m8 0-4 4m108-4 4 4m0-8 4 4" stroke="#B66CA6" stroke-width="3" stroke-linecap="round"/>
+
+  <g fill="#D1EDE5" stroke="#567B7E" stroke-width="2.5">
+    <circle cx="51" cy="116" r="7"/>
+    <circle cx="189" cy="116" r="7"/>
+  </g>
 </svg>
