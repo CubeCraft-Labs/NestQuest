@@ -468,20 +468,21 @@ describe("OverrideEditor focus", () => {
 
   it("makes the tab bar inert while open and restores it on close", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("tab", { name: "Schedule" }));
+    fireEvent.click(screen.getByRole("button", { name: "Routines" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Home & away" }));
     await screen.findByTestId("pattern-1");
     fireEvent.click(addButton());
     await screen.findByRole("heading", { name: "Presence override" });
 
     const tabbar = document.querySelector(".admin-tabbar") as HTMLElement;
-    expect(tabbar.hasAttribute("inert")).toBe(true);
-    expect(tabbar.getAttribute("aria-hidden")).toBe("true");
+    expect(tabbar.closest("[inert]")).not.toBeNull();
+    expect(tabbar.closest("[aria-hidden=true]")).not.toBeNull();
     expect(dialog().closest("[inert]")).toBeNull();
 
     fireEvent.keyDown(dialog(), { key: "Escape" });
     await screen.findByTestId("pattern-1");
-    expect(tabbar.hasAttribute("inert")).toBe(false);
-    expect(tabbar.hasAttribute("aria-hidden")).toBe(false);
+    expect(tabbar.closest("[inert]")).toBeNull();
+    expect(tabbar.closest("[aria-hidden=true]")).toBeNull();
   });
 
   it("Escape cancels without writing and returns focus to Add", async () => {

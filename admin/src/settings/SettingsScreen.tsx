@@ -1,5 +1,5 @@
 /**
- * Settings — a pushed screen opened from the Today header's Settings button.
+ * Settings — a pushed screen opened from the parent app header.
  *
  * Children: list, add, edit, deactivate/reactivate and reorder the
  * household's child profiles. Every write refetches the list.

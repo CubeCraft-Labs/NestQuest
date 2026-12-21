@@ -1,331 +1,78 @@
-/* Today tab — compact density (design/ADMIN-SPEC.md §2). Mobile-first at the
-   390x844 reference; on wider viewports the column is capped and centred. */
-
-.today-screen {
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-/* §2.1 header */
-.today-header {
+.today-header { margin-bottom: 1rem; }
+.today-header p { margin: .4rem 0 0; color: var(--nq-a-ink-secondary); font-size: .95rem; }
+.today-profiles { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+.today-profile {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: var(--nq-a-surface);
-  border-bottom: 1px solid var(--nq-a-border);
-  padding: 14px 16px;
-}
-
-.today-title {
-  margin: 0;
-  font-size: var(--nq-a-size-screen);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.today-sub {
-  margin: 2px 0 0;
-  min-height: 1.4em;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-}
-
-.today-icon-button {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
+  gap: .4rem;
+  min-height: 46px;
+  padding: .3rem .55rem .3rem .35rem;
   border: 1px solid var(--nq-a-border);
-  border-radius: var(--nq-a-density-radius);
+  border-radius: .85rem;
   background: var(--nq-a-surface);
-  color: var(--nq-a-ink-secondary);
+  color: var(--nq-a-ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
   cursor: pointer;
 }
-
-/* Scroll column: 14px 16px, bottom 92px (set inline, ADMIN-SPEC §1). */
-.today-scroll {
-  display: flex;
-  flex-direction: column;
-  gap: var(--nq-a-density-gap);
-  padding: 14px 16px;
-}
-
-.today-card {
-  background: var(--nq-a-surface);
-  border: 1px solid var(--nq-a-border);
-  border-radius: var(--nq-a-density-radius);
-}
-
-.today-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.today-list > li + li {
-  border-top: 1px solid var(--nq-a-divider);
-}
-
-/* §2.2 stat row */
-.today-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.today-stat {
-  padding: 12px;
-  background: var(--nq-a-surface);
-  border: 1px solid var(--nq-a-border);
-  border-radius: var(--nq-a-density-radius);
-}
-
-.today-stat-value {
-  font-size: var(--nq-a-size-stat);
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.today-stat-value--done {
-  color: var(--nq-brand-blue);
-}
-
-.today-stat-value--remaining {
-  color: var(--nq-a-ink);
-}
-
-.today-stat-value--overdue {
-  color: var(--nq-a-danger);
-}
-
-.today-stat-label {
-  margin-top: 2px;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--nq-a-ink-secondary);
-}
-
-/* §2.3 child rows */
-.today-child {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: var(--nq-a-tap-min);
-  padding: var(--nq-a-density-row-pad);
-}
-
+.today-profile[aria-pressed=true] { background: var(--nq-a-selected); color: #4b2b8d; border-color: #cbb7ef; }
 .today-avatar {
-  flex: none;
+  display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem;
+  border-radius: .6rem; background: #e7d8ff; color: #563097;
+}
+.today-avatar-alt { background: #ffe6ce; color: #80451e; }
+.today-dashboard, .today-checklist { display: grid; align-items: start; gap: .9rem; }
+.today-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--nq-a-border);
+  border-radius: 1.1rem;
+  background: var(--nq-a-surface);
+}
+.today-card h3 { margin: 0; font-size: 1.4rem; font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+.today-summary { background: #eee4ff; border-color: #e3d6f8; }
+.today-summary-head, .today-task, .today-stat { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.today-summary-head span { color: var(--nq-a-ink-secondary); font-size: .86rem; font-weight: 600; white-space: nowrap; }
+.today-summary p, .today-empty, .today-note, .today-household p { color: var(--nq-a-ink-secondary); font-size: .9rem; margin: .5rem 0; }
+.today-progress { height: .55rem; margin-top: .75rem; overflow: hidden; border-radius: 1rem; background: #ded1f2; }
+.today-progress > div { height: 100%; border-radius: 1rem; background: #8057cb; }
+.today-shortcut {
   display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: var(--nq-brand-gradient);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.today-child--away .today-avatar {
-  background: #9898a8;
-}
-
-.today-child-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.today-child-name {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.today-child-meta {
-  font-size: var(--nq-a-size-meta);
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-}
-
-.today-child-meta--done {
-  color: var(--nq-a-success);
-}
-
-.today-progress {
-  flex: none;
-  width: 82px;
-  height: var(--nq-a-progress-height);
-  border-radius: var(--nq-a-radius-pill);
-  background: var(--nq-a-divider);
-  overflow: hidden;
-}
-
-.today-progress-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--nq-brand-gradient-h);
-}
-
-/* §2.5 needs attention */
-.today-section-label {
-  margin: 6px 0 -2px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--nq-a-ink-secondary);
-}
-
-.today-event {
-  display: flex;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  min-height: var(--nq-a-tap-min);
-  padding: var(--nq-a-density-row-pad);
-}
-
-.today-event-glyph {
-  flex: none;
-  display: flex;
-  color: var(--nq-a-success);
-}
-
-.today-event-glyph--overdue {
-  color: var(--nq-a-danger);
-}
-
-.today-event-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.today-event-title {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.today-event-meta {
-  font-size: var(--nq-a-size-meta);
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-}
-
-.today-event-meta--overdue {
-  color: var(--nq-a-danger);
-}
-
-.today-action {
-  flex: none;
-  min-height: var(--nq-a-tap-min);
-  padding: 0 4px;
+  gap: .65rem;
+  width: 100%;
+  min-height: 54px;
+  padding: .45rem 0;
+  background: transparent;
   border: 0;
-  background: none;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.today-action--done {
-  color: var(--nq-brand-blue);
-}
-
-.today-action--undo {
-  color: var(--nq-brand-purple);
-}
-
-.today-action:disabled {
-  cursor: default;
-  opacity: 0.5;
-}
-
-/* Non-blocking Undo failure message. */
-.today-action-error {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: var(--nq-a-density-row-pad);
-  border-radius: var(--nq-a-density-radius);
-  background: var(--nq-a-danger-bg);
-  color: var(--nq-a-danger-strong);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.today-action-dismiss {
-  flex: none;
-  padding: 4px 8px;
-  border: none;
-  background: none;
-  color: inherit;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.today-empty {
-  padding: var(--nq-a-density-card-pad);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-}
-
-/* §2.6 permission note */
-.today-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--nq-a-density-radius);
-  background: var(--nq-a-info-bg);
-  color: var(--nq-a-info-ink);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-
-.today-note-glyph {
-  flex: none;
-  display: flex;
-  color: var(--nq-a-info-icon);
-}
-
-/* Loading / error */
-.today-status {
-  padding: 24px 13px;
-  background: var(--nq-a-surface);
-  border: 1px solid var(--nq-a-border);
-  border-radius: var(--nq-a-density-radius);
-  text-align: center;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-}
-
-.today-status--error {
-  color: var(--nq-a-danger-strong);
-}
-
-.today-status--error p {
-  margin: 0 0 10px;
-}
-
-.today-retry {
-  padding: 8px 16px;
-  border: 1px solid var(--nq-a-border);
-  border-radius: var(--nq-a-density-radius);
-  background: var(--nq-a-surface);
+  text-align: left;
   color: var(--nq-a-ink);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
+  font: inherit;
   cursor: pointer;
+}
+.today-shortcut + .today-shortcut { border-top: 1px solid var(--nq-a-divider); }
+.today-shortcut:hover { color: #4b2b8d; }
+.today-shortcut-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .65rem; background: var(--nq-a-selected); color: #6039ac; }
+.today-shortcut strong, .today-task strong { font-weight: 600; overflow-wrap: anywhere; }
+.today-shortcut small, .today-task small { display: block; margin-top: .15rem; font-size: .85rem; font-weight: 500; color: var(--nq-a-ink-secondary); }
+.today-list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.today-task { min-height: 3.15rem; padding: .4rem 0; border-bottom: 1px solid var(--nq-a-divider); }
+.today-task:last-child { border: 0; }
+.today-window { text-transform: capitalize; }
+.today-earlier { color: var(--nq-a-warning-ink); background: var(--nq-a-warning-bg); font-size: .77rem; font-weight: 600; padding: .25rem .4rem; border-radius: .45rem; flex: none; }
+.today-household { margin-top: .9rem; }
+.today-household summary { cursor: pointer; font-weight: 600; min-height: 2rem; align-content: center; }
+.today-stats { display: flex; gap: .5rem; flex-wrap: wrap; }
+.today-stat { flex: 1; justify-content: flex-start; background: var(--nq-a-selected); border-radius: .65rem; padding: .5rem; }
+.today-stat span { font-size: 1.15rem; font-weight: 600; }
+.today-stat small { color: var(--nq-a-ink-secondary); }
+.today-action-error { display: flex; align-items: center; justify-content: space-between; background: var(--nq-a-danger-bg); color: var(--nq-a-danger-strong); padding: .75rem; border-radius: .65rem; margin-bottom: .75rem; }
+
+@media (min-width: 761px) {
+  .today-dashboard { grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); }
+  .today-summary { grid-column: 1; grid-row: 1; }
+  .today-shortcuts { grid-column: 2; grid-row: 1 / span 2; }
+  .today-checklist { grid-column: 1; grid-row: 2; }
 }

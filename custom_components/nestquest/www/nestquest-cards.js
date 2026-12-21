@@ -1,13 +1,13 @@
-const j = globalThis, z2 = j.ShadowRoot && (j.ShadyCSS === void 0 || j.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, p2 = /* @__PURE__ */ Symbol(), L2 = /* @__PURE__ */ new WeakMap();
-let Q2 = class {
+const j = globalThis, h2 = j.ShadowRoot && (j.ShadyCSS === void 0 || j.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, f2 = /* @__PURE__ */ Symbol(), L2 = /* @__PURE__ */ new WeakMap();
+let c1 = class {
   constructor(l, c, e) {
-    if (this._$cssResult$ = !0, e !== p2) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, e !== f2) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = l, this.t = c;
   }
   get styleSheet() {
     let l = this.o;
     const c = this.t;
-    if (z2 && l === void 0) {
+    if (h2 && l === void 0) {
       const e = c !== void 0 && c.length === 1;
       e && (l = L2.get(c)), l === void 0 && ((this.o = l = new CSSStyleSheet()).replaceSync(this.cssText), e && L2.set(c, l));
     }
@@ -17,28 +17,28 @@ let Q2 = class {
     return this.cssText;
   }
 };
-const w = (a) => new Q2(typeof a == "string" ? a : a + "", void 0, p2), f2 = (a, ...l) => {
+const w = (a) => new c1(typeof a == "string" ? a : a + "", void 0, f2), e1 = (a, ...l) => {
   const c = a.length === 1 ? a[0] : l.reduce((e, s, i) => e + ((n) => {
     if (n._$cssResult$ === !0) return n.cssText;
     if (typeof n == "number") return n;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + n + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(s) + a[i + 1], a[0]);
-  return new Q2(c, a, p2);
-}, s1 = (a, l) => {
-  if (z2) a.adoptedStyleSheets = l.map((c) => c instanceof CSSStyleSheet ? c : c.styleSheet);
+  return new c1(c, a, f2);
+}, p1 = (a, l) => {
+  if (h2) a.adoptedStyleSheets = l.map((c) => c instanceof CSSStyleSheet ? c : c.styleSheet);
   else for (const c of l) {
     const e = document.createElement("style"), s = j.litNonce;
     s !== void 0 && e.setAttribute("nonce", s), e.textContent = c.cssText, a.appendChild(e);
   }
-}, u2 = z2 ? (a) => a : (a) => a instanceof CSSStyleSheet ? ((l) => {
+}, b2 = h2 ? (a) => a : (a) => a instanceof CSSStyleSheet ? ((l) => {
   let c = "";
   for (const e of l.cssRules) c += e.cssText;
   return w(c);
 })(a) : a;
-const { is: i1, defineProperty: n1, getOwnPropertyDescriptor: t1, getOwnPropertyNames: o1, getOwnPropertySymbols: r1, getPrototypeOf: d1 } = Object, K = globalThis, b2 = K.trustedTypes, m1 = b2 ? b2.emptyScript : "", z1 = K.reactiveElementPolyfillSupport, F = (a, l) => a, t2 = { toAttribute(a, l) {
+const { is: z1, defineProperty: h1, getOwnPropertyDescriptor: f1, getOwnPropertyNames: k1, getOwnPropertySymbols: M1, getPrototypeOf: u1 } = Object, K = globalThis, w2 = K.trustedTypes, L1 = w2 ? w2.emptyScript : "", b1 = K.reactiveElementPolyfillSupport, F = (a, l) => a, o2 = { toAttribute(a, l) {
   switch (l) {
     case Boolean:
-      a = a ? m1 : null;
+      a = a ? L1 : null;
       break;
     case Object:
     case Array:
@@ -63,7 +63,7 @@ const { is: i1, defineProperty: n1, getOwnPropertyDescriptor: t1, getOwnProperty
       }
   }
   return c;
-} }, Z2 = (a, l) => !i1(a, l), w2 = { attribute: !0, type: String, converter: t2, reflect: !1, useDefault: !1, hasChanged: Z2 };
+} }, a1 = (a, l) => !z1(a, l), y2 = { attribute: !0, type: String, converter: o2, reflect: !1, useDefault: !1, hasChanged: a1 };
 Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), K.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let $ = class extends HTMLElement {
   static addInitializer(l) {
@@ -72,14 +72,14 @@ let $ = class extends HTMLElement {
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(l, c = w2) {
+  static createProperty(l, c = y2) {
     if (c.state && (c.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(l) && ((c = Object.create(c)).wrapped = !0), this.elementProperties.set(l, c), !c.noAccessor) {
       const e = /* @__PURE__ */ Symbol(), s = this.getPropertyDescriptor(l, e, c);
-      s !== void 0 && n1(this.prototype, l, s);
+      s !== void 0 && h1(this.prototype, l, s);
     }
   }
   static getPropertyDescriptor(l, c, e) {
-    const { get: s, set: i } = t1(this.prototype, l) ?? { get() {
+    const { get: s, set: i } = f1(this.prototype, l) ?? { get() {
       return this[c];
     }, set(n) {
       this[c] = n;
@@ -90,17 +90,17 @@ let $ = class extends HTMLElement {
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(l) {
-    return this.elementProperties.get(l) ?? w2;
+    return this.elementProperties.get(l) ?? y2;
   }
   static _$Ei() {
     if (this.hasOwnProperty(F("elementProperties"))) return;
-    const l = d1(this);
+    const l = u1(this);
     l.finalize(), l.l !== void 0 && (this.l = [...l.l]), this.elementProperties = new Map(l.elementProperties);
   }
   static finalize() {
     if (this.hasOwnProperty(F("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(F("properties"))) {
-      const c = this.properties, e = [...o1(c), ...r1(c)];
+      const c = this.properties, e = [...k1(c), ...M1(c)];
       for (const s of e) this.createProperty(s, c[s]);
     }
     const l = this[Symbol.metadata];
@@ -119,8 +119,8 @@ let $ = class extends HTMLElement {
     const c = [];
     if (Array.isArray(l)) {
       const e = new Set(l.flat(1 / 0).reverse());
-      for (const s of e) c.unshift(u2(s));
-    } else l !== void 0 && c.push(u2(l));
+      for (const s of e) c.unshift(b2(s));
+    } else l !== void 0 && c.push(b2(l));
     return c;
   }
   static _$Eu(l, c) {
@@ -146,7 +146,7 @@ let $ = class extends HTMLElement {
   }
   createRenderRoot() {
     const l = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return s1(l, this.constructor.elementStyles), l;
+    return p1(l, this.constructor.elementStyles), l;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((l) => l.hostConnected?.());
@@ -162,14 +162,14 @@ let $ = class extends HTMLElement {
   _$ET(l, c) {
     const e = this.constructor.elementProperties.get(l), s = this.constructor._$Eu(l, e);
     if (s !== void 0 && e.reflect === !0) {
-      const i = (e.converter?.toAttribute !== void 0 ? e.converter : t2).toAttribute(c, e.type);
+      const i = (e.converter?.toAttribute !== void 0 ? e.converter : o2).toAttribute(c, e.type);
       this._$Em = l, i == null ? this.removeAttribute(s) : this.setAttribute(s, i), this._$Em = null;
     }
   }
   _$AK(l, c) {
     const e = this.constructor, s = e._$Eh.get(l);
     if (s !== void 0 && this._$Em !== s) {
-      const i = e.getPropertyOptions(s), n = typeof i.converter == "function" ? { fromAttribute: i.converter } : i.converter?.fromAttribute !== void 0 ? i.converter : t2;
+      const i = e.getPropertyOptions(s), n = typeof i.converter == "function" ? { fromAttribute: i.converter } : i.converter?.fromAttribute !== void 0 ? i.converter : o2;
       this._$Em = s;
       const o = n.fromAttribute(c, i.type);
       this[s] = o ?? this._$Ej?.get(s) ?? o, this._$Em = null;
@@ -178,7 +178,7 @@ let $ = class extends HTMLElement {
   requestUpdate(l, c, e, s = !1, i) {
     if (l !== void 0) {
       const n = this.constructor;
-      if (s === !1 && (i = this[l]), e ??= n.getPropertyOptions(l), !((e.hasChanged ?? Z2)(i, c) || e.useDefault && e.reflect && i === this._$Ej?.get(l) && !this.hasAttribute(n._$Eu(l, e)))) return;
+      if (s === !1 && (i = this[l]), e ??= n.getPropertyOptions(l), !((e.hasChanged ?? a1)(i, c) || e.useDefault && e.reflect && i === this._$Ej?.get(l) && !this.hasAttribute(n._$Eu(l, e)))) return;
       this.C(l, c, e);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
@@ -246,54 +246,54 @@ let $ = class extends HTMLElement {
   firstUpdated(l) {
   }
 };
-$.elementStyles = [], $.shadowRootOptions = { mode: "open" }, $[F("elementProperties")] = /* @__PURE__ */ new Map(), $[F("finalized")] = /* @__PURE__ */ new Map(), z1?.({ ReactiveElement: $ }), (K.reactiveElementVersions ??= []).push("2.1.2");
-const h2 = globalThis, y2 = (a) => a, W = h2.trustedTypes, v2 = W ? W.createPolicy("lit-html", { createHTML: (a) => a }) : void 0, X2 = "$lit$", v = `lit$${Math.random().toFixed(9).slice(2)}$`, K2 = "?" + v, p1 = `<${K2}>`, _ = document, R = () => _.createComment(""), N = (a) => a === null || typeof a != "object" && typeof a != "function", k2 = Array.isArray, f1 = (a) => k2(a) || typeof a?.[Symbol.iterator] == "function", c2 = `[ 	
-\f\r]`, E = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, g2 = /-->/g, x2 = />/g, C = RegExp(`>|${c2}(?:([^\\s"'>=/]+)(${c2}*=${c2}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), C2 = /'/g, B2 = /"/g, J2 = /^(?:script|style|textarea|title)$/i, Y2 = (a) => (l, ...c) => ({ _$litType$: a, strings: l, values: c }), r = Y2(1), S2 = Y2(2), q = /* @__PURE__ */ Symbol.for("lit-noChange"), h = /* @__PURE__ */ Symbol.for("lit-nothing"), _2 = /* @__PURE__ */ new WeakMap(), S = _.createTreeWalker(_, 129);
-function l1(a, l) {
-  if (!k2(a) || !a.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return v2 !== void 0 ? v2.createHTML(l) : l;
+$.elementStyles = [], $.shadowRootOptions = { mode: "open" }, $[F("elementProperties")] = /* @__PURE__ */ new Map(), $[F("finalized")] = /* @__PURE__ */ new Map(), b1?.({ ReactiveElement: $ }), (K.reactiveElementVersions ??= []).push("2.1.2");
+const k2 = globalThis, v2 = (a) => a, W = k2.trustedTypes, g2 = W ? W.createPolicy("lit-html", { createHTML: (a) => a }) : void 0, s1 = "$lit$", g = `lit$${Math.random().toFixed(9).slice(2)}$`, i1 = "?" + g, w1 = `<${i1}>`, _ = document, R = () => _.createComment(""), N = (a) => a === null || typeof a != "object" && typeof a != "function", M2 = Array.isArray, y1 = (a) => M2(a) || typeof a?.[Symbol.iterator] == "function", c2 = `[ 	
+\f\r]`, E = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, x2 = /-->/g, C2 = />/g, C = RegExp(`>|${c2}(?:([^\\s"'>=/]+)(${c2}*=${c2}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), B2 = /'/g, S2 = /"/g, n1 = /^(?:script|style|textarea|title)$/i, t1 = (a) => (l, ...c) => ({ _$litType$: a, strings: l, values: c }), r = t1(1), _2 = t1(2), q = /* @__PURE__ */ Symbol.for("lit-noChange"), M = /* @__PURE__ */ Symbol.for("lit-nothing"), q2 = /* @__PURE__ */ new WeakMap(), S = _.createTreeWalker(_, 129);
+function o1(a, l) {
+  if (!M2(a) || !a.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return g2 !== void 0 ? g2.createHTML(l) : l;
 }
-const h1 = (a, l) => {
+const v1 = (a, l) => {
   const c = a.length - 1, e = [];
   let s, i = l === 2 ? "<svg>" : l === 3 ? "<math>" : "", n = E;
   for (let o = 0; o < c; o++) {
     const t = a[o];
-    let m, p, d = -1, f = 0;
-    for (; f < t.length && (n.lastIndex = f, p = n.exec(t), p !== null); ) f = n.lastIndex, n === E ? p[1] === "!--" ? n = g2 : p[1] !== void 0 ? n = x2 : p[2] !== void 0 ? (J2.test(p[2]) && (s = RegExp("</" + p[2], "g")), n = C) : p[3] !== void 0 && (n = C) : n === C ? p[0] === ">" ? (n = s ?? E, d = -1) : p[1] === void 0 ? d = -2 : (d = n.lastIndex - p[2].length, m = p[1], n = p[3] === void 0 ? C : p[3] === '"' ? B2 : C2) : n === B2 || n === C2 ? n = C : n === g2 || n === x2 ? n = E : (n = C, s = void 0);
-    const z = n === C && a[o + 1].startsWith("/>") ? " " : "";
-    i += n === E ? t + p1 : d >= 0 ? (e.push(m), t.slice(0, d) + X2 + t.slice(d) + v + z) : t + v + (d === -2 ? o : z);
+    let d, z, m = -1, p = 0;
+    for (; p < t.length && (n.lastIndex = p, z = n.exec(t), z !== null); ) p = n.lastIndex, n === E ? z[1] === "!--" ? n = x2 : z[1] !== void 0 ? n = C2 : z[2] !== void 0 ? (n1.test(z[2]) && (s = RegExp("</" + z[2], "g")), n = C) : z[3] !== void 0 && (n = C) : n === C ? z[0] === ">" ? (n = s ?? E, m = -1) : z[1] === void 0 ? m = -2 : (m = n.lastIndex - z[2].length, d = z[1], n = z[3] === void 0 ? C : z[3] === '"' ? S2 : B2) : n === S2 || n === B2 ? n = C : n === x2 || n === C2 ? n = E : (n = C, s = void 0);
+    const h = n === C && a[o + 1].startsWith("/>") ? " " : "";
+    i += n === E ? t + w1 : m >= 0 ? (e.push(d), t.slice(0, m) + s1 + t.slice(m) + g + h) : t + g + (m === -2 ? o : h);
   }
-  return [l1(a, i + (a[c] || "<?>") + (l === 2 ? "</svg>" : l === 3 ? "</math>" : "")), e];
+  return [o1(a, i + (a[c] || "<?>") + (l === 2 ? "</svg>" : l === 3 ? "</math>" : "")), e];
 };
 class U {
   constructor({ strings: l, _$litType$: c }, e) {
     let s;
     this.parts = [];
     let i = 0, n = 0;
-    const o = l.length - 1, t = this.parts, [m, p] = h1(l, c);
-    if (this.el = U.createElement(m, e), S.currentNode = this.el.content, c === 2 || c === 3) {
-      const d = this.el.content.firstChild;
-      d.replaceWith(...d.childNodes);
+    const o = l.length - 1, t = this.parts, [d, z] = v1(l, c);
+    if (this.el = U.createElement(d, e), S.currentNode = this.el.content, c === 2 || c === 3) {
+      const m = this.el.content.firstChild;
+      m.replaceWith(...m.childNodes);
     }
     for (; (s = S.nextNode()) !== null && t.length < o; ) {
       if (s.nodeType === 1) {
-        if (s.hasAttributes()) for (const d of s.getAttributeNames()) if (d.endsWith(X2)) {
-          const f = p[n++], z = s.getAttribute(d).split(v), k = /([.?@])?(.*)/.exec(f);
-          t.push({ type: 1, index: i, name: k[2], strings: z, ctor: k[1] === "." ? M1 : k[1] === "?" ? L1 : k[1] === "@" ? u1 : J }), s.removeAttribute(d);
-        } else d.startsWith(v) && (t.push({ type: 6, index: i }), s.removeAttribute(d));
-        if (J2.test(s.tagName)) {
-          const d = s.textContent.split(v), f = d.length - 1;
-          if (f > 0) {
+        if (s.hasAttributes()) for (const m of s.getAttributeNames()) if (m.endsWith(s1)) {
+          const p = z[n++], h = s.getAttribute(m).split(g), k = /([.?@])?(.*)/.exec(p);
+          t.push({ type: 1, index: i, name: k[2], strings: h, ctor: k[1] === "." ? x1 : k[1] === "?" ? C1 : k[1] === "@" ? B1 : J }), s.removeAttribute(m);
+        } else m.startsWith(g) && (t.push({ type: 6, index: i }), s.removeAttribute(m));
+        if (n1.test(s.tagName)) {
+          const m = s.textContent.split(g), p = m.length - 1;
+          if (p > 0) {
             s.textContent = W ? W.emptyScript : "";
-            for (let z = 0; z < f; z++) s.append(d[z], R()), S.nextNode(), t.push({ type: 2, index: ++i });
-            s.append(d[f], R());
+            for (let h = 0; h < p; h++) s.append(m[h], R()), S.nextNode(), t.push({ type: 2, index: ++i });
+            s.append(m[p], R());
           }
         }
-      } else if (s.nodeType === 8) if (s.data === K2) t.push({ type: 2, index: i });
+      } else if (s.nodeType === 8) if (s.data === i1) t.push({ type: 2, index: i });
       else {
-        let d = -1;
-        for (; (d = s.data.indexOf(v, d + 1)) !== -1; ) t.push({ type: 7, index: i }), d += v.length - 1;
+        let m = -1;
+        for (; (m = s.data.indexOf(g, m + 1)) !== -1; ) t.push({ type: 7, index: i }), m += g.length - 1;
       }
       i++;
     }
@@ -309,7 +309,7 @@ function A(a, l, c = a, e) {
   const i = N(l) ? void 0 : l._$litDirective$;
   return s?.constructor !== i && (s?._$AO?.(!1), i === void 0 ? s = void 0 : (s = new i(a), s._$AT(a, c, e)), e !== void 0 ? (c._$Co ??= [])[e] = s : c._$Cl = s), s !== void 0 && (l = A(a, s._$AS(a, l.values), s, e)), l;
 }
-class k1 {
+class g1 {
   constructor(l, c) {
     this._$AV = [], this._$AN = void 0, this._$AD = l, this._$AM = c;
   }
@@ -325,8 +325,8 @@ class k1 {
     let i = S.nextNode(), n = 0, o = 0, t = e[0];
     for (; t !== void 0; ) {
       if (n === t.index) {
-        let m;
-        t.type === 2 ? m = new P(i, i.nextSibling, this, l) : t.type === 1 ? m = new t.ctor(i, t.name, t.strings, this, l) : t.type === 6 && (m = new b1(i, this, l)), this._$AV.push(m), t = e[++o];
+        let d;
+        t.type === 2 ? d = new P(i, i.nextSibling, this, l) : t.type === 1 ? d = new t.ctor(i, t.name, t.strings, this, l) : t.type === 6 && (d = new S1(i, this, l)), this._$AV.push(d), t = e[++o];
       }
       n !== t?.index && (i = S.nextNode(), n++);
     }
@@ -342,7 +342,7 @@ class P {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(l, c, e, s) {
-    this.type = 2, this._$AH = h, this._$AN = void 0, this._$AA = l, this._$AB = c, this._$AM = e, this.options = s, this._$Cv = s?.isConnected ?? !0;
+    this.type = 2, this._$AH = M, this._$AN = void 0, this._$AA = l, this._$AB = c, this._$AM = e, this.options = s, this._$Cv = s?.isConnected ?? !0;
   }
   get parentNode() {
     let l = this._$AA.parentNode;
@@ -356,7 +356,7 @@ class P {
     return this._$AB;
   }
   _$AI(l, c = this) {
-    l = A(this, l, c), N(l) ? l === h || l == null || l === "" ? (this._$AH !== h && this._$AR(), this._$AH = h) : l !== this._$AH && l !== q && this._(l) : l._$litType$ !== void 0 ? this.$(l) : l.nodeType !== void 0 ? this.T(l) : f1(l) ? this.k(l) : this._(l);
+    l = A(this, l, c), N(l) ? l === M || l == null || l === "" ? (this._$AH !== M && this._$AR(), this._$AH = M) : l !== this._$AH && l !== q && this._(l) : l._$litType$ !== void 0 ? this.$(l) : l.nodeType !== void 0 ? this.T(l) : y1(l) ? this.k(l) : this._(l);
   }
   O(l) {
     return this._$AA.parentNode.insertBefore(l, this._$AB);
@@ -365,22 +365,22 @@ class P {
     this._$AH !== l && (this._$AR(), this._$AH = this.O(l));
   }
   _(l) {
-    this._$AH !== h && N(this._$AH) ? this._$AA.nextSibling.data = l : this.T(_.createTextNode(l)), this._$AH = l;
+    this._$AH !== M && N(this._$AH) ? this._$AA.nextSibling.data = l : this.T(_.createTextNode(l)), this._$AH = l;
   }
   $(l) {
-    const { values: c, _$litType$: e } = l, s = typeof e == "number" ? this._$AC(l) : (e.el === void 0 && (e.el = U.createElement(l1(e.h, e.h[0]), this.options)), e);
+    const { values: c, _$litType$: e } = l, s = typeof e == "number" ? this._$AC(l) : (e.el === void 0 && (e.el = U.createElement(o1(e.h, e.h[0]), this.options)), e);
     if (this._$AH?._$AD === s) this._$AH.p(c);
     else {
-      const i = new k1(s, this), n = i.u(this.options);
+      const i = new g1(s, this), n = i.u(this.options);
       i.p(c), this.T(n), this._$AH = i;
     }
   }
   _$AC(l) {
-    let c = _2.get(l.strings);
-    return c === void 0 && _2.set(l.strings, c = new U(l)), c;
+    let c = q2.get(l.strings);
+    return c === void 0 && q2.set(l.strings, c = new U(l)), c;
   }
   k(l) {
-    k2(this._$AH) || (this._$AH = [], this._$AR());
+    M2(this._$AH) || (this._$AH = [], this._$AR());
     const c = this._$AH;
     let e, s = 0;
     for (const i of l) s === c.length ? c.push(e = new P(this.O(R()), this.O(R()), this, this.options)) : e = c[s], e._$AI(i), s++;
@@ -388,8 +388,8 @@ class P {
   }
   _$AR(l = this._$AA.nextSibling, c) {
     for (this._$AP?.(!1, !0, c); l !== this._$AB; ) {
-      const e = y2(l).nextSibling;
-      y2(l).remove(), l = e;
+      const e = v2(l).nextSibling;
+      v2(l).remove(), l = e;
     }
   }
   setConnected(l) {
@@ -404,7 +404,7 @@ class J {
     return this._$AM._$AU;
   }
   constructor(l, c, e, s, i) {
-    this.type = 1, this._$AH = h, this._$AN = void 0, this.element = l, this.name = c, this._$AM = s, this.options = i, e.length > 2 || e[0] !== "" || e[1] !== "" ? (this._$AH = Array(e.length - 1).fill(new String()), this.strings = e) : this._$AH = h;
+    this.type = 1, this._$AH = M, this._$AN = void 0, this.element = l, this.name = c, this._$AM = s, this.options = i, e.length > 2 || e[0] !== "" || e[1] !== "" ? (this._$AH = Array(e.length - 1).fill(new String()), this.strings = e) : this._$AH = M;
   }
   _$AI(l, c = this, e, s) {
     const i = this.strings;
@@ -412,45 +412,45 @@ class J {
     if (i === void 0) l = A(this, l, c, 0), n = !N(l) || l !== this._$AH && l !== q, n && (this._$AH = l);
     else {
       const o = l;
-      let t, m;
-      for (l = i[0], t = 0; t < i.length - 1; t++) m = A(this, o[e + t], c, t), m === q && (m = this._$AH[t]), n ||= !N(m) || m !== this._$AH[t], m === h ? l = h : l !== h && (l += (m ?? "") + i[t + 1]), this._$AH[t] = m;
+      let t, d;
+      for (l = i[0], t = 0; t < i.length - 1; t++) d = A(this, o[e + t], c, t), d === q && (d = this._$AH[t]), n ||= !N(d) || d !== this._$AH[t], d === M ? l = M : l !== M && (l += (d ?? "") + i[t + 1]), this._$AH[t] = d;
     }
     n && !s && this.j(l);
   }
   j(l) {
-    l === h ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, l ?? "");
+    l === M ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, l ?? "");
   }
 }
-class M1 extends J {
+class x1 extends J {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(l) {
-    this.element[this.name] = l === h ? void 0 : l;
+    this.element[this.name] = l === M ? void 0 : l;
   }
 }
-class L1 extends J {
+class C1 extends J {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(l) {
-    this.element.toggleAttribute(this.name, !!l && l !== h);
+    this.element.toggleAttribute(this.name, !!l && l !== M);
   }
 }
-class u1 extends J {
+class B1 extends J {
   constructor(l, c, e, s, i) {
     super(l, c, e, s, i), this.type = 5;
   }
   _$AI(l, c = this) {
-    if ((l = A(this, l, c, 0) ?? h) === q) return;
-    const e = this._$AH, s = l === h && e !== h || l.capture !== e.capture || l.once !== e.once || l.passive !== e.passive, i = l !== h && (e === h || s);
+    if ((l = A(this, l, c, 0) ?? M) === q) return;
+    const e = this._$AH, s = l === M && e !== M || l.capture !== e.capture || l.once !== e.once || l.passive !== e.passive, i = l !== M && (e === M || s);
     s && this.element.removeEventListener(this.name, this, e), i && this.element.addEventListener(this.name, this, l), this._$AH = l;
   }
   handleEvent(l) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, l) : this._$AH.handleEvent(l);
   }
 }
-class b1 {
+class S1 {
   constructor(l, c, e) {
     this.element = l, this.type = 6, this._$AN = void 0, this._$AM = c, this.options = e;
   }
@@ -461,9 +461,9 @@ class b1 {
     A(this, l);
   }
 }
-const w1 = { I: P }, y1 = h2.litHtmlPolyfillSupport;
-y1?.(U, P), (h2.litHtmlVersions ??= []).push("3.3.3");
-const v1 = (a, l, c) => {
+const _1 = { I: P }, q1 = k2.litHtmlPolyfillSupport;
+q1?.(U, P), (k2.litHtmlVersions ??= []).push("3.3.3");
+const $1 = (a, l, c) => {
   const e = c?.renderBefore ?? l;
   let s = e._$litPart$;
   if (s === void 0) {
@@ -472,8 +472,8 @@ const v1 = (a, l, c) => {
   }
   return s._$AI(a), s;
 };
-const M2 = globalThis;
-let g = class extends $ {
+const u2 = globalThis;
+let x = class extends $ {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -483,7 +483,7 @@ let g = class extends $ {
   }
   update(l) {
     const c = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(l), this._$Do = v1(c, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(l), this._$Do = $1(c, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -495,22 +495,22 @@ let g = class extends $ {
     return q;
   }
 };
-g._$litElement$ = !0, g.finalized = !0, M2.litElementHydrateSupport?.({ LitElement: g });
-const g1 = M2.litElementPolyfillSupport;
-g1?.({ LitElement: g });
-(M2.litElementVersions ??= []).push("4.2.2");
-const c1 = ':host{--nq-p-parchment-top: #f0e4c7;--nq-p-parchment-bottom: #ddcca3;--nq-p-parchment: radial-gradient(ellipse at 25% 10%, rgba(255,255,255,.5), transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(120,86,44,.28), transparent 60%), repeating-linear-gradient(93deg, rgba(150,115,70,.05) 0 2px, transparent 2px 6px), repeating-linear-gradient(2deg, rgba(150,115,70,.04) 0 3px, transparent 3px 7px), linear-gradient(var(--nq-p-parchment-top), var(--nq-p-parchment-bottom));--nq-p-vignette: inset 0 0 200px rgba(80,52,20,.35);--nq-p-card-open: linear-gradient(#fdf7e6, #f2e7c9);--nq-p-card-done: linear-gradient(#f0e8d3, #e6dcc2);--nq-p-card-panel: linear-gradient(#fcf6e6, #f1e6ca);--nq-p-card-border: rgba(120,88,48,.38);--nq-p-panel-border: rgba(92,62,26,.4);--nq-p-card-shadow: 0 3px 0 rgba(120,88,48,.2), inset 0 1px 0 rgba(255,255,255,.7);--nq-p-panel-shadow: 0 6px 0 rgba(92,62,26,.18), inset 0 2px 0 rgba(255,255,255,.7);--nq-p-frame-outer: 2px solid rgba(92,62,26,.45);--nq-p-frame-inner: 1px solid rgba(92,62,26,.28);--nq-p-rule: 2px solid rgba(92,62,26,.35);--nq-p-ink: #2b1f14;--nq-p-ink-secondary: #5c452a;--nq-p-ink-muted: #6f6455;--nq-p-ink-away: #4d4433;--nq-p-ink-late: #8f1526;--nq-brand-blue: #3B3AB8;--nq-brand-purple: #A035CC;--nq-brand-gradient: linear-gradient(135deg, var(--nq-brand-blue), var(--nq-brand-purple));--nq-p-icon-tile: var(--nq-brand-gradient);--nq-p-icon-tile-done: rgba(92,62,26,.16);--nq-p-crest: var(--nq-brand-gradient);--nq-p-crest-away: linear-gradient(135deg, #6b6b7a, #7a7286);--nq-p-seal: radial-gradient(circle at 35% 30%, #a8283a, #6d1322);--nq-p-seal-shadow: 0 4px 10px rgba(60,10,20,.4), inset 0 0 0 4px rgba(255,255,255,.14);--nq-p-seal-size: 78px;--nq-p-dock-bg: rgba(43,31,20,.9);--nq-p-dock-ink: #f7efdb;--nq-p-dock-ink-secondary: #d8c9a6;--nq-p-dock-divider: rgba(233,220,189,.3);--nq-p-dock-height: 84px;--nq-p-font-display: "Cinzel Decorative", Cinzel, serif;--nq-p-font-heading: Cinzel, serif;--nq-p-font-body: Nunito, system-ui, sans-serif;--nq-p-size-hero: 86px;--nq-p-size-wordmark: 66px;--nq-p-size-title: 56px;--nq-p-size-name: 48px;--nq-p-size-section: 32px;--nq-p-size-quest: 30px;--nq-p-size-body: 22px;--nq-p-size-label: 21px;--nq-p-track-label: .14em;--nq-p-track-kicker: .3em;--nq-p-quest-min-height: 116px;--nq-p-quest-gap: 24px;--nq-p-quest-pad: 22px;--nq-p-tile-size: 64px;--nq-p-button-height: 72px;--nq-p-button-min-width: 150px;--nq-p-confirm-button: 108px;--nq-p-radius-card: 12px;--nq-p-radius-panel: 20px;--nq-p-radius-pill: 9999px;--nq-p-page-inset: 62px;--nq-p-frame-inset: 26px;--nq-ease-out: cubic-bezier(0, 0, .2, 1);--nq-dur-micro: .12s;--nq-dur-base: .2s;--nq-dur-modal: .35s}';
+x._$litElement$ = !0, x.finalized = !0, u2.litElementHydrateSupport?.({ LitElement: x });
+const A1 = u2.litElementPolyfillSupport;
+A1?.({ LitElement: x });
+(u2.litElementVersions ??= []).push("4.2.2");
+const r1 = ':host{--nq-p-parchment-top: #f0e4c7;--nq-p-parchment-bottom: #ddcca3;--nq-p-parchment: radial-gradient(ellipse at 25% 10%, rgba(255,255,255,.5), transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(120,86,44,.28), transparent 60%), repeating-linear-gradient(93deg, rgba(150,115,70,.05) 0 2px, transparent 2px 6px), repeating-linear-gradient(2deg, rgba(150,115,70,.04) 0 3px, transparent 3px 7px), linear-gradient(var(--nq-p-parchment-top), var(--nq-p-parchment-bottom));--nq-p-vignette: inset 0 0 200px rgba(80,52,20,.35);--nq-p-card-open: linear-gradient(#fdf7e6, #f2e7c9);--nq-p-card-done: linear-gradient(#f0e8d3, #e6dcc2);--nq-p-card-panel: linear-gradient(#fcf6e6, #f1e6ca);--nq-p-card-border: rgba(120,88,48,.38);--nq-p-panel-border: rgba(92,62,26,.4);--nq-p-card-shadow: 0 3px 0 rgba(120,88,48,.2), inset 0 1px 0 rgba(255,255,255,.7);--nq-p-panel-shadow: 0 6px 0 rgba(92,62,26,.18), inset 0 2px 0 rgba(255,255,255,.7);--nq-p-frame-outer: 2px solid rgba(92,62,26,.45);--nq-p-frame-inner: 1px solid rgba(92,62,26,.28);--nq-p-rule: 2px solid rgba(92,62,26,.35);--nq-p-ink: #2b1f14;--nq-p-ink-secondary: #5c452a;--nq-p-ink-muted: #6f6455;--nq-p-ink-away: #4d4433;--nq-p-ink-late: #8f1526;--nq-brand-blue: #3B3AB8;--nq-brand-purple: #A035CC;--nq-brand-gradient: linear-gradient(135deg, var(--nq-brand-blue), var(--nq-brand-purple));--nq-p-icon-tile: var(--nq-brand-gradient);--nq-p-icon-tile-done: rgba(92,62,26,.16);--nq-p-crest: var(--nq-brand-gradient);--nq-p-crest-away: linear-gradient(135deg, #6b6b7a, #7a7286);--nq-p-seal: radial-gradient(circle at 35% 30%, #a8283a, #6d1322);--nq-p-seal-shadow: 0 4px 10px rgba(60,10,20,.4), inset 0 0 0 4px rgba(255,255,255,.14);--nq-p-seal-size: 78px;--nq-p-dock-bg: rgba(43,31,20,.9);--nq-p-dock-ink: #f7efdb;--nq-p-dock-ink-secondary: #d8c9a6;--nq-p-dock-divider: rgba(233,220,189,.3);--nq-p-dock-height: 84px;--nq-p-font-display: "Cinzel Decorative", Cinzel, serif;--nq-p-font-heading: Cinzel, serif;--nq-p-font-body: Nunito, system-ui, sans-serif;--nq-p-size-hero: 86px;--nq-p-size-wordmark: 66px;--nq-p-size-title: 56px;--nq-p-size-name: 48px;--nq-p-size-section: 32px;--nq-p-size-quest: 30px;--nq-p-size-body: 22px;--nq-p-size-label: 21px;--nq-p-track-label: .14em;--nq-p-track-kicker: .3em;--nq-p-quest-min-height: 116px;--nq-p-quest-gap: 24px;--nq-p-quest-pad: 22px;--nq-p-tile-size: 64px;--nq-p-button-height: 72px;--nq-p-button-min-width: 150px;--nq-p-confirm-button: 108px;--nq-p-radius-card: 12px;--nq-p-radius-panel: 20px;--nq-p-radius-pill: 9999px;--nq-p-page-inset: 62px;--nq-p-frame-inset: 26px;--nq-ease-out: cubic-bezier(0, 0, .2, 1);--nq-dur-micro: .12s;--nq-dur-base: .2s;--nq-dur-modal: .35s}';
 function Y(a) {
   window.customCards = window.customCards ?? [], window.customCards.push(a);
 }
-const x1 = [
+const T1 = [
   "nestquest_quest_completed",
   "nestquest_quest_uncompleted",
   "nestquest_quest_missed",
   "nestquest_child_day_complete"
-], q2 = /* @__PURE__ */ new Map();
+], $2 = /* @__PURE__ */ new Map();
 function G(a, l) {
-  const c = `${a ?? "local"}|${JSON.stringify(l)}`, e = q2.get(c);
+  const c = `${a ?? "local"}|${JSON.stringify(l)}`, e = $2.get(c);
   if (e)
     return e;
   let s;
@@ -522,9 +522,9 @@ function G(a, l) {
   } catch {
     s = new Intl.DateTimeFormat("en-US", l);
   }
-  return q2.set(c, s), s;
+  return $2.set(c, s), s;
 }
-function C1(a) {
+function P1(a) {
   const l = a?.config;
   if (!l || typeof l != "object")
     return;
@@ -534,14 +534,14 @@ function C1(a) {
 function e2(a, l) {
   return `${G(l, { weekday: "long" }).format(a)}, ${G(l, { month: "short", day: "numeric" }).format(a)}`;
 }
-function B1(a, l) {
+function E1(a, l) {
   return G(l, {
     hour: "numeric",
     minute: "2-digit",
     hour12: !0
   }).format(a);
 }
-const S1 = {
+const H1 = {
   "clear-night": "Clear",
   cloudy: "Cloudy",
   exceptional: "Clear",
@@ -557,7 +557,7 @@ const S1 = {
   sunny: "Sunny",
   windy: "Windy",
   "windy-variant": "Windy"
-}, _1 = {
+}, D1 = {
   "clear-night": "Clear night skies",
   cloudy: "Grey skies today",
   exceptional: "A striking day",
@@ -574,7 +574,7 @@ const S1 = {
   windy: "A blustery day",
   "windy-variant": "A blustery day"
 };
-function $2(a) {
+function A2(a) {
   return typeof a == "string" ? a.trim() : "";
 }
 function a2(a, l) {
@@ -583,22 +583,22 @@ function a2(a, l) {
   const c = typeof a == "number" ? a : Number(a);
   return Number.isFinite(c) ? c : l;
 }
-function q1(a) {
+function F1(a) {
   if (a === null || typeof a != "object" || Array.isArray(a))
     return "";
   const l = a.slug;
   return typeof l == "string" ? l.trim() : "";
 }
-function A2(a) {
+function T2(a) {
   return Number.isFinite(a) ? Math.min(100, Math.max(0, a)) : 0;
 }
-function T2(a) {
+function P2(a) {
   return Math.max(0, Math.round(a));
 }
-function $1(a) {
+function R1(a) {
   return a.split(/[-_]+/).filter(Boolean).map((l) => l.charAt(0).toUpperCase() + l.slice(1)).join(" ");
 }
-function A1(a, l) {
+function N1(a, l) {
   const c = G(l, {
     year: "numeric",
     month: "2-digit",
@@ -620,7 +620,7 @@ function A1(a, l) {
   );
   return Number.isFinite(s) ? s - a : 0;
 }
-function T1(a, l) {
+function U1(a, l) {
   if (typeof a != "string")
     return null;
   const c = a.split("-");
@@ -633,17 +633,17 @@ function T1(a, l) {
     const t = new Date(e, s - 1, i);
     return Number.isNaN(t.getTime()) ? null : t;
   }
-  const n = Date.UTC(e, s - 1, i), o = new Date(n - A1(n, l));
+  const n = Date.UTC(e, s - 1, i), o = new Date(n - N1(n, l));
   return Number.isNaN(o.getTime()) ? null : o;
 }
-function P1(a) {
-  const l = S1[a];
+function I1(a) {
+  const l = H1[a];
   return l || a.charAt(0).toUpperCase() + a.slice(1);
 }
-function E1(a, l) {
-  return _1[a] ?? l;
+function O1(a, l) {
+  return D1[a] ?? l;
 }
-const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 24.1 50 26 55.5 24.1Z M100 50 75.9 44.5 74 50 75.9 55.5Z M50 97 55.5 75.9 50 74 44.5 75.9Z M0 50 24.1 55.5 26 50 24.1 44.5Z M29.1 29.1 29.7 36.3 36.3 29.7Z M70.9 29.1 63.7 29.7 70.3 36.3Z M70.9 70.9 70.3 63.7 63.7 70.3Z M29.1 70.9 36.3 70.3 29.7 63.7Z", H1 = "M50 26.5 70.4 38.2 70.4 61.8 50 73.5 29.6 61.8 29.6 38.2Z", D1 = "M29.6 38.2H70.4M29.6 61.8H70.4M50 26.5 36.5 38.2M50 26.5 63.5 38.2M50 73.5 36.5 61.8M50 73.5 63.5 61.8M36.5 38.2V61.8M63.5 38.2V61.8M29.6 38.2 36.5 61.8M36.5 38.2 29.6 61.8M70.4 38.2 63.5 61.8M63.5 38.2 70.4 61.8", F1 = r`<svg
+const E2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", H2 = "M50 3 44.5 24.1 50 26 55.5 24.1Z M100 50 75.9 44.5 74 50 75.9 55.5Z M50 97 55.5 75.9 50 74 44.5 75.9Z M0 50 24.1 55.5 26 50 24.1 44.5Z M29.1 29.1 29.7 36.3 36.3 29.7Z M70.9 29.1 63.7 29.7 70.3 36.3Z M70.9 70.9 70.3 63.7 63.7 70.3Z M29.1 70.9 36.3 70.3 29.7 63.7Z", j1 = "M50 26.5 70.4 38.2 70.4 61.8 50 73.5 29.6 61.8 29.6 38.2Z", W1 = "M29.6 38.2H70.4M29.6 61.8H70.4M50 26.5 36.5 38.2M50 26.5 63.5 38.2M50 73.5 36.5 61.8M50 73.5 63.5 61.8M36.5 38.2V61.8M63.5 38.2V61.8M29.6 38.2 36.5 61.8M36.5 38.2 29.6 61.8M70.4 38.2 63.5 61.8M63.5 38.2 70.4 61.8", G1 = r`<svg
   class="monogram"
   viewBox="0 0 100 100"
   aria-hidden="true"
@@ -663,11 +663,11 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     </linearGradient>
     <mask id="nq-monogram-points-gap" maskUnits="userSpaceOnUse">
       <rect width="100" height="100" fill="#fff" />
-      <path d=${E2} stroke="#000" stroke-width="3.5" />
+      <path d=${H2} stroke="#000" stroke-width="3.5" />
     </mask>
     <mask id="nq-monogram-facets" maskUnits="userSpaceOnUse">
       <rect width="100" height="100" fill="#fff" />
-      <path d=${D1} stroke="#000" stroke-width="1.6" />
+      <path d=${W1} stroke="#000" stroke-width="1.6" />
       <text
         x="50"
         y="59.4"
@@ -683,7 +683,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     </mask>
   </defs>
   <g fill="url(#nq-monogram-fill)">
-    <path d=${E2} />
+    <path d=${H2} />
     <g mask="url(#nq-monogram-points-gap)">
       <circle
         cx="50"
@@ -693,10 +693,10 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
         stroke="url(#nq-monogram-fill)"
         stroke-width="6.5"
       />
-      <path mask="url(#nq-monogram-facets)" d=${H1} />
+      <path mask="url(#nq-monogram-facets)" d=${j1} />
     </g>
   </g>
-</svg>`, R1 = f2`
+</svg>`, V1 = e1`
   * {
     box-sizing: border-box;
   }
@@ -850,7 +850,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     width: 188px;
     height: 214px;
     padding: 4px;
-    clip-path: ${w(P2)};
+    clip-path: ${w(E2)};
     background: rgba(255, 255, 255, 0.22);
   }
 
@@ -861,7 +861,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     align-items: center;
     justify-content: center;
     padding-bottom: 70px;
-    clip-path: ${w(P2)};
+    clip-path: ${w(E2)};
     background: var(--nq-p-crest);
   }
 
@@ -1080,7 +1080,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     font-weight: 800;
     line-height: 1;
   }
-`, N1 = r`<svg
+`, Q1 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -1091,7 +1091,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
 >
   <circle cx="12" cy="12" r="10"></circle>
   <path d="m9 12 2 2 4-4"></path>
-</svg>`, U1 = r`<svg
+</svg>`, Z1 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -1102,7 +1102,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
 >
   <path d="M3.5 21 12 3.5 20.5 21"></path>
   <path d="M9 21l3-8 3 8"></path>
-</svg>`, O1 = r`<svg
+</svg>`, X1 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -1113,7 +1113,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
 >
   <circle cx="12" cy="12" r="10"></circle>
   <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-</svg>`, I1 = r`<svg
+</svg>`, K1 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -1125,7 +1125,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
   <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
   <path d="M12 9v4"></path>
   <path d="M12 17h.01"></path>
-</svg>`, j1 = r`<svg
+</svg>`, J1 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -1136,15 +1136,15 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
 >
   <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
   <path d="m2 2 20 20"></path>
-</svg>`, H2 = {
-  icon: I1,
+</svg>`, D2 = {
+  icon: K1,
   headline: "NestQuest is not set up yet",
   body: "A parent needs to finish setting up NestQuest before the party can gather."
-}, W1 = {
-  icon: j1,
+}, Y1 = {
+  icon: J1,
   headline: "The records cannot be reached",
   body: "The party's records are quiet right now. NestQuest will return shortly."
-}, G1 = r`<svg
+}, l4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -1159,7 +1159,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
   <path d="m19.07 4.93-1.41 1.41"></path>
   <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
   <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
-</svg>`, V = class V extends g {
+</svg>`, V = class V extends x {
   constructor() {
     super(...arguments), this._now = /* @__PURE__ */ new Date(), this._unsubs = [], this._subscribed = !1, this._subGeneration = 0;
   }
@@ -1186,7 +1186,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
         c === this._subGeneration && (this._unsubscribeLive(), this._armSubscribeRetry());
       });
     };
-    for (const s of x1)
+    for (const s of T1)
       e(
         l.subscribeEvents(() => this.requestUpdate(), s)
       );
@@ -1227,7 +1227,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
         <div class="frame frame-inner"></div>
         <div class="wordmark-row">
           <span class="rule"></span>
-          ${F1}
+          ${G1}
           <span class="wordmark">NestQuest</span>
           <span class="rule"></span>
         </div>
@@ -1251,7 +1251,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
    *  apply. */
   _timeZone() {
     const l = this._state("sensor.nestquest_household_quests_due_today")?.attributes?.timezone;
-    return typeof l == "string" && l.trim() ? l.trim() : C1(this.hass);
+    return typeof l == "string" && l.trim() ? l.trim() : P1(this.hass);
   }
   _state(l) {
     const e = this.hass?.states?.[l];
@@ -1275,7 +1275,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     const c = this._state(
       "sensor.nestquest_household_quests_due_today"
     )?.attributes?.child_roster;
-    return Array.isArray(c) ? c.map((e) => q1(e)).filter((e) => e.length > 0) : [];
+    return Array.isArray(c) ? c.map((e) => F1(e)).filter((e) => e.length > 0) : [];
   }
   _plates() {
     return this._childSlugs().map((l) => this._plate(l));
@@ -1287,32 +1287,32 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
       `sensor.nestquest_${l}_completion_pct_today`
     ), n = this._state(
       `binary_sensor.nestquest_${l}_present_today`
-    ), o = e?.attributes ?? {}, t = T2(a2(e?.state, 0)), m = T2(a2(s?.state, 0)), p = i ? a2(i.state, Number.NaN) : Number.NaN, d = Number.isFinite(p) ? A2(p) : t > 0 ? A2(m / t * 100) : 0;
-    let f = !0;
-    const z = o.present;
-    typeof z == "boolean" ? f = z : n && (f = String(n.state ?? "").trim().toLowerCase() === "on");
+    ), o = e?.attributes ?? {}, t = P2(a2(e?.state, 0)), d = P2(a2(s?.state, 0)), z = i ? a2(i.state, Number.NaN) : Number.NaN, m = Number.isFinite(z) ? T2(z) : t > 0 ? T2(d / t * 100) : 0;
+    let p = !0;
+    const h = o.present;
+    typeof h == "boolean" ? p = h : n && (p = String(n.state ?? "").trim().toLowerCase() === "on");
     let k = "";
-    const M = o.child_name;
-    if (typeof M == "string" && M.trim())
-      k = M.trim();
+    const f = o.child_name;
+    if (typeof f == "string" && f.trim())
+      k = f.trim();
     else {
       const l2 = n?.attributes?.child_name;
       typeof l2 == "string" && l2.trim() && (k = l2.trim());
     }
-    k || (k = $1(l));
-    const L = T1(
+    k || (k = R1(l));
+    const u = U1(
       n?.attributes?.next_present,
       this._timeZone()
-    ), x = L ? `Returns ${e2(L, this._timeZone())}` : null;
+    ), y = u ? `Returns ${e2(u, this._timeZone())}` : null;
     return {
       slug: l,
       name: k,
       initial: (k.charAt(0) || "?").toUpperCase(),
-      present: c === null ? f : !1,
-      completed: m,
+      present: c === null ? p : !1,
+      completed: d,
       due: t,
-      pct: d,
-      returns: x,
+      pct: m,
+      returns: y,
       unresolved: c
     };
   }
@@ -1329,7 +1329,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
   }
   _boardNotice() {
     const l = this._plates();
-    return l.length === 0 ? H2 : l.every((c) => c.unresolved !== null) ? l.some((c) => c.unresolved === "stale") ? W1 : H2 : null;
+    return l.length === 0 ? D2 : l.every((c) => c.unresolved !== null) ? l.some((c) => c.unresolved === "stale") ? Y1 : D2 : null;
   }
   _renderNotice(l) {
     return r`
@@ -1352,7 +1352,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
           </span>
           <span class="name">${l.name}</span>
           <span class="pill away">
-            ${O1}
+            ${X1}
             <span>Unknown</span>
           </span>
           <span class="progress-line">&mdash;</span>
@@ -1372,7 +1372,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
           </span>
           <span class="name">${l.name}</span>
           <span class="pill">
-            ${N1}
+            ${Q1}
             <span>Home today</span>
           </span>
           <span class="progress-line">
@@ -1391,7 +1391,7 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
         </span>
         <span class="name">${l.name}</span>
         <span class="pill away">
-          ${U1}
+          ${Z1}
           <span>On travels</span>
         </span>
         <span class="progress-line">${l.returns ?? "Returns —"}</span>
@@ -1400,11 +1400,11 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     `;
   }
   _openQuestLog(l) {
-    const c = $2(this._config?.quest_log_path);
+    const c = A2(this._config?.quest_log_path);
     c && (window.history.pushState(null, "", `${c.replace(/\/+$/, "")}/${l}`), window.dispatchEvent(new Event("location-changed")));
   }
   _dockWeather() {
-    const l = $2(this._config?.weather_entity);
+    const l = A2(this._config?.weather_entity);
     if (!l)
       return null;
     const c = this._state(l);
@@ -1419,8 +1419,8 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
     if (Array.isArray(o) && o.length > 0) {
       const t = o[0];
       if (t && typeof t == "object") {
-        const m = t;
-        i = this._optionalNumber(m.temperature), n = this._optionalNumber(m.templow);
+        const d = t;
+        i = this._optionalNumber(d.temperature), n = this._optionalNumber(d.templow);
       }
     }
     return {
@@ -1443,13 +1443,13 @@ const P2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", E2 = "M50 3 44.5 2
         <div class="dock">
           <span class="date">${e2(this._now, this._timeZone())}</span>
           <span class="divider"></span>
-          <span class="clock">${B1(this._now, this._timeZone())}</span>
+          <span class="clock">${E1(this._now, this._timeZone())}</span>
         </div>
       `;
-    const c = P1(l.condition), e = E1(l.condition, c), s = l.temperature === null ? h : r`<span class="temp">${Math.round(l.temperature)}°</span>`, i = l.high === null || l.low === null ? null : `${Math.round(l.high)}° / ${Math.round(l.low)}°`;
+    const c = I1(l.condition), e = O1(l.condition, c), s = l.temperature === null ? M : r`<span class="temp">${Math.round(l.temperature)}°</span>`, i = l.high === null || l.low === null ? null : `${Math.round(l.high)}° / ${Math.round(l.low)}°`;
     return r`
       <div class="dock">
-        ${G1}
+        ${l4}
         ${s}
         <span class="divider"></span>
         <span class="condition">
@@ -1465,16 +1465,16 @@ V.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 },
   _now: { state: !0 }
-}, V.styles = [w(c1), R1];
-let o2 = V;
-customElements.define("nestquest-party-board-card", o2);
+}, V.styles = [w(r1), V1];
+let r2 = V;
+customElements.define("nestquest-party-board-card", r2);
 Y({
   type: "nestquest-party-board-card",
   name: "NestQuest Party Board",
   description: "Kids' attract screen for present and away adventurers."
 });
-const V1 = { CHILD: 2 }, Q1 = (a) => (...l) => ({ _$litDirective$: a, values: l });
-let Z1 = class {
+const c4 = { CHILD: 2 }, e4 = (a) => (...l) => ({ _$litDirective$: a, values: l });
+let a4 = class {
   constructor(l) {
   }
   get _$AU() {
@@ -1490,11 +1490,11 @@ let Z1 = class {
     return this.render(...c);
   }
 };
-const { I: X1 } = w1, D2 = (a) => a, F2 = () => document.createComment(""), H = (a, l, c) => {
+const { I: s4 } = _1, F2 = (a) => a, R2 = () => document.createComment(""), H = (a, l, c) => {
   const e = a._$AA.parentNode, s = l === void 0 ? a._$AB : l._$AA;
   if (c === void 0) {
-    const i = e.insertBefore(F2(), s), n = e.insertBefore(F2(), s);
-    c = new X1(i, n, a, a.options);
+    const i = e.insertBefore(R2(), s), n = e.insertBefore(R2(), s);
+    c = new s4(i, n, a, a.options);
   } else {
     const i = c._$AB.nextSibling, n = c._$AM, o = n !== a;
     if (o) {
@@ -1504,22 +1504,22 @@ const { I: X1 } = w1, D2 = (a) => a, F2 = () => document.createComment(""), H = 
     if (i !== s || o) {
       let t = c._$AA;
       for (; t !== i; ) {
-        const m = D2(t).nextSibling;
-        D2(e).insertBefore(t, s), t = m;
+        const d = F2(t).nextSibling;
+        F2(e).insertBefore(t, s), t = d;
       }
     }
   }
   return c;
-}, B = (a, l, c = a) => (a._$AI(l, c), a), K1 = {}, J1 = (a, l = K1) => a._$AH = l, Y1 = (a) => a._$AH, s2 = (a) => {
+}, B = (a, l, c = a) => (a._$AI(l, c), a), i4 = {}, n4 = (a, l = i4) => a._$AH = l, t4 = (a) => a._$AH, s2 = (a) => {
   a._$AR(), a._$AA.remove();
 };
-const R2 = (a, l, c) => {
+const N2 = (a, l, c) => {
   const e = /* @__PURE__ */ new Map();
   for (let s = l; s <= c; s++) e.set(a[s], s);
   return e;
-}, N2 = Q1(class extends Z1 {
+}, U2 = e4(class extends a4 {
   constructor(a) {
-    if (super(a), a.type !== V1.CHILD) throw Error("repeat() can only be used in text expressions");
+    if (super(a), a.type !== c4.CHILD) throw Error("repeat() can only be used in text expressions");
   }
   dt(a, l, c) {
     let e;
@@ -1533,36 +1533,36 @@ const R2 = (a, l, c) => {
     return this.dt(a, l, c).values;
   }
   update(a, [l, c, e]) {
-    const s = Y1(a), { values: i, keys: n } = this.dt(l, c, e);
+    const s = t4(a), { values: i, keys: n } = this.dt(l, c, e);
     if (!Array.isArray(s)) return this.ut = n, i;
     const o = this.ut ??= [], t = [];
-    let m, p, d = 0, f = s.length - 1, z = 0, k = i.length - 1;
-    for (; d <= f && z <= k; ) if (s[d] === null) d++;
-    else if (s[f] === null) f--;
-    else if (o[d] === n[z]) t[z] = B(s[d], i[z]), d++, z++;
-    else if (o[f] === n[k]) t[k] = B(s[f], i[k]), f--, k--;
-    else if (o[d] === n[k]) t[k] = B(s[d], i[k]), H(a, t[k + 1], s[d]), d++, k--;
-    else if (o[f] === n[z]) t[z] = B(s[f], i[z]), H(a, s[d], s[f]), f--, z++;
-    else if (m === void 0 && (m = R2(n, z, k), p = R2(o, d, f)), m.has(o[d])) if (m.has(o[f])) {
-      const M = p.get(n[z]), L = M !== void 0 ? s[M] : null;
-      if (L === null) {
-        const x = H(a, s[d]);
-        B(x, i[z]), t[z] = x;
-      } else t[z] = B(L, i[z]), H(a, s[d], L), s[M] = null;
-      z++;
-    } else s2(s[f]), f--;
-    else s2(s[d]), d++;
-    for (; z <= k; ) {
-      const M = H(a, t[k + 1]);
-      B(M, i[z]), t[z++] = M;
+    let d, z, m = 0, p = s.length - 1, h = 0, k = i.length - 1;
+    for (; m <= p && h <= k; ) if (s[m] === null) m++;
+    else if (s[p] === null) p--;
+    else if (o[m] === n[h]) t[h] = B(s[m], i[h]), m++, h++;
+    else if (o[p] === n[k]) t[k] = B(s[p], i[k]), p--, k--;
+    else if (o[m] === n[k]) t[k] = B(s[m], i[k]), H(a, t[k + 1], s[m]), m++, k--;
+    else if (o[p] === n[h]) t[h] = B(s[p], i[h]), H(a, s[m], s[p]), p--, h++;
+    else if (d === void 0 && (d = N2(n, h, k), z = N2(o, m, p)), d.has(o[m])) if (d.has(o[p])) {
+      const f = z.get(n[h]), u = f !== void 0 ? s[f] : null;
+      if (u === null) {
+        const y = H(a, s[m]);
+        B(y, i[h]), t[h] = y;
+      } else t[h] = B(u, i[h]), H(a, s[m], u), s[f] = null;
+      h++;
+    } else s2(s[p]), p--;
+    else s2(s[m]), m++;
+    for (; h <= k; ) {
+      const f = H(a, t[k + 1]);
+      B(f, i[h]), t[h++] = f;
     }
-    for (; d <= f; ) {
-      const M = s[d++];
-      M !== null && s2(M);
+    for (; m <= p; ) {
+      const f = s[m++];
+      f !== null && s2(f);
     }
-    return this.ut = n, J1(a, t), q;
+    return this.ut = n, n4(a, t), q;
   }
-}), l4 = [
+}), o4 = [
   {
     kind: "lucide",
     key: "lucide:bed",
@@ -2032,7 +2032,7 @@ const R2 = (a, l, c) => {
       "m3 7 2 2 4-4"
     ]
   }
-], c4 = [
+], r4 = [
   {
     kind: "fa",
     key: "fa:broom",
@@ -2253,7 +2253,7 @@ const R2 = (a, l, c) => {
       "M384 512L96 512c-53 0-96-43-96-96L0 96C0 43 43 0 96 0L400 0c26.5 0 48 21.5 48 48l0 288c0 20.9-13.4 38.7-32 45.3l0 66.7c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32l256 0 0-64-256 0zm32-232c0 13.3 10.7 24 24 24l176 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-176 0c-13.3 0-24 10.7-24 24zm24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24l176 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-176 0z"
     ]
   }
-], e4 = [
+], d4 = [
   { kind: "fa", key: "fa:0", name: "0", label: "0", viewBox: "0 0 320 512", paths: ["M0 192C0 103.6 71.6 32 160 32s160 71.6 160 160l0 128c0 88.4-71.6 160-160 160S0 408.4 0 320L0 192zM160 96c-53 0-96 43-96 96l0 128c0 53 43 96 96 96s96-43 96-96l0-128c0-53-43-96-96-96z"] },
   { kind: "fa", key: "fa:1", name: "1", label: "1", viewBox: "0 0 256 512", paths: ["M32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l64 0 0 320-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0 0-352c0-17.7-14.3-32-32-32L32 32z"] },
   { kind: "fa", key: "fa:2", name: "2", label: "2", viewBox: "0 0 384 512", paths: ["M48 64c0-17.7 14.3-32 32-32l171 0c60.2 0 109 48.8 109 109 0 43.8-26.2 83.3-66.4 100.4l-139.1 59C119 315.4 96 350.2 96 388.7l0 27.3 224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L64 480c-17.7 0-32-14.3-32-32l0-59.3c0-64.2 38.4-122.2 97.5-147.3l139.1-59c16.6-7.1 27.4-23.4 27.4-41.4 0-24.9-20.2-45-45-45L80 96C62.3 96 48 81.7 48 64z"] },
@@ -3676,22 +3676,22 @@ const R2 = (a, l, c) => {
   { kind: "fa", key: "fa:yen-sign", name: "yen-sign", label: "Yen Sign", viewBox: "0 0 384 512", paths: ["M74.9 46.7c-9.6-14.9-29.4-19.2-44.2-9.6S11.5 66.4 21.1 81.3L143.7 272 88 272c-13.3 0-24 10.7-24 24s10.7 24 24 24l72 0 0 32-72 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l72 0 0 48c0 17.7 14.3 32 32 32s32-14.3 32-32l0-48 72 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-72 0 0-32 72 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-55.7 0 122.6-190.7c9.6-14.9 5.3-34.7-9.6-44.2s-34.7-5.3-44.2 9.6L192 228.8 74.9 46.7z"] },
   { kind: "fa", key: "fa:yin-yang", name: "yin-yang", label: "Yin Yang", viewBox: "0 0 512 512", paths: ["M224 160a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32 352a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm0-448c53 0 96 43 96 96s-43 96-96 96-96 43-96 96 43 96 96 96C150 448 64 362 64 256S150 64 256 64zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"] },
   { kind: "fa", key: "fa:z", name: "z", label: "Z", viewBox: "0 0 384 512", paths: ["M0 64C0 46.3 14.3 32 32 32l320 0c12.4 0 23.7 7.2 29 18.4s3.6 24.5-4.4 34.1L100.3 416 352 416c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 480c-12.4 0-23.7-7.2-29-18.4s-3.6-24.5 4.4-34.1L283.7 96 32 96C14.3 96 0 81.7 0 64z"] }
-], D = { kind: "fallback", key: null }, a4 = 8, U2 = new Map(l4.map((a) => [a.name, a])), s4 = new Map(
-  [...e4, ...c4].map((a) => [a.name, a])
+], D = { kind: "fallback", key: null }, m4 = 8, I2 = new Map(o4.map((a) => [a.name, a])), p4 = new Map(
+  [...d4, ...r4].map((a) => [a.name, a])
 );
-function i4(a) {
+function z4(a) {
   const l = [...a];
-  return l.length === 0 || l.length > a4 ? !1 : !l.some((c) => new RegExp("[\\s<>&]|\\p{Cc}", "u").test(c));
+  return l.length === 0 || l.length > m4 ? !1 : !l.some((c) => new RegExp("[\\s<>&]|\\p{Cc}", "u").test(c));
 }
-function n4(a) {
+function h4(a) {
   if (!a || !a.trim()) return D;
   const l = a.indexOf(":");
-  if (l === -1) return U2.get(a) ?? D;
+  if (l === -1) return I2.get(a) ?? D;
   const c = a.slice(0, l), e = a.slice(l + 1);
-  return c === "lucide" ? U2.get(e) ?? D : c === "fa" ? s4.get(e) ?? D : c === "emoji" && i4(e) ? { kind: "emoji", key: a, text: e } : D;
+  return c === "lucide" ? I2.get(e) ?? D : c === "fa" ? p4.get(e) ?? D : c === "emoji" && z4(e) ? { kind: "emoji", key: a, text: e } : D;
 }
-function t4(a, l) {
-  const c = n4(a);
+function d2(a, l) {
+  const c = h4(a);
   switch (c.kind) {
     case "lucide":
       return r`<svg
@@ -3704,7 +3704,7 @@ function t4(a, l) {
         aria-hidden="true"
         data-icon=${c.key}
       >
-        ${c.paths.map((e) => S2`<path d=${e}></path>`)}
+        ${c.paths.map((e) => _2`<path d=${e}></path>`)}
       </svg>`;
     case "fa":
       return r`<svg
@@ -3713,7 +3713,7 @@ function t4(a, l) {
         aria-hidden="true"
         data-icon=${c.key}
       >
-        ${c.paths.map((e) => S2`<path d=${e}></path>`)}
+        ${c.paths.map((e) => _2`<path d=${e}></path>`)}
       </svg>`;
     case "emoji":
       return r`<span class="emoji" data-icon=${c.key}>${c.text}</span>`;
@@ -3721,7 +3721,7 @@ function t4(a, l) {
       return l;
   }
 }
-const o4 = [
+const f4 = [
   "nestquest_quest_completed",
   "nestquest_quest_uncompleted",
   "nestquest_quest_missed",
@@ -3742,20 +3742,20 @@ function T(a, l) {
   }
   return O2.set(c, s), s;
 }
-function r4(a) {
+function k4(a) {
   const l = a?.config;
   if (!l || typeof l != "object")
     return;
   const c = l.time_zone;
   return typeof c == "string" && c.trim() ? c.trim() : void 0;
 }
-function O(a, l) {
+function I(a, l) {
   return `${T(l, { weekday: "long" }).format(a)}, ${T(l, { month: "short", day: "numeric" }).format(a)}`;
 }
-function d4(a, l) {
+function M4(a, l) {
   return T(l, { weekday: "long" }).format(a);
 }
-function m4(a, l) {
+function u4(a, l) {
   const c = new Date(a);
   return Number.isNaN(c.getTime()) ? "" : T(l, {
     hour: "numeric",
@@ -3763,14 +3763,14 @@ function m4(a, l) {
     hour12: !0
   }).format(c);
 }
-function z4(a, l) {
+function L4(a, l) {
   return T(l, {
     hour: "numeric",
     minute: "2-digit",
     hour12: !0
   }).format(a);
 }
-function p4(a) {
+function b4(a) {
   if (!a)
     return null;
   const l = /^(\d{1,2}):(\d{2})$/.exec(a.trim());
@@ -3782,10 +3782,10 @@ function p4(a) {
   const e = c >= 12 ? "PM" : "AM";
   return `${c % 12 === 0 ? 12 : c % 12}:${l[2]} ${e}`;
 }
-function y(a) {
+function v(a) {
   return typeof a == "string" ? a.trim() : "";
 }
-function u(a, l) {
+function L(a, l) {
   if (a == null || a === "")
     return l;
   const c = typeof a == "number" ? a : Number(a);
@@ -3797,7 +3797,7 @@ function b(a) {
 function i2(a) {
   return a.split(/[-_]+/).filter(Boolean).map((l) => l.charAt(0).toUpperCase() + l.slice(1)).join(" ");
 }
-function f4(a, l) {
+function w4(a, l) {
   const c = T(l, {
     year: "numeric",
     month: "2-digit",
@@ -3819,7 +3819,7 @@ function f4(a, l) {
   );
   return Number.isFinite(s) ? s - a : 0;
 }
-function I2(a, l) {
+function j2(a, l) {
   if (typeof a != "string")
     return null;
   const c = a.split("-");
@@ -3832,37 +3832,37 @@ function I2(a, l) {
     const t = new Date(e, s - 1, i);
     return Number.isNaN(t.getTime()) ? null : t;
   }
-  const n = Date.UTC(e, s - 1, i), o = new Date(n - f4(n, l));
+  const n = Date.UTC(e, s - 1, i), o = new Date(n - w4(n, l));
   return Number.isNaN(o.getTime()) ? null : o;
 }
-function h4() {
+function y4() {
   const a = window.location.pathname.split("/").filter(Boolean);
   return a.length > 0 ? a[a.length - 1].toLowerCase() : "";
 }
-function k4(a) {
+function v4(a) {
   if (!a || typeof a != "object")
     return null;
-  const l = a, c = y(l.state).toLowerCase();
+  const l = a, c = v(l.state).toLowerCase();
   if (c !== "open" && c !== "completed")
     return null;
-  const e = u(l.id, 0);
+  const e = L(l.id, 0);
   if (!e)
     return null;
-  const s = u(l.child_id, 0);
+  const s = L(l.child_id, 0);
   return {
     id: e,
     child_id: s > 0 ? s : null,
-    title: y(l.title) || "Quest",
-    icon: y(l.icon) || null,
-    window: y(l.window).toLowerCase(),
-    due_time: y(l.due_time) || null,
+    title: v(l.title) || "Quest",
+    icon: v(l.icon) || null,
+    window: v(l.window).toLowerCase(),
+    due_time: v(l.due_time) || null,
     state: c,
     overdue: l.overdue === !0,
-    completed_at: y(l.completed_at) || null,
+    completed_at: v(l.completed_at) || null,
     on_time: l.on_time === !0 ? !0 : l.on_time === !1 ? !1 : null
   };
 }
-const M4 = {
+const g4 = {
   "clear-night": "Clear",
   cloudy: "Cloudy",
   exceptional: "Clear",
@@ -3878,7 +3878,7 @@ const M4 = {
   sunny: "Sunny",
   windy: "Windy",
   "windy-variant": "Windy"
-}, L4 = {
+}, x4 = {
   "clear-night": "Clear night skies",
   cloudy: "Grey skies today",
   exceptional: "A striking day",
@@ -3895,14 +3895,14 @@ const M4 = {
   windy: "A blustery day",
   "windy-variant": "A blustery day"
 };
-function u4(a) {
-  const l = M4[a];
+function C4(a) {
+  const l = g4[a];
   return l || a.charAt(0).toUpperCase() + a.slice(1);
 }
-function b4(a, l) {
-  return L4[a] ?? l;
+function B4(a, l) {
+  return x4[a] ?? l;
 }
-const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)", W2 = [-9, 6, -4], y4 = f2`
+const W2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", S4 = "polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)", G2 = [-9, 6, -4], _4 = e1`
   * {
     box-sizing: border-box;
   }
@@ -3993,7 +3993,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     width: 96px;
     height: 110px;
     padding: 4px;
-    clip-path: ${w(j2)};
+    clip-path: ${w(W2)};
     background: rgba(255, 255, 255, 0.22);
   }
 
@@ -4004,7 +4004,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     align-items: center;
     justify-content: center;
     padding-bottom: 32px;
-    clip-path: ${w(j2)};
+    clip-path: ${w(W2)};
     background: var(--nq-p-crest);
   }
 
@@ -4070,7 +4070,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     justify-content: center;
     width: 44px;
     height: 44px;
-    clip-path: ${w(w4)};
+    clip-path: ${w(S4)};
     background: var(--nq-brand-gradient);
   }
 
@@ -4785,7 +4785,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     font-weight: 800;
     line-height: 1;
   }
-`, I = r`<svg
+`, O = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4795,7 +4795,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   aria-hidden="true"
 >
   <path d="M20 6 9 17l-5-5"></path>
-</svg>`, v4 = r`<svg
+</svg>`, q4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4806,7 +4806,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
 >
   <path d="M18 6 6 18"></path>
   <path d="m6 6 12 12"></path>
-</svg>`, g4 = r`<svg
+</svg>`, $4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4828,7 +4828,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   <polygon
     points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"
   ></polygon>
-</svg>`, x4 = r`<svg
+</svg>`, A4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4845,7 +4845,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   <path d="M22 22H2"></path>
   <path d="m8 6 4-4 4 4"></path>
   <path d="M16 18a4 4 0 0 0-8 0"></path>
-</svg>`, e1 = r`<svg
+</svg>`, d1 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4863,7 +4863,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   <path d="M20 12h2"></path>
   <path d="m6.34 17.66-1.41 1.41"></path>
   <path d="m19.07 4.93-1.41 1.41"></path>
-</svg>`, C4 = r`<svg
+</svg>`, T4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4873,7 +4873,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   aria-hidden="true"
 >
   <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-</svg>`, B4 = r`<svg
+</svg>`, P4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4884,7 +4884,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
 >
   <path d="M3.5 21 12 3.5 20.5 21"></path>
   <path d="M9 21l3-8 3 8"></path>
-</svg>`, S4 = r`<svg
+</svg>`, E4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4895,7 +4895,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
 >
   <circle cx="12" cy="12" r="10"></circle>
   <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-</svg>`, _4 = r`<svg
+</svg>`, H4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4907,7 +4907,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
   <path d="M12 9v4"></path>
   <path d="M12 17h.01"></path>
-</svg>`, q4 = r`<svg
+</svg>`, D4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4918,7 +4918,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
 >
   <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
   <path d="m2 2 20 20"></path>
-</svg>`, $4 = r`<svg
+</svg>`, F4 = r`<svg
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
@@ -4929,23 +4929,23 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
 >
   <path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z"></path>
   <path d="M10.1 9A6 6 0 0 1 16 4a4.5 4.5 0 0 0 8.9 4.2v.1a6 6 0 0 1-5.2 5.7"></path>
-</svg>`, A4 = {
-  icon: S4,
+</svg>`, R4 = {
+  icon: E4,
   headline: "No adventurer chosen",
   body: "Open The Party and tap your crest to open your quest log."
-}, T4 = {
-  icon: _4,
+}, N4 = {
+  icon: H4,
   headline: "NestQuest is not set up yet",
   body: "A parent needs to finish setting up NestQuest."
-}, P4 = {
-  icon: q4,
+}, U4 = {
+  icon: D4,
   headline: "The records cannot be reached",
   body: "The party's records are quiet right now. NestQuest will return shortly."
-}, G2 = [
-  { key: "morning", name: "Morning", range: "Until 11:59 AM", icon: x4 },
-  { key: "afternoon", name: "Afternoon", range: "12:00–5:00 PM", icon: e1 },
-  { key: "evening", name: "Evening", range: "5:00–9:00 PM", icon: C4 }
-], Q = class Q extends g {
+}, V2 = [
+  { key: "morning", name: "Morning", range: "Until 11:59 AM", icon: A4 },
+  { key: "afternoon", name: "Afternoon", range: "12:00–5:00 PM", icon: d1 },
+  { key: "evening", name: "Evening", range: "5:00–9:00 PM", icon: T4 }
+], Q = class Q extends x {
   constructor() {
     super(...arguments), this._now = /* @__PURE__ */ new Date(), this._confirm = null, this._optimistic = /* @__PURE__ */ new Map(), this._toast = null, this._countdown = null, this._unsubs = [], this._subscribed = !1, this._subGeneration = 0, this._onActivity = () => {
       this._logView().kind !== "complete-day" && this._armIdle(), this._confirm !== null && this._armConfirmTimer();
@@ -4974,7 +4974,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
         c === this._subGeneration && (this._unsubscribeLive(), this._armSubscribeRetry());
       });
     };
-    for (const s of o4)
+    for (const s of f4)
       e(
         l.subscribeEvents(() => this.requestUpdate(), s)
       );
@@ -5020,25 +5020,25 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     `;
   }
   _renderToast() {
-    return this._toast === null ? h : r`
+    return this._toast === null ? M : r`
       <div class="toast" role="status">${this._toast}</div>
     `;
   }
   _renderMain(l) {
     switch (l.kind) {
       case "no-adventurer":
-        return this._renderNotice(A4);
+        return this._renderNotice(R4);
       case "not-set-up":
-        return this._renderNotice(T4);
+        return this._renderNotice(N4);
       case "unreachable":
-        return this._renderNotice(P4);
+        return this._renderNotice(U4);
       case "away": {
         const c = ["The quest log unlocks when they return."];
         return l.returns && c.push(`Returns ${l.returns}`), r`
           ${this._renderHeader(l)}
           <div class="notice-wrap">
             <div class="notice away" role="status">
-              ${B4}
+              ${P4}
               <span class="notice-headline">${l.name} is on travels</span>
               ${c.map((e) => r`<p class="notice-body">${e}</p>`)}
             </div>
@@ -5050,7 +5050,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
           ${this._renderHeader(l)}
           <div class="notice-wrap">
             <div class="notice" role="status">
-              ${e1}
+              ${d1}
               <span class="notice-headline">No quests today</span>
               <p class="notice-body">
                 ${`Nothing was posted for today, ${l.name}. Enjoy the day's rest!`}
@@ -5062,7 +5062,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
         const c = this._completeStats(), e = this._countdown ?? this._completeSeconds();
         return r`
           <div class="complete-screen" role="status">
-            <span class="complete-seal" aria-hidden="true">${I}</span>
+            <span class="complete-seal" aria-hidden="true">${O}</span>
             <h1 class="complete-title">Quest complete</h1>
             <p class="complete-sub">${this._completeSub(l.name)}</p>
             <p class="complete-countdown">
@@ -5094,7 +5094,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
         return r`
           ${this._renderHeader(l)}
           <div class="columns">
-            ${G2.map((c) => this._renderColumn(c))}
+            ${V2.map((c) => this._renderColumn(c))}
           </div>
         `;
     }
@@ -5117,7 +5117,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     if (s && String(s.state ?? "").trim().toLowerCase() === "on")
       return { kind: "complete-day", name: e };
     const i = this._state(`sensor.nestquest_${l}_quests_due_today`);
-    return b(u(i?.state, 0)) === 0 ? { kind: "empty-day", name: e } : this._remaining() === 0 ? { kind: "complete-day", name: e } : { kind: "normal" };
+    return b(L(i?.state, 0)) === 0 ? { kind: "empty-day", name: e } : this._remaining() === 0 ? { kind: "complete-day", name: e } : { kind: "normal" };
   }
   /** "missing" when the due sensor does not exist (integration not
    *  configured), "stale" when it answers unavailable/unknown (backend
@@ -5142,11 +5142,11 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   _awayReturns(l) {
     const c = this._timeZone(), e = this._state(
       `binary_sensor.nestquest_${l}_present_today`
-    ), s = I2(
+    ), s = j2(
       e?.attributes?.next_present,
       c
     );
-    return s ? O(s, c) : null;
+    return s ? I(s, c) : null;
   }
   _renderNotice(l) {
     return r`
@@ -5167,28 +5167,28 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
    *  apply. */
   _timeZone() {
     const l = this._state("sensor.nestquest_household_quests_due_today")?.attributes?.timezone;
-    return typeof l == "string" && l.trim() ? l.trim() : r4(this.hass);
+    return typeof l == "string" && l.trim() ? l.trim() : k4(this.hass);
   }
   _state(l) {
     const e = this.hass?.states?.[l];
     return e && typeof e == "object" ? e : null;
   }
   _childSlug() {
-    return h4();
+    return y4();
   }
   _boardPath() {
-    return y(this._config?.board_path).replace(/\/+$/, "");
+    return v(this._config?.board_path).replace(/\/+$/, "");
   }
   _idleSeconds() {
-    const l = u(this._config?.idle_return_seconds, 40);
+    const l = L(this._config?.idle_return_seconds, 40);
     return l > 0 ? l : 40;
   }
   _confirmSeconds() {
-    const l = u(this._config?.confirm_timeout_seconds, 15);
+    const l = L(this._config?.confirm_timeout_seconds, 15);
     return l > 0 ? l : 15;
   }
   _completeSeconds() {
-    const l = u(this._config?.complete_screen_seconds, 12);
+    const l = L(this._config?.complete_screen_seconds, 12);
     return l > 0 ? l : 12;
   }
   _childName(l) {
@@ -5200,7 +5200,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   _childCounts(l) {
     const c = this._state(`sensor.nestquest_${l}_quests_due_today`), e = this._state(
       `sensor.nestquest_${l}_quests_completed_today`
-    ), s = b(u(c?.state, 0)), i = b(u(e?.state, 0));
+    ), s = b(L(c?.state, 0)), i = b(L(e?.state, 0));
     return { due: s, completed: i };
   }
   _instances() {
@@ -5210,7 +5210,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     const c = this._state(`sensor.nestquest_${l}_quests_due_today`)?.attributes?.instances;
     if (!Array.isArray(c))
       return [];
-    const e = c.map(k4).filter((i) => i !== null);
+    const e = c.map(v4).filter((i) => i !== null);
     if (this._optimistic.size === 0)
       return e;
     let s = !1;
@@ -5234,7 +5234,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
       `sensor.nestquest_${l}_quests_remaining_today`
     );
     if (c)
-      return b(u(c.state, 0));
+      return b(L(c.state, 0));
     const { due: e, completed: s } = this._childCounts(l);
     return b(e - s);
   }
@@ -5246,8 +5246,8 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     );
     if (l || c)
       return {
-        completed: b(u(c?.state, 0)),
-        due: b(u(l?.state, 0))
+        completed: b(L(c?.state, 0)),
+        due: b(L(l?.state, 0))
       };
     const e = this._childSlug(), { due: s, completed: i } = this._childCounts(e);
     return { completed: i, due: s };
@@ -5264,7 +5264,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     };
   }
   _completeSub(l) {
-    const c = O(this._now, this._timeZone()), { claimed: e, onTime: s, late: i } = this._completeStats();
+    const c = I(this._now, this._timeZone()), { claimed: e, onTime: s, late: i } = this._completeStats();
     return e === 0 ? `${l} sealed the day on ${c}.` : i === 0 ? `${l} claimed every quest on ${c} — all on time.` : s === 0 ? `${l} claimed every quest on ${c} — all late.` : `${l} claimed every quest on ${c} — ${s} on time, ${i} late.`;
   }
   _otherChildren() {
@@ -5277,43 +5277,43 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
       if (!n || n[1] === "household" || n[1] === c)
         continue;
       const o = n[1], t = l[i]?.attributes ?? {};
-      let m = "";
-      typeof t.child_name == "string" && t.child_name.trim() ? m = t.child_name.trim() : m = i2(o);
-      let p = !0;
+      let d = "";
+      typeof t.child_name == "string" && t.child_name.trim() ? d = t.child_name.trim() : d = i2(o);
+      let z = !0;
       if (typeof t.present == "boolean")
-        p = t.present;
+        z = t.present;
       else {
-        const M = this._state(
+        const f = this._state(
           `binary_sensor.nestquest_${o}_present_today`
         );
-        p = M === null || String(M.state ?? "").trim().toLowerCase() !== "off";
+        z = f === null || String(f.state ?? "").trim().toLowerCase() !== "off";
       }
-      const d = this._state(
+      const m = this._state(
         `sensor.nestquest_${o}_quests_completed_today`
-      ), f = b(u(l[i]?.state, 0)), z = b(u(d?.state, 0));
+      ), p = b(L(l[i]?.state, 0)), h = b(L(m?.state, 0));
       let k = null;
-      if (!p) {
-        const M = this._state(
+      if (!z) {
+        const f = this._state(
           `binary_sensor.nestquest_${o}_present_today`
-        ), L = I2(
-          M?.attributes?.next_present,
+        ), u = j2(
+          f?.attributes?.next_present,
           e
         );
-        k = L ? d4(L, e) : null;
+        k = u ? M4(u, e) : null;
       }
       s.push({
         slug: o,
-        name: m,
-        present: p,
-        due: f,
-        completed: z,
+        name: d,
+        present: z,
+        due: p,
+        completed: h,
         returnsWeekday: k
       });
     }
     return s.sort((i, n) => i.name.localeCompare(n.name));
   }
   _renderHeader(l) {
-    const c = this._childSlug(), e = l.kind === "away", s = e ? l.name : this._childName(c) ?? (c ? i2(c) : null), { due: i, completed: n } = this._childCounts(c), o = this._remaining(), t = this._partyCounts(), m = s ? `${s}'s Quest Log` : "Quest Log", p = (s?.charAt(0) || "?").toUpperCase();
+    const c = this._childSlug(), e = l.kind === "away", s = e ? l.name : this._childName(c) ?? (c ? i2(c) : null), { due: i, completed: n } = this._childCounts(c), o = this._remaining(), t = this._partyCounts(), d = s ? `${s}'s Quest Log` : "Quest Log", z = (s?.charAt(0) || "?").toUpperCase();
     return r`
       <header class="header">
         ${this._boardPath() ? r`
@@ -5322,23 +5322,23 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
                 type="button"
                 @click=${() => this._returnToBoard()}
               >
-                ${g4}
+                ${$4}
                 <span>The Party</span>
               </button>
-            ` : h}
+            ` : M}
         <span class="crest${e ? " away" : ""}" aria-hidden="true">
           <span class="crest-face">
-            <span class="initial">${p}</span>
+            <span class="initial">${z}</span>
           </span>
         </span>
         <div class="titles">
-          <h1 class="title">${m}</h1>
+          <h1 class="title">${d}</h1>
           <p class="sub">
-            ${O(this._now, this._timeZone())} ·
+            ${I(this._now, this._timeZone())} ·
             ${e ? "On travels" : `${n} of ${i} claimed`}
           </p>
         </div>
-        ${e ? h : r`
+        ${e ? M : r`
               <div class="remaining">
                 <span class="d20" aria-hidden="true">
                   <span class="d20-numeral">${o}</span>
@@ -5364,21 +5364,21 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     ), s = c.filter(
       (o) => o.state === "completed"
     ), i = c.length;
-    let n = h;
+    let n = M;
     if (i > 0) {
-      const t = 644 - (l.key === "afternoon" && this._otherChildren().length > 0 ? 160 : 0), m = Math.min(
+      const t = 644 - (l.key === "afternoon" && this._otherChildren().length > 0 ? 160 : 0), d = Math.min(
         24,
         Math.max(8, Math.floor((t - i * 74) / Math.max(i - 1, 1)))
-      ), p = Math.min(
+      ), z = Math.min(
         116,
-        Math.max(58, Math.floor((t - (i - 1) * m) / i))
-      ), d = Math.max(56, Math.min(72, p - 2));
-      let f = `--nq-p-quest-gap: ${m}px; --nq-p-quest-min-height: ${p}px; --nq-p-button-height: ${d}px`;
+        Math.max(58, Math.floor((t - (i - 1) * d) / i))
+      ), m = Math.max(56, Math.min(72, z - 2));
+      let p = `--nq-p-quest-gap: ${d}px; --nq-p-quest-min-height: ${z}px; --nq-p-button-height: ${m}px`;
       if (i >= 5) {
-        const z = Math.max(0, Math.min(22, Math.floor((p - d - 2) / 2))), k = Math.max(44, Math.min(64, p - 2 * z - 2));
-        f += `; --nq-p-quest-pad: ${z}px; --nq-p-tile-size: ${k}px`;
+        const h = Math.max(0, Math.min(22, Math.floor((z - m - 2) / 2))), k = Math.max(44, Math.min(64, z - 2 * h - 2));
+        p += `; --nq-p-quest-pad: ${h}px; --nq-p-tile-size: ${k}px`;
       }
-      n = f;
+      n = p;
     }
     return r`
       <section
@@ -5395,24 +5395,24 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
           <span class="column-count">${s.length}/${c.length}</span>
         </div>
         <div class="stack">
-          ${N2(
+          ${U2(
       e,
       (o) => o.id,
       (o) => this._renderQuest(o, !1, 0)
     )}
-          ${N2(
+          ${U2(
       s,
       (o) => o.id,
       (o, t) => this._renderQuest(o, !0, t)
     )}
-          ${l.key === "afternoon" ? this._renderRollup() : h}
+          ${l.key === "afternoon" ? this._renderRollup() : M}
         </div>
       </section>
     `;
   }
   _renderQuest(l, c, e) {
     if (c) {
-      const n = W2[e % W2.length], o = l.completed_at ? m4(l.completed_at, this._timeZone()) : "";
+      const n = G2[e % G2.length], o = l.completed_at ? u4(l.completed_at, this._timeZone()) : "";
       return r`
         <div class="quest sealed" data-instance-id=${l.id}>
           <span class="tile" aria-hidden="true">${n2}</span>
@@ -5427,12 +5427,12 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
             aria-hidden="true"
             style="--seal-rot: ${n}deg"
           >
-            ${I}
+            ${O}
           </span>
         </div>
       `;
     }
-    const s = p4(l.due_time), i = l.overdue ? {
+    const s = b4(l.due_time), i = l.overdue ? {
       text: s ? `Overdue · due ${s}` : "Overdue",
       late: !0
     } : {
@@ -5451,7 +5451,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
       (n.key === "Enter" || n.key === " ") && (n.preventDefault(), this._openConfirm(l.id));
     }}
       >
-        <span class="tile" aria-hidden="true">${t4(l.icon, n2)}</span>
+        <span class="tile" aria-hidden="true">${d2(l.icon, n2)}</span>
         <div class="body">
           <span class="quest-title">${l.title}</span>
           <span class="${i.late ? "meta late" : "meta"}">${i.text}</span>
@@ -5461,7 +5461,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
           type="button"
           @click=${() => this._openConfirm(l.id)}
         >
-          ${I}
+          ${O}
           <span>Complete</span>
         </button>
       </div>
@@ -5470,7 +5470,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   _renderRollup() {
     const l = this._otherChildren();
     if (l.length === 0)
-      return h;
+      return M;
     const c = l.slice(0, 2).map((e) => e.present ? e.due > 0 && e.completed >= e.due ? `${e.name} has finished their log.` : e.due > e.completed ? `${e.name} has ${e.due - e.completed} quests left.` : `${e.name} has no quests today.` : e.returnsWeekday ? `${e.name} is on travels until ${e.returnsWeekday}.` : `${e.name} is on travels.`);
     return r`
       <div class="rollup">
@@ -5481,13 +5481,13 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   }
   _renderConfirm() {
     if (this._confirm === null)
-      return h;
+      return M;
     const l = this._instances().find(
       (e) => e.id === this._confirm
     );
     if (!l)
-      return h;
-    const c = G2.find((e) => e.key === l.window);
+      return M;
+    const c = V2.find((e) => e.key === l.window);
     return r`
       <div class="scrim" @click=${() => this._closeConfirm()}>
         <div
@@ -5515,7 +5515,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
               type="button"
               @click=${() => this._closeConfirm()}
             >
-              ${v4}
+              ${q4}
               <span>Not yet</span>
             </button>
             <button
@@ -5523,7 +5523,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
               type="button"
               @click=${() => this._confirmComplete()}
             >
-              ${I}
+              ${O}
               <span>Complete</span>
             </button>
           </div>
@@ -5578,7 +5578,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
   _actorChildId(l) {
     if (l.child_id !== null)
       return l.child_id;
-    const c = this._childSlug(), e = u(
+    const c = this._childSlug(), e = L(
       this._state(`sensor.nestquest_${c}_quests_due_today`)?.attributes?.child_id,
       0
     );
@@ -5634,7 +5634,7 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     return Number.isFinite(c) ? c : null;
   }
   _dockWeather() {
-    const l = y(this._config?.weather_entity);
+    const l = v(this._config?.weather_entity);
     if (!l)
       return null;
     const c = this._state(l);
@@ -5649,8 +5649,8 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     if (Array.isArray(o) && o.length > 0) {
       const t = o[0];
       if (t && typeof t == "object") {
-        const m = t;
-        i = this._optionalNumber(m.temperature), n = this._optionalNumber(m.templow);
+        const d = t;
+        i = this._optionalNumber(d.temperature), n = this._optionalNumber(d.templow);
       }
     }
     return {
@@ -5665,15 +5665,15 @@ const j2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", w4 = "polygon(50% 
     if (!l)
       return r`
         <div class="dock">
-          <span class="date">${O(this._now, this._timeZone())}</span>
+          <span class="date">${I(this._now, this._timeZone())}</span>
           <span class="divider"></span>
-          <span class="clock">${z4(this._now, this._timeZone())}</span>
+          <span class="clock">${L4(this._now, this._timeZone())}</span>
         </div>
       `;
-    const c = u4(l.condition), e = b4(l.condition, c), s = l.temperature === null ? h : r`<span class="temp">${Math.round(l.temperature)}°</span>`, i = l.high === null || l.low === null ? null : `${Math.round(l.high)}° / ${Math.round(l.low)}°`;
+    const c = C4(l.condition), e = B4(l.condition, c), s = l.temperature === null ? M : r`<span class="temp">${Math.round(l.temperature)}°</span>`, i = l.high === null || l.low === null ? null : `${Math.round(l.high)}° / ${Math.round(l.low)}°`;
     return r`
       <div class="dock">
-        ${$4}
+        ${F4}
         ${s}
         <span class="divider"></span>
         <span class="condition">
@@ -5700,15 +5700,15 @@ Q.properties = {
   _optimistic: { state: !0 },
   _toast: { state: !0 },
   _countdown: { state: !0 }
-}, Q.styles = [w(c1), y4];
-let r2 = Q;
-customElements.define("nestquest-quest-log-card", r2);
+}, Q.styles = [w(r1), _4];
+let m2 = Q;
+customElements.define("nestquest-quest-log-card", m2);
 Y({
   type: "nestquest-quest-log-card",
   name: "NestQuest Quest Log",
   description: "One child's daily quests, grouped by window."
 });
-const E4 = ":host{--nq-brand-blue: #3B3AB8;--nq-brand-purple: #A035CC;--nq-brand-gradient: linear-gradient(135deg, var(--nq-brand-blue), var(--nq-brand-purple));--nq-brand-gradient-h: linear-gradient(90deg, var(--nq-brand-blue), var(--nq-brand-purple));--nq-a-page: #F4F4F6;--nq-a-surface: #FFFFFF;--nq-a-surface-subtle: #FAFAFA;--nq-a-selected: #EBEBF8;--nq-a-border: #E4E4EA;--nq-a-divider: #EDEDF1;--nq-a-ink: #18181D;--nq-a-ink-secondary: #52525E;--nq-a-ink-tertiary: #70707E;--nq-a-success: #15803D;--nq-a-danger: #DC2626;--nq-a-danger-strong: #B91C1C;--nq-a-danger-bg: #FEE2E2;--nq-a-warning-ink: #92400E;--nq-a-warning-ink-2: #78350F;--nq-a-warning-bg: #FEF3C7;--nq-a-warning-border: rgba(217,119,6,.35);--nq-a-info-bg: #DBEAFE;--nq-a-info-ink: #1E3A8A;--nq-a-info-icon: #1D4ED8;--nq-a-reversal: #7D28A0;--nq-a-font: Nunito, system-ui, sans-serif;--nq-a-size-screen: 24px;--nq-a-size-hero: 32px;--nq-a-size-card-title: 19px;--nq-a-size-stat: 22px;--nq-a-size-row: 13.5px;--nq-a-size-meta: 11px;--nq-a-size-label: 10px;--nq-a-track-label: .1em;--nq-a-density-page-pad: 14px 16px 92px;--nq-a-density-gap: 10px;--nq-a-density-card-pad: 13px;--nq-a-density-row-pad: 11px 13px;--nq-a-density-radius: 8px;--nq-a-density-shadow: none;--nq-a-tabbar-height: 70px;--nq-a-tap-min: 44px;--nq-a-radius-pill: 9999px;--nq-a-radius-sheet: 20px 20px 0 0;--nq-a-sheet-shadow: 0 -8px 28px rgba(9,9,11,.18);--nq-a-progress-height: 6px;--nq-ease-out: cubic-bezier(0, 0, .2, 1);--nq-dur-micro: .12s;--nq-dur-base: .2s;--nq-dur-modal: .35s}", Z = class Z extends g {
+const I4 = ":host{--nq-brand-blue: #3B3AB8;--nq-brand-purple: #A035CC;--nq-brand-gradient: linear-gradient(135deg, var(--nq-brand-blue), var(--nq-brand-purple));--nq-brand-gradient-h: linear-gradient(90deg, var(--nq-brand-blue), var(--nq-brand-purple));--nq-a-page: #F4F4F6;--nq-a-surface: #FFFFFF;--nq-a-surface-subtle: #FAFAFA;--nq-a-selected: #EBEBF8;--nq-a-border: #E4E4EA;--nq-a-divider: #EDEDF1;--nq-a-ink: #18181D;--nq-a-ink-secondary: #52525E;--nq-a-ink-tertiary: #70707E;--nq-a-success: #15803D;--nq-a-danger: #DC2626;--nq-a-danger-strong: #B91C1C;--nq-a-danger-bg: #FEE2E2;--nq-a-warning-ink: #92400E;--nq-a-warning-ink-2: #78350F;--nq-a-warning-bg: #FEF3C7;--nq-a-warning-border: rgba(217,119,6,.35);--nq-a-info-bg: #DBEAFE;--nq-a-info-ink: #1E3A8A;--nq-a-info-icon: #1D4ED8;--nq-a-reversal: #7D28A0;--nq-a-font: Nunito, system-ui, sans-serif;--nq-a-size-screen: 24px;--nq-a-size-hero: 32px;--nq-a-size-card-title: 19px;--nq-a-size-stat: 22px;--nq-a-size-row: 13.5px;--nq-a-size-meta: 11px;--nq-a-size-label: 10px;--nq-a-track-label: .1em;--nq-a-density-page-pad: 14px 16px 92px;--nq-a-density-gap: 10px;--nq-a-density-card-pad: 13px;--nq-a-density-row-pad: 11px 13px;--nq-a-density-radius: 8px;--nq-a-density-shadow: none;--nq-a-tabbar-height: 70px;--nq-a-tap-min: 44px;--nq-a-radius-pill: 9999px;--nq-a-radius-sheet: 20px 20px 0 0;--nq-a-sheet-shadow: 0 -8px 28px rgba(9,9,11,.18);--nq-a-progress-height: 6px;--nq-ease-out: cubic-bezier(0, 0, .2, 1);--nq-dur-micro: .12s;--nq-dur-base: .2s;--nq-dur-modal: .35s}", Z = class Z extends x {
   setConfig(l) {
     if (!l || typeof l != "object")
       throw new Error("Invalid configuration");
@@ -5724,102 +5724,185 @@ const E4 = ":host{--nq-brand-blue: #3B3AB8;--nq-brand-purple: #A035CC;--nq-brand
 Z.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 }
-}, Z.styles = [w(E4)];
-let d2 = Z;
-customElements.define("nestquest-admin-card", d2);
+}, Z.styles = [w(I4)];
+let p2 = Z;
+customElements.define("nestquest-admin-card", p2);
 Y({
   type: "nestquest-admin-card",
   name: "NestQuest Admin",
   description: "Parent phone view for today, tasks, schedule, and history."
 });
-const V2 = ["morning", "afternoon", "evening"], X = class X extends g {
+const O4 = ':host{display:block;color:#261d3b;background:#f9f7fd;font-family:Avenir Next,system-ui,sans-serif;--line: #e6dff0;--muted: #625874;--purple: #6039ac}*,*:before,*:after{box-sizing:border-box}main{max-width:1600px;margin:auto;padding:clamp(1rem,3vw,3rem) clamp(1rem,4vw,4rem)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.035em}h1{margin-bottom:.9rem;font-size:clamp(2.25rem,4.1vw,4.6rem);font-weight:700;overflow-wrap:anywhere}h2,h3{font-weight:600}button{color:inherit;font:inherit;cursor:pointer}button:focus-visible,h2:focus-visible{outline:3px solid #8054ca;outline-offset:3px}button:disabled{cursor:default}svg{width:1.35rem;height:1.35rem;flex:none}.wall-header,.checklist-heading,.brand{display:flex;align-items:center;gap:.75rem}.wall-header,.checklist-heading{justify-content:space-between}.brand{font-size:clamp(1.1rem,1.65vw,1.6rem);font-weight:600}.brand img{width:2.65rem;height:2.65rem;padding:.2rem;background:#efe5ff;border-radius:.8rem}.wall-header time,.checklist-heading span{color:var(--muted);font-weight:500;font-size:clamp(.875rem,1.2vw,1.25rem);text-align:right}.wall-body,.start{margin-top:clamp(1.25rem,3vw,3rem);display:grid;gap:clamp(1.5rem,4vw,4rem)}.wall-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.start{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;min-height:24rem;padding:clamp(1.25rem,4vw,4rem);background:#ecddff;border-radius:2rem}.start img{width:min(100%,19rem);justify-self:center}.start p,.wall-list p{color:var(--muted);font-size:1rem;margin-top:.75rem}.profiles{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.profile{display:inline-flex;align-items:center;gap:.55rem;min-height:3.75rem;padding:.3rem .95rem .3rem .45rem;border-radius:1rem;border:1px solid var(--line);background:#fff;font-size:clamp(1rem,1.45vw,1.35rem);font-weight:600}.profile[aria-pressed=true]{background:#eee4ff;border-color:#cbb7ef;color:#482888}.avatar{display:grid;place-items:center;width:2.5rem;height:2.5rem;flex:none;border-radius:.75rem;background:#e7d8ff;color:#563097}.avatar.alternate{background:#ffe6ce;color:#80451e}.focus{position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow:hidden;padding:clamp(1.4rem,3vw,3.25rem);min-height:clamp(17.5rem,23vw,25rem);margin-top:1.2rem;background:#ecddff;border:1px solid #dfcef7;border-radius:clamp(1.4rem,2.7vw,2.5rem);box-shadow:0 .75rem 2.5rem #6a47ad12}.focus:before{content:"";position:absolute;z-index:-1;right:-10%;bottom:-32%;width:57%;aspect-ratio:1;border-radius:50%;background:#f6edff}.focus-copy{position:relative;z-index:1;max-width:59%}.focus img{position:absolute;right:1%;bottom:8%;width:43%;max-height:80%;object-fit:contain;pointer-events:none}.focus-label,.focus-check{display:inline-flex;align-items:center;gap:.55rem;font-weight:600}.focus-label{color:#51308b;font-size:clamp(.95rem,1.3vw,1.4rem)}.focus h2{margin:.6rem 0;font-size:clamp(2rem,4.05vw,4.6rem);line-height:1;font-weight:700;overflow-wrap:anywhere}.focus p{color:#584477;font-size:clamp(.9rem,1.25vw,1.3rem);font-weight:500}.focus-check{min-height:3.75rem;max-width:100%;margin-top:1.15rem;padding:.75rem 1.2rem;border:0;border-radius:1rem;background:var(--purple);color:#fff;font-size:clamp(1rem,1.45vw,1.5rem)}.focus-check:hover:not(:disabled){background:#4b2b8d}.checklist-heading h2{font-size:clamp(1.6rem,2.7vw,2.8rem)}progress{display:block;width:100%;height:.55rem;appearance:none;overflow:hidden;border:0;border-radius:1rem;background:#e8def7;margin:.75rem 0 1rem}progress::-webkit-progress-bar{background:#e8def7}progress::-webkit-progress-value{background:#8057cb;border-radius:1rem}progress::-moz-progress-bar{background:#8057cb;border-radius:1rem}.wall-list h3{display:flex;align-items:center;gap:.55rem;color:#59466f;margin:.8rem 0 .45rem;font-size:clamp(1rem,1.45vw,1.45rem)}.wall-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}.task-row{display:flex;align-items:center;gap:clamp(.45rem,1vw,.9rem);width:100%;min-height:clamp(3.5rem,4vw,4.6rem);padding:.45rem .8rem;border:1px solid var(--line);border-radius:.85rem;background:#fff;text-align:left}button.task-row:hover:not(:disabled){border-color:#b89be4;background:#faf6ff}.task-row.highlight{border:2px solid #a883df;background:#f6efff}.task-row.done{background:#fbfafc}.task-main{flex:1;min-width:0;display:grid;gap:.1rem}.task-main strong{font-size:clamp(1rem,1.5vw,1.5rem);font-weight:600;overflow-wrap:anywhere}.task-main small{font-size:clamp(.8rem,.95vw,1rem);font-weight:500;color:var(--muted)}.next-tag{color:#4e2c89;font-size:.85rem;font-weight:600;padding:.3rem .45rem;background:#e9dafa;border-radius:.45rem}.task-icon,.done-mark,.box-mark{display:grid;place-items:center;width:2rem;height:2rem;flex:none;border-radius:.55rem}.task-icon{background:#f1e9fe;color:#6840a8}.done-mark{color:#28664a;background:#e9f6ed}.box-mark{border:1.5px solid #b79edc;background:#fff}.error{margin-top:.85rem;color:#73293e}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:760px){.wall-body{grid-template-columns:1fr}.focus img{max-width:12.5rem}.profile{min-height:3.4rem}}@media(max-width:440px){.start{min-height:0;grid-template-columns:1fr}.wall-header time{max-width:11rem}.checklist-heading span{white-space:nowrap}.focus-check{padding-inline:.65rem}}@media(prefers-reduced-motion:no-preference){.focus img.wink{animation:wink .48s ease-out}@keyframes wink{38%{transform:translateY(-.45rem) rotate(4deg)}}}', Q2 = [
+  { id: "morning", label: "Morning", icon: "lucide:sun" },
+  { id: "afternoon", label: "Afternoon", icon: "fa:cloud-sun" },
+  { id: "evening", label: "Evening", icon: "lucide:moon" }
+], t2 = "/nestquest-static/brain-buddy.webp", Z2 = "/nestquest-static/brain-buddy-wink.webp", X2 = r`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>`, j4 = r`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>`, K2 = r`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>`;
+function J2(a) {
+  return !!a && a.state !== "unavailable" && a.state !== "unknown";
+}
+const Y2 = {
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit"
+}, W4 = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "UTC"
+});
+function G4(a, l) {
+  try {
+    return new Intl.DateTimeFormat("en-US", { ...Y2, timeZone: l }).format(a);
+  } catch {
+    return new Intl.DateTimeFormat("en-US", Y2).format(a);
+  }
+}
+function l1(a) {
+  const [l, c] = a.split(":").map(Number);
+  return Number.isFinite(l) && Number.isFinite(c) ? W4.format(new Date(Date.UTC(2e3, 0, 1, l, c))) : a;
+}
+const X = class X extends x {
   constructor() {
-    super(), this.selectedId = null, this.pendingId = null, this.reactionId = null, this.error = "";
+    super(), this.selectedId = null, this.pendingId = null, this.reactionId = null, this.error = "", this.now = /* @__PURE__ */ new Date();
   }
   setConfig(l) {
   }
   getCardSize() {
     return 8;
   }
+  connectedCallback() {
+    super.connectedCallback(), this.now = /* @__PURE__ */ new Date(), this.clockTimer = setInterval(() => {
+      this.now = /* @__PURE__ */ new Date();
+    }, 15e3);
+    const l = new Image();
+    l.src = Z2;
+  }
   disconnectedCallback() {
-    super.disconnectedCallback(), this.reactionTimer !== void 0 && clearTimeout(this.reactionTimer), this.idleTimer !== void 0 && clearTimeout(this.idleTimer);
+    super.disconnectedCallback(), clearTimeout(this.reactionTimer), clearTimeout(this.idleTimer), clearInterval(this.clockTimer), this.chooseProfile(null);
   }
   chooseProfile(l) {
-    this.selectedId = l, this.error = "", this.reactionId = null, this.resetIdleTimer();
+    this.selectedId = l, this.error = "", this.reactionId = null, clearTimeout(this.reactionTimer), this.resetIdleTimer();
   }
   resetIdleTimer() {
-    this.idleTimer !== void 0 && clearTimeout(this.idleTimer), this.selectedId !== null && (this.idleTimer = setTimeout(() => {
+    clearTimeout(this.idleTimer), this.selectedId !== null && (this.idleTimer = setTimeout(() => {
       this.pendingId !== null ? this.resetIdleTimer() : this.chooseProfile(null);
     }, 4e4));
   }
-  async complete(l, c) {
-    if (!(!this.hass || this.pendingId !== null)) {
-      this.pendingId = c.id, this.error = "";
-      try {
-        await this.hass.callService("nestquest", "complete_quest", {
-          instance_id: c.id,
-          actor_child_id: l.child_id
-        }), this.reactionTimer !== void 0 && clearTimeout(this.reactionTimer), this.reactionId = c.id, this.reactionTimer = setTimeout(() => {
-          this.reactionId = null;
-        }, 1200);
-      } catch {
-        this.error = "This task couldn’t be saved. Try checking it off again.";
-      } finally {
-        this.pendingId = null;
-      }
+  async complete(l, c, e = !1) {
+    if (!this.hass || this.pendingId !== null || this.isDone(c)) return;
+    this.pendingId = c.id, this.error = "";
+    try {
+      if (await this.hass.callService("nestquest", "complete_quest", {
+        instance_id: c.id,
+        actor: "panel",
+        actor_child_id: l.child_id
+      }), !this.isConnected || this.selectedId !== l.child_id) return;
+      clearTimeout(this.reactionTimer), this.reactionId = c.id, this.reactionTimer = setTimeout(() => {
+        this.reactionId = null;
+      }, 1200);
+    } catch {
+      this.selectedId === l.child_id && (this.error = "This task couldn’t be saved. Try checking it off again.");
+    } finally {
+      this.pendingId = null;
     }
+    if (this.selectedId !== l.child_id) return;
+    await this.updateComplete;
+    const s = e || !this.error ? ".focus-check" : `[data-task-id="${c.id}"]`;
+    (this.renderRoot.querySelector(s) ?? this.renderRoot.querySelector(".focus h2"))?.focus();
+  }
+  isDone(l) {
+    return l.state === "completed" || l.id === this.reactionId;
+  }
+  renderProfiles(l) {
+    return r`<div class="profiles" role="group" aria-label="Child profile">
+      ${l.map((c, e) => r`<button type="button" class="profile"
+        aria-pressed=${String(this.selectedId === c.child_id)}
+        ?disabled=${this.pendingId !== null}
+        @click=${() => this.chooseProfile(c.child_id)}>
+        <span class="avatar ${e % 2 ? "alternate" : ""}" aria-hidden="true">
+          ${c.name.charAt(0).toUpperCase()}
+        </span>${c.name}
+      </button>`)}
+    </div>`;
+  }
+  renderRow(l, c, e) {
+    const s = e === c, i = r`
+      ${s ? r`<span class="next-tag">Next</span>` : M}
+      <span class="task-icon">${d2(c.icon ?? null, K2)}</span>
+      <span class="task-main">
+        <strong>${c.title}</strong>
+        ${c.due_time ? r`<small>${l1(c.due_time)}</small>` : M}
+      </span>`;
+    return r`<li>
+      ${this.isDone(c) ? r`<div class="task-row done">
+        ${i}<span class="done-mark">${X2}<span class="sr">Done</span></span>
+      </div>` : r`<button type="button" class="task-row ${s ? "highlight" : ""}"
+        data-task-id=${c.id}
+        aria-label=${`Check off ${c.title}, ${c.window}`}
+        ?disabled=${this.pendingId !== null}
+        @click=${() => {
+      this.complete(l, c);
+    }}>
+        ${i}<span class="box-mark" aria-hidden="true"></span>
+      </button>`}
+    </li>`;
   }
   render() {
-    const l = this.hass?.states ?? {}, c = l["sensor.nestquest_household_quests_due_today"], e = !c || ["unavailable", "unknown"].includes(c.state), s = e ? [] : c.attributes?.brain_buddy_roster ?? [], i = s.find((z) => z.child_id === this.selectedId), n = i && l["sensor.nestquest_" + i.slug + "_quests_due_today"], o = n?.attributes?.child_id === i?.child_id ? n : Object.values(l).find((z) => z.attributes?.child_id === i?.child_id && Array.isArray(z.attributes?.instances)), t = o && !["unavailable", "unknown"].includes(o.state), m = t ? o.attributes?.instances ?? [] : [], p = o?.attributes?.brain_buddy_next_id, d = c?.attributes?.brain_buddy_window, f = d ? [d, ...V2.filter((z) => z !== d)] : V2;
-    return r`
-      <main @pointerdown=${this.resetIdleTimer} @keydown=${this.resetIdleTimer}>
-        <header>
-          <div>
-            ${i ? r`<button class="back" ?disabled=${this.pendingId !== null}
-              @click=${() => this.chooseProfile(null)}>Switch profile</button>` : h}
-            <h1>${i ? i.name + "’s checklist" : "Brain Buddy"}</h1>
+    const l = this.hass?.states ?? {}, c = l["sensor.nestquest_household_quests_due_today"], e = J2(c) ? c.attributes : void 0, s = e?.brain_buddy_roster ?? [], i = s.find((f) => f.child_id === this.selectedId), n = i && l[`sensor.nestquest_${i.slug}_quests_due_today`], o = i && (n?.attributes?.child_id === i.child_id ? n : Object.values(l).find((f) => f.attributes?.child_id === i.child_id && Array.isArray(f.attributes?.instances))), t = J2(o), d = (t ? o.attributes?.instances ?? [] : []).slice().sort((f, u) => (f.due_time ?? "99:99").localeCompare(u.due_time ?? "99:99") || f.id - u.id), z = Q2.find((f) => f.id === e?.brain_buddy_window), m = t ? o.attributes?.brain_buddy_next_id : null, p = z && d.find((f) => f.window === z.id && !this.isDone(f) && (f.id === m || m === this.reactionId && m !== null)), h = d.filter((f) => this.isDone(f)).length;
+    let k = p?.title;
+    return k || (t ? d.length ? h === d.length ? k = "All done for today!" : z && d.some((f) => f.window === z.id) ? k = `${z.label} routine done` : k = "No task up next" : k = o.attributes?.present === !1 ? "No tasks while you’re away" : "Nothing scheduled today" : k = "Checklist unavailable"), r`<main @pointerdown=${this.resetIdleTimer} @keydown=${this.resetIdleTimer}>
+      <header class="wall-header">
+        <div class="brand"><img src=${t2} alt="">Brain Buddy</div>
+        <time datetime=${this.now.toISOString()}>${G4(this.now, e?.timezone)}</time>
+      </header>
+      ${i ? r`<div class="wall-body">
+        <div>
+          <h1>${i.name}’s day</h1>
+          ${this.renderProfiles(s)}
+          ${this.error ? r`<p class="error" role="alert">${this.error}</p>` : M}
+          <section class="focus" aria-label="Next step">
+            <div class="focus-copy">
+              ${p ? r`<span class="focus-label">${j4}Next up</span>` : M}
+              <h2 tabindex="-1" aria-live="polite">${k}</h2>
+              ${p ? r`
+                <p>${z?.label}${p.due_time ? ` · ${l1(p.due_time)}` : ""}</p>
+                <button type="button" class="focus-check" ?disabled=${this.pendingId !== null}
+                  @click=${() => {
+      this.complete(i, p, !0);
+    }}>
+                  ${X2}${this.pendingId === p.id ? "Saving…" : "Check off"}
+                </button>` : M}
+            </div>
+            <img src=${this.reactionId !== null ? Z2 : t2}
+              class=${this.reactionId !== null ? "wink" : ""} alt="">
+          </section>
+        </div>
+        <section class="wall-list" aria-label="Today's checklist">
+          <div class="checklist-heading"><h2>Today’s checklist</h2>
+            ${t ? r`<span>${h} of ${d.length} done</span>` : M}
           </div>
-          <div class="brain ${this.reactionId !== null ? "smile" : ""}" aria-hidden="true">
-            <span class="fold"></span><span class="fold second"></span>
-            <span class="eye"></span><span class="eye right"></span><span class="mouth"></span>
-          </div>
-        </header>
-        ${i ? r`
-          ${this.error ? r`<p class="error" role="alert">${this.error}</p>` : h}
-          ${t ? m.length ? h : r`<p>There are no tasks for today.</p>` : r`<p role="status">The checklist is unavailable right now.</p>`}
-          ${f.map((z) => {
-      const k = m.filter((M) => M.window === z).sort((M, L) => (M.due_time ?? "99:99").localeCompare(L.due_time ?? "99:99") || M.id - L.id);
-      return k.length ? r`<section>
-              <h2>${z}</h2>
-              <ul>${k.map((M) => {
-        const L = M.state === "completed" || this.reactionId === M.id, x = !L && p === M.id;
-        return r`<li class=${x ? "next" : ""}>
-                  <div>
-                    ${x ? r`<span class="next-label">Next</span>` : h}
-                    <span>${M.title}</span>
-                    ${M.due_time ? r`<small>${M.due_time}</small>` : h}
-                  </div>
-                  ${L ? r`<span aria-label="Completed">✓</span>` : r`
-                    <button class="check" ?disabled=${this.pendingId !== null}
-                      aria-label=${"Check off " + M.title}
-                      @click=${() => {
-          this.complete(i, M);
-        }}>
-                      ${this.pendingId === M.id ? "Saving…" : "Check off"}
-                    </button>
-                  `}
-                </li>`;
-      })}</ul>
-            </section>` : h;
-    })}
-        ` : r`
-          ${e ? r`<p role="status">The checklist is unavailable right now.</p>` : s.length ? r`<div class="profiles">${s.map(
-      (z) => r`
-              <button @click=${() => this.chooseProfile(z.child_id)}>${z.name}</button>`
-    )}</div>` : r`<p>A parent can enable profiles in Brain Buddy settings.</p>`}
-        `}
-      </main>
-    `;
+          ${t ? r`<progress value=${h} max=${d.length || 1}
+            aria-label=${`${h} of ${d.length} tasks done`}></progress>
+            ${Q2.map((f) => {
+      const u = d.filter((y) => y.window === f.id);
+      return u.length ? r`<section>
+                <h3>${d2(f.icon, K2)}${f.label}</h3>
+                <ul>${u.map((y) => this.renderRow(i, y, p))}</ul>
+              </section>` : M;
+    })}` : r`<p role="status">The checklist is unavailable right now.</p>`}
+        </section>
+      </div>` : r`<section class="start">
+        <div>
+          <h1>Choose your profile</h1>
+          ${e ? s.length ? this.renderProfiles(s) : r`<p>A parent can enable profiles in Brain Buddy settings.</p>` : r`<p role="status">The checklist is unavailable right now.</p>`}
+        </div>
+        <img src=${t2} alt="">
+      </section>`}
+    </main>`;
   }
 };
 X.properties = {
@@ -5827,67 +5910,38 @@ X.properties = {
   selectedId: { state: !0 },
   pendingId: { state: !0 },
   reactionId: { state: !0 },
-  error: { state: !0 }
-}, X.styles = f2`
-    :host { display: block; color: #211a2c; font-family: system-ui, sans-serif; }
-    main { box-sizing: border-box; min-height: 100%; background: #f6f0fb; padding: clamp(1rem, 4vw, 3rem); }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
-    h1 { margin: .2rem 0 0; font-size: clamp(2rem, 5vw, 4rem); }
-    h2 { margin: 1.5rem 0 .65rem; text-transform: capitalize; }
-    .profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
-    button { border: 0; border-radius: .85rem; min-height: 3.25rem; padding: .65rem 1rem; font: inherit; font-weight: 650; cursor: pointer; color: #402363; background: #fff; }
-    button:focus-visible { outline: 3px solid #64329d; outline-offset: 3px; }
-    button:disabled { cursor: default; opacity: .65; }
-    .profiles button { min-height: 5.5rem; font-size: 1.45rem; }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-    li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .65rem 1rem; min-height: 3.5rem; border-radius: .85rem; background: #fff; font-size: 1.12rem; }
-    li.next { background: #e8d9fa; box-shadow: inset 4px 0 #7145a4; }
-    .next-label, small { display: block; font-size: .85rem; }
-    .next-label { color: #512489; font-weight: 750; margin-bottom: .15rem; }
-    button.check { background: #eee4f8; white-space: nowrap; }
-    .error { color: #73293e; }
-    .brain { position: relative; flex: 0 0 72px; height: 51px; border-radius: 42% 44% 38% 42%; background: #dfb4ec; }
-    .brain::before { content: ""; position: absolute; inset: -6px 5px 14px; background: #dfb4ec; border-radius: 50% 50% 45% 45%; }
-    .fold { position: absolute; top: 2px; left: 32px; width: 12px; height: 12px; border-left: 2px solid #ac70b9; border-radius: 8px; transform: rotate(-18deg); }
-    .fold.second { left: 45px; transform: rotate(30deg); }
-    .eye { position: absolute; top: 21px; left: 20px; width: 5px; height: 7px; border-radius: 4px; background: #552d62; }
-    .eye.right { left: 46px; }
-    .mouth { position: absolute; top: 34px; left: 32px; width: 8px; border-bottom: 2px solid #552d62; }
-    .smile .mouth { top: 30px; height: 6px; width: 11px; border-radius: 0 0 7px 7px; }
-    @media (prefers-reduced-motion: no-preference) {
-      .brain.smile { animation: happy .35s ease-out; }
-      @keyframes happy { 45% { transform: translateY(-4px) rotate(-5deg); } }
-    }
-  `;
-let m2 = X;
-customElements.define("brain-buddy-card", m2);
+  error: { state: !0 },
+  now: { state: !0 }
+}, X.styles = w(O4);
+let z2 = X;
+customElements.define("brain-buddy-card", z2);
 Y({ type: "brain-buddy-card", name: "Brain Buddy", description: "Daily routine checklists for participating children." });
-function a1(a) {
+function m1(a) {
   return typeof a == "string" ? a.trim() : "";
 }
-function H4(a) {
+function V4(a) {
   if (a === null || typeof a != "object" || Array.isArray(a))
     return "";
   const l = a.slug;
   return typeof l == "string" ? l.trim() : "";
 }
-function D4(a) {
-  const l = a1(a.url_path).replace(/^\/+|\/+$/g, "");
+function Q4(a) {
+  const l = m1(a.url_path).replace(/^\/+|\/+$/g, "");
   return l || (window.location.pathname.split("/").filter(Boolean)[0] ?? "");
 }
-function F4(a) {
+function Z4(a) {
   if (a === null || typeof a != "object" || Array.isArray(a))
     return "";
   const l = a.name;
   return typeof l == "string" ? l.trim() : "";
 }
-function R4(a) {
+function X4(a) {
   const e = a?.states?.["sensor.nestquest_household_quests_due_today"]?.attributes?.child_roster;
-  return Array.isArray(e) ? e.map((s) => ({ slug: H4(s), name: F4(s) })).filter((s) => s.slug.length > 0) : [];
+  return Array.isArray(e) ? e.map((s) => ({ slug: V4(s), name: Z4(s) })).filter((s) => s.slug.length > 0) : [];
 }
-class N4 {
+class K4 {
   static async generate(l, c) {
-    const e = `/${D4(l)}`, i = c?.states?.["sensor.nestquest_household_quests_due_today"];
+    const e = `/${Q4(l)}`, i = c?.states?.["sensor.nestquest_household_quests_due_today"];
     if (Array.isArray(i?.attributes?.brain_buddy_roster))
       return {
         views: [{
@@ -5897,7 +5951,7 @@ class N4 {
           cards: [{ type: "custom:brain-buddy-card" }]
         }]
       };
-    const n = a1(l.weather_entity), o = {
+    const n = m1(l.weather_entity), o = {
       type: "custom:nestquest-party-board-card",
       quest_log_path: e
     };
@@ -5914,9 +5968,9 @@ class N4 {
           type: "panel",
           cards: [o]
         },
-        ...R4(c).map((m) => ({
-          path: m.slug,
-          title: m.name ? `${m.name}'s Quest Log` : `${m.slug}'s Quest Log`,
+        ...X4(c).map((d) => ({
+          path: d.slug,
+          title: d.name ? `${d.name}'s Quest Log` : `${d.slug}'s Quest Log`,
           type: "panel",
           cards: [{ ...t }]
         }))
@@ -5925,9 +5979,9 @@ class N4 {
   }
 }
 window.customStrategies = window.customStrategies ?? {};
-window.customStrategies["nestquest-party"] = N4;
-const U4 = "/nestquest-static/nestquest-fonts.css";
+window.customStrategies["nestquest-party"] = K4;
+const J4 = "/nestquest-static/nestquest-fonts.css";
 if (!document.querySelector('link[data-nq-fonts=""]')) {
   const a = document.createElement("link");
-  a.rel = "stylesheet", a.href = U4, a.dataset.nqFonts = "", document.head.appendChild(a);
+  a.rel = "stylesheet", a.href = J4, a.dataset.nqFonts = "", document.head.appendChild(a);
 }

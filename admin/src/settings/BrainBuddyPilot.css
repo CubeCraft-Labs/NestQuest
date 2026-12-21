@@ -1,19 +1,24 @@
-.buddy-pilot-card {
-  display: grid;
-  align-items: start;
-  gap: .85rem;
-  padding: 1rem;
+.buddy-pilot-card,
+.buddy-pilot-fields,
+.buddy-code,
+.buddy-pilot-device-list { display: grid; gap: .85rem; }
+.buddy-pilot-card { padding: 1rem; }
+.admin-dialog .buddy-pilot-card { padding: .65rem 0 0; }
+.buddy-pilot-card :is(p,h4) { margin: 0; }
+.buddy-pilot-fields > button, .buddy-code > button { justify-self: start; }
+.buddy-pilot-fields label { display: grid; gap: .35rem; font-weight: 600; }
+.buddy-pilot-fields label.buddy-pilot-toggle { display: flex; align-items: center; min-height: 44px; }
+.buddy-pilot-fields select {
+  width: 100%; min-height: 44px; padding: .55rem .65rem; font: inherit; font-weight: 400;
+  color: var(--nq-a-ink); background: var(--nq-a-surface); border: 1px solid var(--nq-a-border); border-radius: .6rem;
 }
-.buddy-pilot-card > button { justify-self: start; }
-.buddy-pilot-card label { display: grid; gap: .4rem; }
-.buddy-pilot-card label.buddy-pilot-toggle { display: flex; align-items: center; }
-.buddy-pilot-card select { font: inherit; padding: .55rem; }
-.buddy-pilot-card p, .buddy-pilot-card h4 { margin: 0; }
-.buddy-pilot-card code { display: block; margin-top: .5rem; font-size: 1.1em; }
+.buddy-pilot-toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--nq-brand-blue); }
+.buddy-code { padding: .85rem; background: var(--nq-a-selected); border-radius: .75rem; }
+.buddy-code code {
+  display: block; margin-top: .65rem; font-size: clamp(1.1rem, 5vw, 1.6rem);
+  font-weight: 700; overflow-wrap: anywhere; color: var(--nq-a-ink); user-select: all;
+}
+.buddy-code > span:empty { display: none; }
+.buddy-pilot-error { color: var(--nq-a-danger-strong); }
 .buddy-pilot-card ul { display: grid; gap: .5rem; padding: 0; margin: 0; list-style: none; }
-.buddy-pilot-card li, .buddy-pilot-devices {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-}
+.buddy-pilot-card li, .buddy-pilot-devices { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }

@@ -27,6 +27,7 @@ function instance(overrides: Partial<SnapshotInstance>): SnapshotInstance {
 const SNAPSHOT: AdminSnapshot = {
   today_iso: "2026-09-23",
   cycle_day: 5,
+  current_window: "morning",
   children: [
     {
       child_id: 1,
@@ -37,6 +38,7 @@ const SNAPSHOT: AdminSnapshot = {
       completed_today: 3,
       remaining_today: 4,
       completion_pct: 43,
+      next_instance_id: 11,
       instances: [
         instance({ id: 11, title: "Brush teeth", due_time: "07:30", overdue: true }),
         instance({
@@ -95,7 +97,7 @@ let fetchMock: ReturnType<typeof vi.fn>;
 async function renderReady() {
   fetchMock.mockResolvedValue(jsonResponse(SNAPSHOT));
   render(<TodayTab />);
-  await screen.findByText("Declan");
+  await screen.findByRole("button", { name: "Declan" });
 }
 
 describe("TodayTab", () => {
@@ -127,11 +129,11 @@ describe("TodayTab", () => {
     expect(init.headers.Authorization).toBe("Bearer at-123");
   });
 
-  it("header shows the weekday, date and cycle day", async () => {
+  it("shows the date and keeps the cycle day in the household overview", async () => {
     await renderReady();
     expect(screen.getByRole("heading", { name: "Today" })).toBeTruthy();
-    expect(screen.getByText("Wednesday, September 23 · cycle day 5 of 14")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Settings" })).toBeTruthy();
+    expect(screen.getByText("Wednesday, September 23")).toBeTruthy();
+    expect(screen.getByText("Cycle day 5 of 14")).toBeTruthy();
   });
 
   it("stat row shows done, remaining and overdue totals", async () => {
@@ -141,48 +143,73 @@ describe("TodayTab", () => {
     expect(screen.getByTestId("stat-overdue").textContent).toBe("1Overdue");
   });
 
-  it("present child row shows progress meta and fill", async () => {
+  it("the selected child shows their progress and checklist", async () => {
     await renderReady();
-    const row = screen.getByTestId("child-1");
-    expect(within(row).getByText("3 of 7 · 1 overdue")).toBeTruthy();
-    const bar = within(row).getByRole("progressbar");
+    const bar = screen.getByRole("progressbar", { name: "Declan progress" });
     expect(bar.getAttribute("aria-valuenow")).toBe("43");
     expect((bar.firstElementChild as HTMLElement).style.width).toBe("43%");
-    expect(row.className).not.toContain("today-child--away");
+    expect(screen.getByText("3 of 7 done")).toBeTruthy();
+    expect(screen.getByText("Next up · Brush teeth")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Declan" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /Pair an iPhone/ })).toBeTruthy();
   });
 
-  it("all-done child renders the success state", async () => {
+  it("profiles switch the checklist and preserve presence and completion status", async () => {
     await renderReady();
-    const meta = within(screen.getByTestId("child-2")).getByText("4 of 4 · all done");
-    expect(meta.className).toContain("today-child-meta--done");
+    fireEvent.click(screen.getByRole("button", { name: "Maeve" }));
+    expect(screen.getByRole("heading", { name: "Maeve’s checklist" })).toBeTruthy();
+    expect(screen.getByText("4 of 4 done")).toBeTruthy();
+    expect(screen.queryByText("Brush teeth")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Rory" }));
+    expect(screen.getByRole("heading", { name: "Rory’s checklist" })).toBeTruthy();
+    expect(within(screen.getByTestId("child-3")).getByText("Away · returns Oct 1")).toBeTruthy();
   });
 
-  it("away child shows the return date and the flat avatar", async () => {
+  it("shows open tasks, marks earlier due times, and offers Undo on completed tasks", async () => {
     await renderReady();
-    const row = screen.getByTestId("child-3");
-    expect(within(row).getByText("Away · returns Oct 1")).toBeTruthy();
-    expect(row.className).toContain("today-child--away");
-    expect(within(row).getByTestId("child-avatar").textContent).toBe("R");
-  });
+    const todo = screen.getByRole("list", { name: "To do" });
+    const overdue = within(todo).getByTestId("task-11");
+    expect(within(overdue).getByText("Brush teeth")).toBeTruthy();
+    expect(within(overdue).getByText("Due earlier")).toBeTruthy();
+    expect(within(todo).getByText("Homework")).toBeTruthy();
 
-  it("needs-attention lists overdue and completed rows with their actions", async () => {
-    await renderReady();
-    const list = screen.getByRole("list", { name: "Needs attention" });
-    const overdue = within(list).getByTestId("attention-11");
-    expect(within(overdue).getByText("Brush teeth · Declan")).toBeTruthy();
-    expect(within(overdue).getByText("Overdue since 7:30 AM")).toBeTruthy();
-    expect(within(overdue).getByRole("button", { name: "Mark done" })).toBeTruthy();
-
-    const completed = within(list).getByTestId("attention-12");
-    expect(within(completed).getByText("Make bed · Declan")).toBeTruthy();
+    const completed = within(screen.getByRole("list", { name: "Done" })).getByTestId("task-12");
+    expect(within(completed).getByText("Make bed")).toBeTruthy();
     // 11:04Z is 4:04 AM in Los Angeles (PDT).
-    expect(within(completed).getByText("Completed 4:04 AM")).toBeTruthy();
+    expect(completed.textContent).toContain("Completed 4:04 AM");
     expect(within(completed).getByRole("button", { name: "Undo" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Mark done" })).toBeNull();
+  });
 
-    // Open, not-overdue instances do not need attention.
-    expect(within(list).queryByTestId("attention-13")).toBeNull();
-    // No actor in the payload, so no "from panel".
-    expect(list.textContent).not.toContain("from panel");
+  it("pairs from Today with the selected child and explicit opt-in", async () => {
+    const pilot = "/api/v1/admin/brain-buddy/profiles";
+    const writes: { path: string; method: string; body: unknown }[] = [];
+    fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
+      const pathname = new URL(url).pathname;
+      if (pathname.endsWith("/snapshot")) return jsonResponse(SNAPSHOT);
+      if (pathname === pilot) return jsonResponse({ enabled_child_ids: [1] });
+      writes.push({ path: pathname, method: init?.method ?? "GET", body: init?.body ?? null });
+      if (pathname === pilot + "/2") return jsonResponse({ enabled: true });
+      if (pathname === pilot + "/2/code") return jsonResponse({ code: "ABCD-EF12-3456-7890", expires_in: 600 });
+      throw new Error("Unexpected request");
+    });
+    render(<TodayTab />);
+    fireEvent.click(await screen.findByRole("button", { name: "Maeve" }));
+    fireEvent.click(screen.getByRole("button", { name: /Pair an iPhone/ }));
+    const sheet = await screen.findByRole("dialog", { name: "Pair a device" });
+    expect((within(sheet).getByRole("combobox", { name: "Child" }) as HTMLSelectElement).value).toBe("2");
+    const optIn = await within(sheet).findByRole("checkbox", { name: "Include this child in the pilot" });
+    const create = within(sheet).getByRole("button", { name: "Create pairing code" }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    fireEvent.click(optIn);
+    expect(writes).toEqual([]);
+    fireEvent.click(create);
+    expect(await within(sheet).findByText("ABCD-EF12-3456-7890")).toBeTruthy();
+    expect(writes).toEqual([
+      { path: pilot + "/2", method: "PUT", body: JSON.stringify({ enabled: true }) },
+      { path: pilot + "/2/code", method: "POST", body: null },
+    ]);
   });
 
   it("permission note carries the exact copy", async () => {
@@ -214,7 +241,7 @@ describe("TodayTab", () => {
 
     fetchMock.mockResolvedValueOnce(jsonResponse(SNAPSHOT));
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByText("Declan")).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Declan" })).toBeTruthy();
   });
 
   it("shows the refusal message when the API answers 403", async () => {
@@ -304,10 +331,11 @@ describe("TodayTab Undo and live updates", () => {
 
   it("Undo POSTs uncomplete for the completed instance and refetches the snapshot", async () => {
     render(<TodayTab />);
-    const row = await screen.findByTestId("attention-12");
+    const row = await screen.findByTestId("task-12");
     fireEvent.click(within(row).getByRole("button", { name: "Undo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Undo checkoff" }));
 
-    await waitFor(() => expect(screen.queryByTestId("attention-12")).toBeNull());
+    await waitFor(() => expect(within(screen.getByRole("list", { name: "To do" })).getByTestId("task-12")).toBeTruthy());
     const posts = calls("/api/v1/admin/instances/12/uncomplete", "POST");
     expect(posts).toHaveLength(1);
     expect(posts[0][1].headers.Authorization).toBe("Bearer at-123");
@@ -322,38 +350,39 @@ describe("TodayTab Undo and live updates", () => {
     const pending = deferred<Response>();
     uncomplete = () => pending.promise;
     render(<TodayTab />);
-    const row = await screen.findByTestId("attention-12");
+    const row = await screen.findByTestId("task-12");
     const button = within(row).getByRole("button", { name: "Undo" }) as HTMLButtonElement;
+    const other = within(screen.getByTestId("task-14")).getByRole("button", { name: "Undo" }) as HTMLButtonElement;
 
     fireEvent.click(button);
-    await waitFor(() => expect(button.disabled).toBe(true));
-    expect(button.textContent).toBe("Undoing…");
+    const confirm = screen.getByRole("button", { name: "Undo checkoff" }) as HTMLButtonElement;
+    fireEvent.click(confirm);
+    await waitFor(() => expect(confirm.disabled).toBe(true));
+    expect(confirm.textContent).toBe("Undoing…");
     // Every Undo is disabled while one reversal is in flight.
-    const other = within(screen.getByTestId("attention-14")).getByRole("button", {
-      name: "Undo",
-    }) as HTMLButtonElement;
     expect(other.disabled).toBe(true);
-    fireEvent.click(button);
+    fireEvent.click(confirm);
     fireEvent.click(other);
     expect(calls("/api/v1/admin/instances/12/uncomplete", "POST")).toHaveLength(1);
     expect(calls("/uncomplete", "POST")).toHaveLength(1);
 
     pending.resolve(jsonResponse({ instance_id: 12, state: "open", appended: true }));
-    await waitFor(() => expect(screen.queryByTestId("attention-12")).toBeNull());
+    await waitFor(() => expect(within(screen.getByRole("list", { name: "To do" })).getByTestId("task-12")).toBeTruthy());
     expect(other.disabled).toBe(false);
   });
 
   it("a failed Undo shows a message and leaves the view intact", async () => {
     uncomplete = () => Promise.resolve(jsonResponse({ detail: "instance 12 not found" }, 404));
     render(<TodayTab />);
-    const row = await screen.findByTestId("attention-12");
+    const row = await screen.findByTestId("task-12");
     fireEvent.click(within(row).getByRole("button", { name: "Undo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Undo checkoff" }));
 
     const alert = await screen.findByTestId("today-undo-error");
     expect(alert.textContent).toContain("The completion could not be undone: instance 12 not found");
     // Still the original snapshot: nothing refetched, the row and its Undo remain usable.
     expect(calls("/api/v1/admin/snapshot")).toHaveLength(1);
-    const button = within(screen.getByTestId("attention-12")).getByRole("button", {
+    const button = within(screen.getByTestId("task-12")).getByRole("button", {
       name: "Undo",
     }) as HTMLButtonElement;
     expect(button.disabled).toBe(false);
@@ -363,20 +392,13 @@ describe("TodayTab Undo and live updates", () => {
     expect(screen.queryByTestId("today-undo-error")).toBeNull();
   });
 
-  it("Mark done stays inert", async () => {
-    render(<TodayTab />);
-    const row = await screen.findByTestId("attention-11");
-    fireEvent.click(within(row).getByRole("button", { name: "Mark done" }));
-    expect(fetchMock.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(0);
-  });
-
   it("a transition on the live stream refetches the snapshot without a reload", async () => {
     const { unmount } = render(
       <TransitionsProvider>
         <TodayTab />
       </TransitionsProvider>,
     );
-    await screen.findByTestId("attention-12");
+    await screen.findByTestId("task-12");
     await waitFor(() => expect(streams).toHaveLength(1));
     const [, init] = calls("/api/v1/admin/events")[0];
     expect(init.headers.Authorization).toBe("Bearer at-123");
@@ -396,7 +418,7 @@ describe("TodayTab Undo and live updates", () => {
     streams[0].push(text.slice(25));
 
     await waitFor(() => expect(calls("/api/v1/admin/snapshot")).toHaveLength(2));
-    await waitFor(() => expect(screen.queryByTestId("attention-12")).toBeNull());
+    await waitFor(() => expect(within(screen.getByRole("list", { name: "To do" })).getByTestId("task-12")).toBeTruthy());
     // Refreshed in place: the loading state never replaced the view.
     expect(screen.queryByTestId("today-loading")).toBeNull();
 
@@ -447,22 +469,22 @@ describe("TodayTab in the stored application timezone", () => {
 
   it("shows the completion clock in the stored zone, not the browser's", async () => {
     renderWithZone("Pacific/Auckland");
-    const completed = await screen.findByTestId("attention-12");
+    const completed = await screen.findByTestId("task-12");
     // 11:04 UTC is 11:04 PM in Auckland.
-    expect(within(completed).getByText("Completed 11:04 PM")).toBeTruthy();
+    expect(completed.textContent).toContain("Completed 11:04 PM");
     // The header's day is the API's household-local today_iso, as-is.
-    expect(screen.getByText("Wednesday, September 23 · cycle day 5 of 14")).toBeTruthy();
+    expect(screen.getByText("Wednesday, September 23")).toBeTruthy();
   });
 
   it("an empty stored zone shows the clock in the API host's published zone", async () => {
     renderWithZone("", "Pacific/Auckland");
-    const completed = await screen.findByTestId("attention-12");
-    expect(within(completed).getByText("Completed 11:04 PM")).toBeTruthy();
+    const completed = await screen.findByTestId("task-12");
+    expect(completed.textContent).toContain("Completed 11:04 PM");
   });
 
   it("only an API that publishes no zone leaves the browser's local clock", async () => {
     renderWithZone("", "");
-    const completed = await screen.findByTestId("attention-12");
-    expect(within(completed).getByText("Completed 11:04 AM")).toBeTruthy();
+    const completed = await screen.findByTestId("task-12");
+    expect(completed.textContent).toContain("Completed 11:04 AM");
   });
 });

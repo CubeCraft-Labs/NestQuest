@@ -194,7 +194,7 @@ describe("ScheduleTab", () => {
 
   it("header names the child and how many patterns it has", async () => {
     await renderReady();
-    expect(screen.getByRole("heading", { name: "Schedule" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Home & away" })).toBeTruthy();
     expect(screen.getByText("Declan · 1 pattern")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Maeve" }));
     expect(screen.getByText("Maeve · 2 patterns")).toBeTruthy();

@@ -1,79 +1,3 @@
-/* Shell layout — mobile-first (390x844 reference), plain CubeCraft styling. */
-
-.admin-shell {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-}
-
-.admin-header {
-  background: var(--nq-a-surface);
-  border-bottom: 1px solid var(--nq-a-border);
-  padding: 14px 16px;
-}
-
-.admin-title {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.admin-subline {
-  margin: 2px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-}
-
-.admin-panel {
-  flex: 1;
-  padding: 14px 16px 92px; /* bottom padding clears the 70px tab bar */
-}
-
-/* A built screen supplies its own header and 92px-padded scroll column. */
-.admin-panel--screen {
-  padding: 0;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.admin-tabbar {
-  position: fixed;
-  inset: auto 0 0;
-  display: flex;
-  min-height: calc(var(--nq-a-tabbar-height) + 12px);
-  padding: 8px 4px calc(12px + env(safe-area-inset-bottom));
-  background: var(--nq-a-surface);
-  border-top: 1px solid var(--nq-a-border);
-}
-
-.admin-tab {
-  flex: 1;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--nq-a-ink-secondary);
-  cursor: pointer;
-  padding: 6px 4px;
-}
-
-.admin-tab.active {
-  font-weight: 700;
-  color: var(--nq-brand-blue);
-}
 /* Auth screens (login, errors, refusal). */
 
 .admin-login,
@@ -90,15 +14,18 @@
   text-align: center;
 }
 
+.admin-title { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.admin-subline { margin: 0; color: var(--nq-a-ink-secondary); font-weight: 500; }
+
 .admin-login-button {
   margin-top: 8px;
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
-  background: var(--nq-a-accent, #2563eb);
+  background: var(--nq-brand-blue);
   color: #fff;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -118,6 +45,120 @@
   margin: 0;
   max-width: 34em;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--nq-a-ink-secondary);
+}
+
+.admin-shell { min-height: 100%; }
+.admin-header {
+  position: sticky;
+  top: 0;
+  background: var(--nq-a-surface);
+  border-bottom: 1px solid var(--nq-a-border);
+  z-index: 2;
+}
+.admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  max-width: 1080px;
+  min-height: 74px;
+  margin-inline: auto;
+  padding: .5rem 1.5rem;
+}
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex: none;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.admin-brand img { padding: .2rem; border-radius: .75rem; background: var(--nq-a-selected); }
+.admin-brand small { display: block; margin-top: .2rem; color: var(--nq-a-ink-secondary); font-size: .75rem; font-weight: 500; letter-spacing: 0; }
+.admin-tabbar { display: flex; gap: .35rem; }
+.admin-tab, .admin-primary, .admin-secondary, .admin-text, .admin-segments button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  background: transparent;
+  color: var(--nq-a-ink-secondary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin-tab[aria-current], .admin-tab:hover, .admin-text:hover { color: #4b2b8d; background: var(--nq-a-selected); }
+.admin-primary { color: #fff; background: var(--nq-brand-blue); }
+.admin-primary:hover { background: #4b2b8d; }
+.admin-secondary { color: #4b2b8d; background: var(--nq-a-surface); border-color: var(--nq-a-border); }
+.admin-secondary:hover { background: var(--nq-a-selected); }
+.admin-text { color: #4b2b8d; }
+.admin-primary:disabled, .admin-secondary:disabled, .admin-text:disabled { opacity: .6; cursor: default; }
+.admin-panel { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 0; }
+.admin-page-title { margin: 0; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+.admin-segments {
+  display: flex;
+  gap: .3rem;
+  width: fit-content;
+  margin: .9rem 0 1rem;
+  padding: .25rem;
+  border-radius: .75rem;
+  background: #ede5f7;
+}
+.admin-segments button[aria-pressed=true] { color: #4b2b8d; background: var(--nq-a-surface); }
+.admin-panel :is(.defs-header, .history-header, .schedule-header) {
+  padding-inline: 0;
+  padding-top: 0;
+  background: transparent;
+  border-color: var(--nq-a-border);
+}
+.admin-panel :is(.defs-scroll, .history-scroll, .schedule-scroll) { padding-inline: 0; }
+.admin-panel :is(.defs-title, .history-title, .schedule-title) { font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; }
+.admin-panel .history-title { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; }
+.admin-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #21163288;
+}
+.admin-dialog {
+  width: min(100%, 32rem);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--nq-a-border);
+  border-radius: 1.35rem;
+  background: var(--nq-a-surface);
+  box-shadow: 0 1rem 4rem #23183240;
+}
+.admin-dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.admin-dialog-heading h2 { margin: 0; font-size: 1.6rem; font-weight: 600; letter-spacing: -.035em; }
+.admin-dialog > p { margin: .65rem 0 .85rem; color: var(--nq-a-ink-secondary); line-height: 1.4; }
+:where(.admin-shell) :focus-visible { outline: 3px solid #8054ca; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .admin-header-inner { min-height: 66px; padding: .5rem 1rem; }
+  .admin-tabbar {
+    position: fixed;
+    inset: auto 0 0;
+    justify-content: center;
+    padding: .4rem .5rem max(.4rem, env(safe-area-inset-bottom));
+    background: var(--nq-a-surface);
+    border-top: 1px solid var(--nq-a-border);
+  }
+  .admin-tab { flex: 1; flex-direction: column; gap: .2rem; min-height: 48px; max-width: 9rem; font-size: .82rem; }
+  .admin-panel { padding: 1.25rem 1rem 0; }
+  .admin-brand { font-size: 1.1rem; }
 }

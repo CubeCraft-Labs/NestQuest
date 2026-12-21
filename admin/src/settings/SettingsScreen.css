@@ -35,7 +35,7 @@
 .settings-title {
   margin: 0;
   font-size: var(--nq-a-size-screen);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -240,7 +240,7 @@
 .settings-form-title {
   margin: 0;
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .settings-field {

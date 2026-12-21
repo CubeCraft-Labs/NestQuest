@@ -94,8 +94,8 @@ function ScreenHeader({ exporting, onExport }: { exporting: boolean; onExport: (
   return (
     <header className="history-header">
       <div>
-        <h2 className="history-title">History</h2>
-        <p className="history-sub">Append-only event log · last {RANGE_DAYS} days</p>
+        <h2 className="history-title">Activity</h2>
+        <p className="history-sub">Checklist changes · last {RANGE_DAYS} days</p>
       </div>
       <button
         type="button"
