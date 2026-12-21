@@ -82,7 +82,7 @@ class ConfigError(RuntimeError):
 class ApiConfig:
     """Resolved API configuration.
 
-    Every field is required (no defaults): ``from_env`` rejects an
+    The household settings are required: ``from_env`` rejects an
     unset or empty value for each, and a caller building the dataclass
     directly must pass explicit values — the token check and the JWT
     checks themselves fail closed on empty configured values, but
@@ -101,6 +101,8 @@ class ApiConfig:
     oidc_audience: str
     #: The Authentik JWKS URL the signing keys are fetched from.
     oidc_jwks_url: str
+    #: Optional private directory for the review pairing digest and isolated session database.
+    review_demo_dir: str | None = None
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> "ApiConfig":
@@ -154,6 +156,7 @@ class ApiConfig:
                 "(it is unset or empty — the admin plane will not accept "
                 "tokens without a configured audience)",
             ),
+            review_demo_dir=source.get("NESTQUEST_APP_REVIEW_DIR", "").strip() or None,
             oidc_jwks_url=require(
                 OIDC_JWKS_URL_ENV,
                 "must be set to the Authentik JWKS URL (it is unset or "

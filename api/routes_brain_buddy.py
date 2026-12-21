@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from typing import Annotated
 
@@ -10,6 +11,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from api import host_zone
 from api.auth import require_admin_jwt
+from api.brain_buddy_review import TOKEN_PREFIX
 from api.nestquest_core import (
     core_brain_buddy,
     core_completion,
@@ -44,6 +46,13 @@ def _reject_device() -> HTTPException:
     return HTTPException(
         401, "Device is not paired", headers={"WWW-Authenticate": "Bearer"}
     )
+
+
+def _review_token(authorization: str | None) -> str | None:
+    scheme, _, token = (authorization or "").partition(" ")
+    if scheme.lower() != "bearer" or not token.startswith(TOKEN_PREFIX) or len(token) > 128:
+        return None
+    return token
 
 
 async def _child_from_device(request: Request, authorization: str | None) -> int:
@@ -104,8 +113,11 @@ async def revoke_device(child_id: int, device_id: int, request: Request):
 
 @child_router.post("/pair")
 async def pair_device(body: PairDevice, request: Request, response: Response):
-    async with request.app.state.brain_buddy_lock:
-        token = await _store(request).pair(body.code, body.device_name, int(time.time()))
+    review = request.app.state.brain_buddy_review
+    token = await asyncio.to_thread(review.pair, body.code) if review else None
+    if token is None:
+        async with request.app.state.brain_buddy_lock:
+            token = await _store(request).pair(body.code, body.device_name, int(time.time()))
     if token is None:
         raise HTTPException(400, "This pairing code is invalid or expired")
     response.headers["Cache-Control"] = "no-store"
@@ -116,6 +128,14 @@ async def pair_device(body: PairDevice, request: Request, response: Response):
 async def checklist(
     request: Request, response: Response, authorization: Annotated[str | None, Header()] = None
 ):
+    response.headers["Cache-Control"] = "no-store"
+    if token := _review_token(authorization):
+        review = request.app.state.brain_buddy_review
+        demo = await asyncio.to_thread(review.checklist, token) if review else None
+        if demo is None:
+            raise _reject_device()
+        return demo
+
     async with request.app.state.brain_buddy_lock:
         child_id = await _child_from_device(request, authorization)
         database = request.app.state.db.database
@@ -125,7 +145,6 @@ async def checklist(
             raise _reject_device()
         child = snapshot.children[0]
         window = core_brain_buddy.routine_window(now)
-    response.headers["Cache-Control"] = "no-store"
     return {
         "child_name": child.child_name,
         "today": snapshot.today_iso,
@@ -140,6 +159,15 @@ async def checklist(
 async def complete(
     instance_id: int, request: Request, authorization: Annotated[str | None, Header()] = None
 ):
+    if token := _review_token(authorization):
+        review = request.app.state.brain_buddy_review
+        status = await asyncio.to_thread(review.complete, token, instance_id) if review else None
+        if status is None:
+            raise _reject_device()
+        if status == "not_found":
+            raise HTTPException(404, "Task not found on today's checklist")
+        return {"status": status}
+
     async with request.app.state.brain_buddy_lock:
         child_id = await _child_from_device(request, authorization)
         database = request.app.state.db.database

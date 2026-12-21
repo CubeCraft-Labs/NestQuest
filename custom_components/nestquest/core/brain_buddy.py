@@ -38,6 +38,13 @@ def next_instance_id(
     return candidate.instance_id if candidate else None
 
 
+def normalize_pairing_code(code: str) -> str | None:
+    normalized = "".join(code.replace("-", "").split()).upper()
+    if len(normalized) != 16 or any(char not in "0123456789ABCDEF" for char in normalized):
+        return None
+    return normalized
+
+
 def _digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -81,8 +88,8 @@ class BrainBuddyStore:
         return "-".join(raw[start:start + 4] for start in range(0, len(raw), 4))
 
     async def pair(self, code: str, device_name: str, now: int) -> str | None:
-        normalized = "".join(code.replace("-", "").split()).upper()
-        if len(normalized) != 16 or any(char not in "0123456789ABCDEF" for char in normalized):
+        normalized = normalize_pairing_code(code)
+        if normalized is None:
             return None
         token = secrets.token_urlsafe(32)
         paired_at = datetime.datetime.fromtimestamp(now, datetime.timezone.utc)
