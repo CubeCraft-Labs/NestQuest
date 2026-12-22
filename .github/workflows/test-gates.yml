@@ -8,7 +8,7 @@ permissions:
 jobs:
   gate:
     name: ${{ github.base_ref == 'main' && 'test' || github.base_ref == 'dev' && 'feature-functional-tests' || startsWith(github.base_ref, 'feature/') && 'task-unit-tests' || 'quality' }}
-    runs-on: ccl-private-ci
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
