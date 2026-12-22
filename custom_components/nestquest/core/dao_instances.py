@@ -663,22 +663,22 @@ class CompletionEventsDao:
                 f"event_type must be '{EVENT_COMPLETED}' or "
                 f"'{EVENT_UNCOMPLETED}', got {event_type!r}"
             )
-        if actor_source not in ("user", "panel"):
+        if actor_source not in ("user", "panel", "ios"):
             raise ValueError(
-                f"actor_source must be 'user' or 'panel', got "
+                f"actor_source must be 'user', 'panel' or 'ios', got "
                 f"{actor_source!r}"
             )
         if actor_source == "user" and not actor_user_id:
             raise ValueError(
                 "actor_source 'user' requires actor_user_id"
             )
-        if actor_source == "panel" and actor_user_id is not None:
+        if actor_source != "user" and actor_user_id is not None:
             raise ValueError(
-                "actor_source 'panel' must not carry actor_user_id"
+                f"actor_source {actor_source!r} must not carry actor_user_id"
             )
-        if actor_source == "panel" and actor_child_id is None:
+        if actor_source != "user" and actor_child_id is None:
             raise ValueError(
-                "actor_source 'panel' requires actor_child_id "
+                f"actor_source {actor_source!r} requires actor_child_id "
                 "(the tapped child profile)"
             )
         if actor_source == "user" and actor_child_id is not None:

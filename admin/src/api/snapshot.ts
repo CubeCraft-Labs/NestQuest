@@ -33,6 +33,7 @@ export interface SnapshotChild {
   completed_today: number;
   remaining_today: number;
   completion_pct: number;
+  next_instance_id?: number | null;
   instances: SnapshotInstance[];
 }
 
@@ -41,6 +42,7 @@ export interface AdminSnapshot {
   today_iso: string;
   /** 1-based day in the custody cycle. */
   cycle_day: number;
+  current_window?: InstanceWindow | null;
   children: SnapshotChild[];
 }
 

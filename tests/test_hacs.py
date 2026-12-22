@@ -51,7 +51,7 @@ def test_readme_exists_and_contains_required_sections() -> None:
     assert len(content.strip()) > 0
 
     # Title and overview
-    assert "NestQuest - House Chaos Coordination" in content
+    assert "# Brain Buddy" in content
     assert "Home Assistant custom integration" in content
 
     # Installation methods

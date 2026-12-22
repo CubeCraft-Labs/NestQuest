@@ -158,6 +158,8 @@ def snapshot_from_api_payload(payload: dict[str, Any]) -> NestQuestSnapshot:
                 remaining_today=child["remaining_today"],
                 completion_pct=child["completion_pct"],
                 next_present=child.get("next_present"),
+                brain_buddy_enabled=child.get("brain_buddy_enabled") is True,
+                brain_buddy_next_id=child.get("brain_buddy_next_id"),
             )
         )
     return NestQuestSnapshot(
@@ -165,6 +167,8 @@ def snapshot_from_api_payload(payload: dict[str, Any]) -> NestQuestSnapshot:
         children=tuple(children),
         cycle_day=payload["cycle_day"],
         timezone=payload.get("timezone", ""),
+        brain_buddy_available="brain_buddy_window" in payload,
+        brain_buddy_window=payload.get("brain_buddy_window"),
     )
 
 

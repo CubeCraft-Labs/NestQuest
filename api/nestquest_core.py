@@ -104,6 +104,8 @@ core: ModuleType = _load_core()
 
 #: Re-exported for convenience; route handlers import these names from
 #: here rather than reaching into the core package directly.
+core_brain_buddy = importlib.import_module(f"{_CORE_MODULE_NAME}.brain_buddy")
+core_dao_instances = importlib.import_module(f"{_CORE_MODULE_NAME}.dao_instances")
 core_db = importlib.import_module(f"{_CORE_MODULE_NAME}.db")
 core_migrations = importlib.import_module(f"{_CORE_MODULE_NAME}.migrations")
 

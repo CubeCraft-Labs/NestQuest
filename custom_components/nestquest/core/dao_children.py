@@ -127,6 +127,13 @@ class ChildrenDao:
         )
         return _child_from_row(row) if row is not None else None
 
+    async def enroll_brain_buddy(self, child_id: int) -> None:
+        await self._database.execute(
+            "INSERT OR IGNORE INTO brain_buddy_profiles (child_id) "
+            "SELECT id FROM children WHERE id = ? AND is_active = 1",
+            (child_id,),
+        )
+
     async def list_active(self) -> list[ChildRecord]:
         """Return active children ordered by sort_order, then id."""
         rows = await self._database.fetch_all(

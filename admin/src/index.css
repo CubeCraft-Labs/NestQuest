@@ -1,23 +1,19 @@
-/* NestQuest Admin — global tokens + base.
-   Plain CubeCraft styling, mobile-first, 390x844 reference
-   (design/ADMIN-SPEC.md). Values mirror design/tokens/nestquest-admin-tokens.css,
-   re-scoped to :root for the standalone PWA. */
 
 :root {
-  --nq-brand-blue: #3b3ab8;
-  --nq-brand-purple: #a035cc;
+  --nq-brand-blue: #6039ac;
+  --nq-brand-purple: #8057cb;
   --nq-brand-gradient: linear-gradient(135deg, var(--nq-brand-blue), var(--nq-brand-purple));
   --nq-brand-gradient-h: linear-gradient(90deg, var(--nq-brand-blue), var(--nq-brand-purple));
 
-  --nq-a-page: #f4f4f6;
+  --nq-a-page: #f9f7fd;
   --nq-a-surface: #ffffff;
-  --nq-a-selected: #ebebf8;
-  --nq-a-border: #e4e4ea;
-  --nq-a-divider: #ededf1;
+  --nq-a-selected: #f0e8ff;
+  --nq-a-border: #e6dff0;
+  --nq-a-divider: #f0ebf5;
 
-  --nq-a-ink: #18181d;
-  --nq-a-ink-secondary: #52525e;
-  --nq-a-ink-tertiary: #70707e;
+  --nq-a-ink: #261d3b;
+  --nq-a-ink-secondary: #625874;
+  --nq-a-ink-tertiary: #70647f;
 
   --nq-a-success: #15803d;
   --nq-a-danger: #dc2626;
@@ -32,7 +28,7 @@
   --nq-a-info-icon: #1d4ed8;
   --nq-a-reversal: #7d28a0;
 
-  --nq-a-font: Nunito, system-ui, sans-serif;
+  --nq-a-font: "Avenir Next", system-ui, sans-serif;
   --nq-a-size-screen: 24px;
   --nq-a-size-stat: 22px;
   --nq-a-size-row: 13.5px;

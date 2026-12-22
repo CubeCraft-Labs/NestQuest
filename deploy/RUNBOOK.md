@@ -99,6 +99,7 @@ repository. What it must contain:
 | --- | --- | --- | --- |
 | `nestquest-panel` (priority 200) | ``Host(`nestquest.cubecraftlabs.com`) && PathPrefix(`/api/v1/panel`)`` | `nestquest-panel-lan`: `ipAllowList`, `sourceRange: ["10.60.1.80/32"]` (HA box only) | `nestquest-api` → `http://10.60.1.14:8080` |
 | `nestquest-admin` (priority 100: `/api/v1/admin`, `/health`, `/openapi.json`, `/docs`) | ``Host(`nestquest.cubecraftlabs.com`) && (PathPrefix(`/api/v1/admin`) \|\| Path(`/health`) \|\| Path(`/openapi.json`) \|\| PathPrefix(`/docs`))`` | `nestquest-headers` — no source restriction; the API itself enforces Authentik JWTs (section 4) | `nestquest-api` → `http://10.60.1.14:8080` |
+| `brain-buddy-ios` (priority 100) | ``Host(`nestquest.cubecraftlabs.com`) && PathPrefix(`/api/v1/brain-buddy/`)`` | `nestquest-headers`; the API checks a pairing code or child device credential | `nestquest-api` |
 | `nestquest-app` (priority 50: everything else — the admin PWA) | see section 10 | none at Traefik; nginx allow-lists the proxy | `nestquest-pwa` → `http://10.60.1.14:8081` |
 
 All routers use the HTTPS entrypoint `websecure` with `tls.certResolver: myresolver`
@@ -107,7 +108,7 @@ explicitly so the order never depends on rule length: panel (200) above
 admin (100), and the PWA's `nestquest-app` router (50) below both. The
 admin router is scoped to `/api/v1/admin`, `/health`, `/openapi.json`
 and `/docs` — a bare ``Host(...)`` rule at a higher priority would
-swallow `/` and every PWA route. Any other `/api/*` path matches no
+swallow `/` and every PWA route. Any `/api/*` path outside the listed routes matches no
 router (the app router excludes `/api`), so Traefik answers `404`.
 
 Reference shape, to rebuild the file if it is ever lost (entrypoint names
@@ -126,6 +127,14 @@ http:
         certResolver: myresolver
     nestquest-admin:
       rule: "Host(`nestquest.cubecraftlabs.com`) && (PathPrefix(`/api/v1/admin`) || Path(`/health`) || Path(`/openapi.json`) || PathPrefix(`/docs`))"
+      priority: 100
+      entryPoints: [websecure]
+      middlewares: [nestquest-headers]
+      service: nestquest-api
+      tls:
+        certResolver: myresolver
+    brain-buddy-ios:
+      rule: "Host(`nestquest.cubecraftlabs.com`) && PathPrefix(`/api/v1/brain-buddy/`)"
       priority: 100
       entryPoints: [websecure]
       middlewares: [nestquest-headers]
@@ -269,6 +278,12 @@ committed `deploy/litestream.yml` (`host-key`, the NAS's ECDSA key), so no
   through Cloudflare and Traefik; admin routes are protected by the API's
   Authentik JWT check (401 without a valid token, 403 without
   `nestquest-admins` or when a panel token is presented).
+- **Brain Buddy device plane** (`/api/v1/brain-buddy/*`): reachable
+  from home Wi-Fi and cellular through the HTTPS router above.
+  `POST /pair` accepts a single-use, expiring parent-issued code.
+  Checklist reads and completions require the paired device credential
+  and are scoped to that child's current day. Parent enrollment and
+  revocation stay on the existing Authentik-protected admin plane.
 - **Local DNS override** so the HA box reaches Traefik directly, keeping
   its real source address: in Pi-hole (`10.60.1.101`) local DNS records,
   add `nestquest.cubecraftlabs.com` → `10.60.1.33`. The HA box
@@ -620,3 +635,30 @@ lost. Once the new version has proven itself, remove the copy:
 `dc run --rm --no-deps --entrypoint rm litestream -f /var/lib/nestquest/pre-v9-<ts>.db`.
 
 This rollback has not yet been rehearsed.
+
+## Brain Buddy family pilot
+
+Back up the database before upgrading from schema 9. Upgrade the API and
+parent app before publishing the corresponding Home Assistant card bundle.
+The service retains existing tasks, child IDs, and completion history.
+The new checklist remains empty until a parent opts in a profile.
+
+Before enabling a profile, verify that its existing tasks cannot
+trigger a network access restriction through any imported Home Assistant
+automation. Check the source integration and current deployment for
+each participating profile. Confirm the plan with the owner if an
+active restriction needs a configuration change.
+
+In the parent app, open **Today**, select the child, and choose
+**Pair an iPhone or iPad**. Enable the profile if needed, issue a pairing
+code, and use it in the [native iOS app](../ios/README.md).
+On a registered family device, try the existing Morning list on Wi-Fi
+and cellular. Check off one task on iOS and another on the wall panel.
+Verify the two views, parent history, late tasks, and revocation before
+leaving the pilot enabled.
+
+For rollback, remove the device-plane Traefik router and roll back the
+API, admin app and Home Assistant build together. Older API images
+cannot open the newer schema. Keep a protected pre-upgrade backup and
+coordinate a restore with the owner if a rollback would discard any
+task or completion changes made after the backup.

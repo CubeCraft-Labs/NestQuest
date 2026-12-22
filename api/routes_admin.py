@@ -359,6 +359,7 @@ from api.database import DatabaseState
 from api.nestquest_core import (
     core_children,
     core_completion,
+    core_brain_buddy,
     core_const,
     core_dao_children,
     core_dao_rules,
@@ -982,6 +983,7 @@ class AdminChildSnapshotPayload(BaseModel):
     completed_today: int
     remaining_today: int
     completion_pct: int
+    next_instance_id: int | None
     instances: list[AdminInstancePayload]
 
 
@@ -995,6 +997,7 @@ class AdminSnapshotResponse(BaseModel):
 
     today_iso: str
     cycle_day: int
+    current_window: str | None
     children: list[AdminChildSnapshotPayload]
 
 
@@ -1453,12 +1456,14 @@ async def admin_set_child_active(
     core's real-bool check unreachable from this route.
     """
     state: DatabaseState = request.app.state.db
-    try:
-        record = await core_children.set_child_active(
-            state.database, child_id, body.is_active
-        )
-    except ValueError as error:
-        _raise_child_error(error)
+    async with request.app.state.brain_buddy_lock:
+        try:
+            record = await core_children.set_child_active(
+                state.database, child_id, body.is_active
+            )
+        except ValueError as error:
+            _raise_child_error(error)
+        request.app.state.publisher.publish("brain_buddy_profiles_changed", {})
     return _child_response(record)
 
 
@@ -2442,9 +2447,11 @@ async def admin_snapshot(request: Request) -> AdminSnapshotResponse:
     snapshot = await core_snapshot.build_snapshot(
         state.database, settings, now
     )
+    window = core_brain_buddy.routine_window(now)
     return AdminSnapshotResponse(
         today_iso=snapshot.today_iso,
         cycle_day=snapshot.cycle_day,
+        current_window=window,
         children=[
             AdminChildSnapshotPayload(
                 child_id=child.child_id,
@@ -2455,6 +2462,7 @@ async def admin_snapshot(request: Request) -> AdminSnapshotResponse:
                 completed_today=child.completed_today,
                 remaining_today=child.remaining_today,
                 completion_pct=child.completion_pct,
+                next_instance_id=core_brain_buddy.next_instance_id(child.instances, window),
                 instances=[
                     AdminInstancePayload.model_validate(instance)
                     for instance in core_snapshot.instance_payload(

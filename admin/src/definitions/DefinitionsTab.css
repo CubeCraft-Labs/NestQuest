@@ -21,7 +21,7 @@
 .defs-title {
   margin: 0;
   font-size: var(--nq-a-size-screen);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -268,7 +268,7 @@
 .defs-sheet-title {
   margin: 0 0 12px;
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .defs-fields {
@@ -645,3 +645,7 @@
   display: flex;
   gap: 8px;
 }
+
+.defs-more { border-top: 1px solid var(--nq-a-border); padding-top: .45rem; margin-top: .25rem; }
+.defs-more summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--nq-brand-blue); font-weight: 600; }
+.defs-more-fields { display: grid; gap: .8rem; }

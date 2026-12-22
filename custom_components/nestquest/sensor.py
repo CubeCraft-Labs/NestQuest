@@ -252,6 +252,10 @@ class NestQuestQuestsDueTodaySensor(_NestQuestChildDaySensor):
             "child_name": child.child_name,
             "present": child.present,
             "today": data.today_iso,
+            **(
+                {"brain_buddy_next_id": child.brain_buddy_next_id}
+                if data.brain_buddy_available else {}
+            ),
         }
 
 
@@ -442,12 +446,23 @@ class NestQuestHouseholdDueTodaySensor(_NestQuestHouseholdSensor):
         data = self.coordinator.data
         if data is None:
             return None
+        roster = _child_roster(data.children)
         return {
             "children": {
                 str(child.child_id): child.due_today
                 for child in data.children
             },
-            "child_roster": _child_roster(data.children),
+            "child_roster": roster,
+            **(
+                {
+                    "brain_buddy_window": data.brain_buddy_window,
+                    "brain_buddy_roster": [
+                        entry for child, entry in zip(data.children, roster)
+                        if child.brain_buddy_enabled
+                    ],
+                }
+                if data.brain_buddy_available else {}
+            ),
             "today": data.today_iso,
             # The API's effective application timezone ("" only when
             # it could not name one): the panel cards format their
