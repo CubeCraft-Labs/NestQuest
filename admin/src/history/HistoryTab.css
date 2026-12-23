@@ -20,7 +20,7 @@
 .history-title {
   margin: 0;
   font-size: var(--nq-a-size-screen);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -109,7 +109,7 @@
 
 .history-stat-value {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
 }
 

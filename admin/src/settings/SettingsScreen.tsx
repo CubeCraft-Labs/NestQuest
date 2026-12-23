@@ -1,5 +1,5 @@
 /**
- * Settings — a pushed screen opened from the Today header's Settings button.
+ * Settings — a pushed screen opened from the parent app header.
  *
  * Children: list, add, edit, deactivate/reactivate and reorder the
  * household's child profiles. Every write refetches the list.
@@ -38,6 +38,7 @@ import {
 import { FOCUSABLE, inertOutside } from "../schedule/OverrideEditor";
 import { usePublishAppTimezone } from "../time/AppTimezone";
 import { ArrowDownGlyph, ArrowUpGlyph, ChevronLeftGlyph, PlusGlyph } from "./glyphs";
+import { BrainBuddyPilot } from "./BrainBuddyPilot";
 import "./SettingsScreen.css";
 
 /** The swatch picker's presets; any other "#RRGGBB" can be typed. */
@@ -872,6 +873,7 @@ export default function SettingsScreen({ onClose }: { onClose: () => void }) {
           </div>
         ) : null}
         {body}
+        {state.kind === "ready" ? <BrainBuddyPilot children={state.children} /> : null}
         <div className="settings-section-head">
           <h3 className="settings-section-label">Preferences</h3>
         </div>

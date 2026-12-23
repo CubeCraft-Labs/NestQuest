@@ -186,6 +186,7 @@ async def test_admin_jwt_returns_documented_snapshot(
         "today_iso": snapshot_household.today.isoformat(),
         # Ada's 2-week cycle anchored yesterday => today is cycle day 2.
         "cycle_day": 2,
+        "current_window": "afternoon",
         "children": [
             {
                 "child_id": seed.ada.id,
@@ -196,6 +197,7 @@ async def test_admin_jwt_returns_documented_snapshot(
                 "completed_today": 0,
                 "remaining_today": 1,
                 "completion_pct": 0,
+                "next_instance_id": None,
                 "instances": [
                     {
                         "id": seed.pack_bag_instance.id,
@@ -221,6 +223,7 @@ async def test_admin_jwt_returns_documented_snapshot(
                 "completed_today": 1,
                 "remaining_today": 0,
                 "completion_pct": 100,
+                "next_instance_id": None,
                 "instances": [
                     {
                         "id": seed.brush_teeth_instance.id,
@@ -246,7 +249,20 @@ async def test_admin_jwt_returns_documented_snapshot(
         "/api/v1/panel/snapshot", headers=_panel_headers()
     )
     assert panel.status_code == 200
-    assert panel.json() == {**body, "timezone": "UTC"}
+    assert panel.json() == {
+        "today_iso": body["today_iso"],
+        "cycle_day": body["cycle_day"],
+        "timezone": "UTC",
+        "brain_buddy_window": "afternoon",
+        "children": [
+            {
+                **{key: value for key, value in child.items() if key != "next_instance_id"},
+                "brain_buddy_enabled": False,
+                "brain_buddy_next_id": None,
+            }
+            for child in body["children"]
+        ],
+    }
 
 
 async def test_admin_keeps_missed_instance_panel_omits_it(

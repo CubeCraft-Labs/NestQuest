@@ -156,7 +156,7 @@ function logoIcon(logo, size, scale) {
   };
 }
 
-const logo = decodePng(readFileSync(new URL("../../design/logos/NestQuest_Logo.png", import.meta.url)));
+const logo = decodePng(readFileSync(new URL("../../ios/BrainBuddy/Assets.xcassets/AppIcon.appiconset/icon-1024.png", import.meta.url)));
 const outDir = new URL("../public/icons/", import.meta.url);
 const icons = [
   ["icon-192.png", 192, 1],

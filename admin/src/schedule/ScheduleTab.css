@@ -16,7 +16,7 @@
 .schedule-title {
   margin: 0;
   font-size: var(--nq-a-size-screen);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -154,7 +154,7 @@
   background: var(--nq-brand-gradient);
   border-color: transparent;
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .schedule-legend {

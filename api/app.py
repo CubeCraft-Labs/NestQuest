@@ -37,17 +37,21 @@ then.
 """
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 
 from fastapi import FastAPI
 
 from api.auth import JwksCache
+from api.brain_buddy_review import BrainBuddyReview
 from api.config import ApiConfig
 from api.database import DatabaseState, make_database
 from api.events import TransitionPublisher
 from api.routes_admin import router as admin_router
 from api.routes_panel import router as panel_router
+from api.routes_brain_buddy import admin_router as brain_buddy_admin_router
+from api.routes_brain_buddy import child_router as brain_buddy_child_router
 from api.scheduler import MissedSweepScheduler
 
 
@@ -69,6 +73,7 @@ def _build_lifespan(db_path: str):
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         state = make_database(db_path)
         app.state.db = state
+        app.state.brain_buddy_lock = asyncio.Lock()
         app.state.publisher = TransitionPublisher()
         scheduler = MissedSweepScheduler(
             state.database, publisher=app.state.publisher
@@ -111,6 +116,9 @@ def create_app(config: ApiConfig | None = None) -> FastAPI:
     # dependencies (the panel service-token check, the admin JWT check)
     # read the configured values from the app rather than module state.
     app.state.config = cfg
+    app.state.brain_buddy_review = (
+        BrainBuddyReview(cfg.review_demo_dir) if cfg.review_demo_dir else None
+    )
     # The admin plane's ONE per-app JWKS cache: fetched from the
     # configured provider on first use, then reused until its TTL
     # lapses (see api.auth.JwksCache).  Tests replace it with a
@@ -118,6 +126,8 @@ def create_app(config: ApiConfig | None = None) -> FastAPI:
     app.state.jwks_cache = JwksCache(cfg.oidc_jwks_url)
     app.include_router(panel_router)
     app.include_router(admin_router)
+    app.include_router(brain_buddy_admin_router)
+    app.include_router(brain_buddy_child_router)
 
     @app.get("/health", summary="Service health")
     async def health() -> dict[str, str]:

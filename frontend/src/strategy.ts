@@ -121,6 +121,16 @@ export class NestQuestPartyStrategy {
     hass: HassLike | undefined
   ): Promise<LovelaceConfig> {
     const root = `/${dashboardUrlPath(config)}`;
+    const states = hass?.states as Record<string, StateObject> | undefined;
+    const household = states?.["sensor.nestquest_household_quests_due_today"];
+    if (Array.isArray(household?.attributes?.brain_buddy_roster)) {
+      return {
+        views: [{
+          path: "party", title: "Brain Buddy", type: "panel",
+          cards: [{ type: "custom:brain-buddy-card" }],
+        }],
+      };
+    }
     const weatherEntity = asString(config.weather_entity);
     const boardCard: Record<string, unknown> = {
       type: "custom:nestquest-party-board-card",

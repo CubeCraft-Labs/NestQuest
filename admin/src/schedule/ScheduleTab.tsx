@@ -106,7 +106,7 @@ function saveErrorMessage(error: unknown, fallback: string): string {
 function ScreenHeader({ sub }: { sub: string }) {
   return (
     <header className="schedule-header">
-      <h2 className="schedule-title">Schedule</h2>
+      <h2 className="schedule-title">Home &amp; away</h2>
       <p className="schedule-sub">{sub}</p>
     </header>
   );
@@ -327,16 +327,18 @@ function OverrideRow({ override, childName, deletion, onAskDelete, onKeep, onDel
 export interface ScheduleTabProps {
   /** "YYYY-MM-DD"; defaults to today in the application timezone. */
   today?: string;
+  initialChildId?: number;
+  startWithOverride?: boolean;
 }
 
-export default function ScheduleTab({ today: todayProp }: ScheduleTabProps) {
+export default function ScheduleTab({ today: todayProp, initialChildId, startWithOverride = false }: ScheduleTabProps) {
   const timeZone = useAppTimezone();
   const today = todayProp ?? todayIn(timeZone);
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(initialChildId ?? null);
   const [month, setMonth] = useState(() => monthStart(today));
-  const [editor, setEditor] = useState<EditorState>({ kind: "closed" });
+  const [editor, setEditor] = useState<EditorState>({ kind: startWithOverride ? "override" : "closed" });
   const [deletion, setDeletion] = useState<DeleteState>({ kind: "idle" });
   const [patternDeletion, setPatternDeletion] = useState<DeleteState>({ kind: "idle" });
   const addRef = useRef<HTMLButtonElement>(null);
@@ -346,12 +348,13 @@ export default function ScheduleTab({ today: todayProp }: ScheduleTabProps) {
   // An editor replaces this screen, so the Add controls are remounted when
   // it closes; hand focus back to the one that belongs to that editor.
   useEffect(() => {
+    if (state.kind !== "ready") return;
     if (editor.kind === "closed") {
       if (openedEditor.current === "override") addRef.current?.focus();
       if (openedEditor.current === "pattern") addPatternRef.current?.focus();
     }
     openedEditor.current = editor.kind;
-  }, [editor.kind]);
+  }, [editor.kind, state.kind]);
 
   /** Reload children, patterns and overrides in place (no loading flash). */
   const refresh = () =>
@@ -366,7 +369,8 @@ export default function ScheduleTab({ today: todayProp }: ScheduleTabProps) {
       .then((data) => {
         if (cancelled) return;
         setState({ kind: "ready", data });
-        setSelectedId((current) => current ?? data.children[0]?.id ?? null);
+        setSelectedId((current) => data.children.some((child) => child.id === current)
+          ? current : data.children[0]?.id ?? null);
       })
       .catch((error: unknown) => {
         if (cancelled) return;

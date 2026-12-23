@@ -171,8 +171,8 @@ describe("HistoryTab", () => {
 
   it("renders the header and queries the last 14 days with the Bearer token", async () => {
     await renderReady();
-    expect(screen.getByRole("heading", { name: "History" })).toBeTruthy();
-    expect(screen.getByText("Append-only event log · last 14 days")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Activity" })).toBeTruthy();
+    expect(screen.getByText("Checklist changes · last 14 days")).toBeTruthy();
 
     const calls = historyCalls();
     expect(calls.length).toBeGreaterThan(0);

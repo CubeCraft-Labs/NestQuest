@@ -1,6 +1,6 @@
 {
   "domain": "nestquest",
-  "name": "NestQuest",
+  "name": "Brain Buddy",
   "codeowners": [
     "@overseer"
   ],
@@ -15,5 +15,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/Maniacs-Mansion/NestQuest/issues",
   "requirements": [],
-  "version": "0.10.5"
+  "version": "0.11.0"
 }

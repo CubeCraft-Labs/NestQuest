@@ -67,7 +67,7 @@ async function probeApi(setScreen: (screen: Screen) => void) {
 function LoginScreen({ onLogin }: { onLogin: () => void }) {
   return (
     <div className="admin-login" data-testid="login-screen">
-      <h1 className="admin-title">NestQuest Admin</h1>
+      <h1 className="admin-title">Brain Buddy Admin</h1>
       <p className="admin-subline">Sign in to continue</p>
       <button type="button" className="admin-login-button" onClick={onLogin}>
         Sign in with Authentik

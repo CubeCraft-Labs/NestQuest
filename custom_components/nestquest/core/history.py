@@ -172,9 +172,9 @@ def _event_actor(
     """
     if event.actor_source == "user":
         return event.actor_user_id or ""
-    if actor_child is not None:
-        return f"panel ({actor_child.display_name})"
-    return f"panel ({event.actor_child_id})"
+    channel = "Brain Buddy iOS" if event.actor_source == "ios" else "panel"
+    child = actor_child.display_name if actor_child else event.actor_child_id
+    return f"{channel} ({child})"
 
 
 def _event_row(

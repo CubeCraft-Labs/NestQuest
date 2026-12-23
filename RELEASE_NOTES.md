@@ -1,5 +1,49 @@
 # NestQuest Release Notes
 
+## Version 0.11.0 — 2026-12-22
+
+### Scope
+
+- Introduces Brain Buddy's family pilot for children on iPhone, iPad, and the
+  Home Assistant wall kiosk. The checklist highlights the next routine step
+  and accepts late checkoffs. Buddy winks after a successful checkoff.
+- Updates the parent dashboard, routine and calendar controls, and device
+  management. Parents choose which child profiles join the pilot and pair
+  iOS devices with a one-time code.
+- Adds an optional App Review checklist with fictional tasks and isolated
+  review state. Existing NestQuest integration identifiers and household
+  task data are preserved.
+
+### Requirements
+
+- Home Assistant 2024.6.0 or later.
+- iOS or iPadOS 16 or later for the native app. Pairing requires the Brain
+  Buddy HTTPS device route and the matching API and parent app.
+
+### Breaking changes
+
+- First API start migrates the database from schema 9 to 10. The migration
+  preserves completion history and adds storage for Brain Buddy profiles
+  and device pairing. Back up `nestquest.db` and its `-wal` and `-shm`
+  files before upgrading, or use the SQLite backup procedure in the
+  [deployment runbook](deploy/RUNBOOK.md#upgrades-and-rollback).
+
+### Known limitations
+
+- The checklist stays empty until a parent opts in a profile. Check any
+  imported Home Assistant automations that restrict network access before
+  enrolling a child.
+- Upgrade the API and parent app before publishing the matching Home
+  Assistant card bundle.
+
+### Rollback
+
+- Disable the device route and roll back the matching app components.
+  Older API builds refuse a schema-10 database. Restore the verified
+  schema-9 backup before starting 0.10.5. Coordinate with the owner if
+  restoring it would discard task or completion changes made after the
+  backup. See the [pilot runbook](deploy/RUNBOOK.md#brain-buddy-family-pilot).
+
 ## Version 0.10.5 — 2026-12-08
 
 ### Scope

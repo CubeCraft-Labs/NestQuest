@@ -1,6 +1,6 @@
 // Generates the integration's local brand images in
 // custom_components/nestquest/brand/ (read by Home Assistant 2026.3+) from the
-// transparent logo (design/logos/NestQuest-NoBG.png), box-filter downscaled
+// transparent logo (design/logos/BrainBuddy-NoBG.png), box-filter downscaled
 // with alpha kept. Adapted from admin/scripts/generate-icons.mjs for RGBA.
 // Pure Node (zlib only) — no network, no image dependencies.
 // Run (from the repository root):
@@ -151,7 +151,7 @@ function resize({ width, height, px }, size) {
   return out;
 }
 
-const logo = decodePng(readFileSync(new URL("NestQuest-NoBG.png", import.meta.url)));
+const logo = decodePng(readFileSync(new URL("BrainBuddy-NoBG.png", import.meta.url)));
 const outDir = new URL("../../custom_components/nestquest/brand/", import.meta.url);
 const files = [
   ["icon.png", 256],
@@ -164,20 +164,20 @@ let drifted = false;
 if (!check) mkdirSync(outDir, { recursive: true });
 for (const [name, size] of files) {
   const path = fileURLToPath(new URL(name, outDir));
-  const png = encodePng(size, resize(logo, size));
+  const pixels = resize(logo, size);
   if (check) {
     let current = null;
     try {
-      current = readFileSync(path);
+      current = decodePng(readFileSync(path));
     } catch {
       // missing counts as drift
     }
-    if (!current || !current.equals(png)) {
+    if (!current || current.width !== size || !current.px.equals(Buffer.from(pixels))) {
       drifted = true;
       console.error(`drift: ${path} differs from a fresh generation`);
     }
   } else {
-    writeFileSync(path, png);
+    writeFileSync(path, encodePng(size, pixels));
     console.log(`wrote ${path}`);
   }
 }

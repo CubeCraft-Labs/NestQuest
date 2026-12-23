@@ -58,7 +58,7 @@ describe("AppRoutes auth gating", () => {
     }
   });
 
-  it("renders the four-tab shell after a successful authenticated probe", async () => {
+  it("renders the parent shell after a successful authenticated probe", async () => {
     storeTokens({ access_token: "at-123", expires_in: 600 });
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse([]));
     vi.stubGlobal("fetch", fetchMock);
@@ -66,10 +66,10 @@ describe("AppRoutes auth gating", () => {
     render(<AppRoutes />);
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "NestQuest Admin" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Brain Buddy Admin" })).toBeTruthy();
     });
-    for (const label of ["Today", "Tasks", "Schedule", "History"]) {
-      expect(screen.getByRole("tab", { name: label })).toBeTruthy();
+    for (const label of ["Today", "Routines", "Activity", "Settings"]) {
+      expect(screen.getByRole("button", { name: label })).toBeTruthy();
     }
     expect(String(fetchMock.mock.calls[0][0])).toBe(
       `${config.apiBaseUrl}/api/v1/admin/ping`,
@@ -87,7 +87,7 @@ describe("AppRoutes auth gating", () => {
       expect(screen.getByTestId("refusal-screen")).toBeTruthy();
     });
     expect(screen.getByText(/not in the nestquest-admins group/i)).toBeTruthy();
-    expect(screen.queryByRole("tab", { name: "Today" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
   });
 
   it("keeps the login flow when the probe answers 401", async () => {
@@ -117,7 +117,7 @@ describe("AppRoutes auth gating", () => {
     const redirect = new URL(assign.mock.calls[0][0] as string);
     expect(redirect.origin + redirect.pathname).toBe("https://auth.example.com/authorize/");
     expect(probeCalls(fetchMock)).toEqual([`${config.apiBaseUrl}/api/v1/admin/ping`]);
-    expect(screen.queryByRole("tab", { name: "Today" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
     expect(screen.queryByTestId("probe-error-screen")).toBeNull();
   });
 
@@ -135,7 +135,7 @@ describe("AppRoutes auth gating", () => {
       expect(screen.getByText(new RegExp(`answered ${status}`))).toBeTruthy();
       expect(screen.getByRole("button", { name: "Retry" })).toBeTruthy();
       expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
-      expect(screen.queryByRole("tab", { name: "Today" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
       expect(screen.queryByTestId("refusal-screen")).toBeNull();
     });
   }
@@ -151,7 +151,7 @@ describe("AppRoutes auth gating", () => {
       expect(screen.getByTestId("probe-error-screen")).toBeTruthy();
     });
     expect(screen.getByText(/could not be reached/i)).toBeTruthy();
-    expect(screen.queryByRole("tab", { name: "Today" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
   });
 
   it("re-probes on retry and enters the shell once the probe succeeds", async () => {
@@ -173,7 +173,7 @@ describe("AppRoutes auth gating", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 
     await waitFor(() => {
-      expect(screen.getByRole("tab", { name: "Today" })).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Today" })).toBeTruthy();
     });
     expect(String(fetchMock.mock.calls[1][0])).toBe(
       `${config.apiBaseUrl}/api/v1/admin/ping`,

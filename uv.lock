@@ -373,7 +373,7 @@ wheels = [
 
 [[package]]
 name = "nestquest"
-version = "0.10.5"
+version = "0.11.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]

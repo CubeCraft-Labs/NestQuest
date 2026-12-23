@@ -51,7 +51,7 @@ SQLITE_DB_FILENAME = "nestquest.db"
 # reload or a second entry never duplicates it, and a dashboard already
 # registered under it — ours or the user's — is left untouched).
 DASHBOARD_URL_PATH = DOMAIN
-DASHBOARD_TITLE = "NestQuest"
+DASHBOARD_TITLE = "Brain Buddy"
 DASHBOARD_ICON = "mdi:party-popper"
 DASHBOARD_STRATEGY_TYPE = "custom:nestquest-party"
 

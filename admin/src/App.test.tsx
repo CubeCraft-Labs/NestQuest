@@ -11,7 +11,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 let settingsResponse: () => Promise<Response>;
 
-describe("NestQuest Admin shell", () => {
+describe("Brain Buddy Admin shell", () => {
   beforeEach(() => {
     settingsResponse = () =>
       Promise.resolve(jsonResponse({ timezone: "", effective_timezone: "Europe/London" }));
@@ -32,12 +32,12 @@ describe("NestQuest Admin shell", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the title and all four tab labels", () => {
+  it("renders the title, parent navigation and Settings", () => {
     render(<App />);
 
-    expect(screen.getByRole("heading", { name: "NestQuest Admin" })).toBeTruthy();
-    for (const label of ["Today", "Tasks", "Schedule", "History"]) {
-      expect(screen.getByRole("tab", { name: label })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Brain Buddy Admin" })).toBeTruthy();
+    for (const label of ["Today", "Routines", "Activity", "Settings"]) {
+      expect(screen.getByRole("button", { name: label })).toBeTruthy();
     }
   });
 
@@ -46,22 +46,25 @@ describe("NestQuest Admin shell", () => {
 
     expect(await screen.findByRole("heading", { name: "Today" })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("tab", { name: "History" }));
+    fireEvent.click(screen.getByRole("button", { name: "Activity" }));
 
-    expect(screen.getByRole("heading", { name: "History" })).toBeTruthy();
-    expect(screen.getByRole("tabpanel").textContent).not.toContain("placeholder");
-    expect(screen.getByRole("tab", { name: "History" }).getAttribute("aria-selected")).toBe(
-      "true",
+    expect(screen.getByRole("heading", { name: "Activity" })).toBeTruthy();
+    expect(screen.getByRole("main").textContent).not.toContain("placeholder");
+    expect(screen.getByRole("button", { name: "Activity" }).getAttribute("aria-current")).toBe(
+      "page",
     );
   });
 
-  it("the Tasks tab renders the definitions screen", async () => {
+  it("Routines includes tasks and the home and away calendar", async () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole("tab", { name: "Tasks" }));
+    fireEvent.click(screen.getByRole("button", { name: "Routines" }));
 
     expect(await screen.findByRole("heading", { name: "Tasks" })).toBeTruthy();
-    expect(screen.getByRole("tabpanel").textContent).not.toContain("placeholder");
+    fireEvent.click(screen.getByRole("button", { name: "Home & away" }));
+    expect(await screen.findByRole("heading", { name: "Home & away" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Settings" })).toBeTruthy();
+    expect(screen.getByRole("main").textContent).not.toContain("placeholder");
   });
 
   it("renders no screen until the stored application timezone is known", async () => {

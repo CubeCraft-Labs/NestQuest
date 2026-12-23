@@ -341,12 +341,12 @@ describe("SettingsScreen — children", () => {
     await screen.findByTestId("settings-child-1");
     expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Settings" }));
     const tabbar = document.querySelector("nav.admin-tabbar") as HTMLElement;
-    expect(tabbar.hasAttribute("inert")).toBe(true);
+    expect(Boolean(tabbar.closest("[inert]"))).toBe(true);
     expect(dialog.closest("[inert]")).toBeNull();
 
     fireEvent.keyDown(dialog, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Settings" })).toBeNull());
-    expect(tabbar.hasAttribute("inert")).toBe(false);
+    expect(Boolean(tabbar.closest("[inert]"))).toBe(false);
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Settings" }));
   });
 });

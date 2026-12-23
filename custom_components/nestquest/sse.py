@@ -26,6 +26,7 @@ frame fires after :meth:`stop` returns and the response is closed.
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from .const import LOGGER
@@ -64,6 +65,7 @@ class NestQuestEventStream:
         hass: Any,
         client: Any,
         *,
+        on_transition: Callable[[str], Awaitable[None]] | None = None,
         reconnect_min_seconds: float = RECONNECT_MIN_SECONDS,
         reconnect_max_seconds: float = RECONNECT_MAX_SECONDS,
     ) -> None:
@@ -97,6 +99,7 @@ class NestQuestEventStream:
             )
         self._hass = hass
         self._client = client
+        self._on_transition = on_transition
         self._min_backoff = float(reconnect_min_seconds)
         self._max_backoff = float(reconnect_max_seconds)
         self._backoff = float(reconnect_min_seconds)
@@ -145,7 +148,10 @@ class NestQuestEventStream:
                     # failure reconnects quickly again.
                     self._backoff = self._min_backoff
                     try:
-                        self._hass.bus.async_fire(event_type, dict(payload))
+                        if event_type != "brain_buddy_profiles_changed":
+                            self._hass.bus.async_fire(event_type, dict(payload))
+                        if self._on_transition is not None:
+                            await self._on_transition(event_type)
                     except Exception as err:
                         # Firing one frame must never tear down a
                         # healthy connection: log and keep consuming.
