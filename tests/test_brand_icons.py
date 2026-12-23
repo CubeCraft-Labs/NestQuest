@@ -2,7 +2,7 @@
 
 ``custom_components/nestquest/brand/`` ships through HACS with the
 integration, and Home Assistant serves those images ahead of the brands CDN.
-They are generated offline from ``design/logos/NestQuest-NoBG.png`` by
+They are generated offline from ``design/logos/BrainBuddy-NoBG.png`` by
 ``design/logos/generate-brand-icons.mjs``; these checks fail if the directory
 goes missing, changes shape, or drifts from a fresh generation.
 """

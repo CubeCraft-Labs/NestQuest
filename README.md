@@ -1,10 +1,19 @@
 <p align="center">
-  <img src="design/logos/NestQuest-NoBG.png" alt="NestQuest logo" width="200">
+  <img src="design/logos/BrainBuddy-NoBG.png" alt="Brain Buddy cartoon brain" width="200">
 </p>
 
-# NestQuest - House Chaos Coordination
+# Brain Buddy
 
 Home Assistant custom integration for managing chores, custody schedules, and house coordination.
+
+## Brain Buddy family pilot
+
+Brain Buddy builds on NestQuest to help children see what to do next.
+The pilot provides a Home Assistant wall checklist and a [native iOS
+app](ios/README.md) on the same task data. Parents use the existing admin
+app to manage tasks, opt in individual profiles, and pair devices.
+The Home Assistant integration keeps its `nestquest` domain and
+existing entity and service IDs. [Pilot deployment checks](deploy/RUNBOOK.md#brain-buddy-family-pilot)
 
 ## Overview
 

@@ -29,8 +29,8 @@ const purposes = (icon: ManifestIcon) => (icon.purpose ?? "any").split(/\s+/);
 
 describe("web app manifest", () => {
   it("meets the installability criteria", () => {
-    expect(manifest.name).toBe("NestQuest Admin");
-    expect(manifest.short_name).toBe("NestQuest");
+    expect(manifest.name).toBe("Brain Buddy Admin");
+    expect(manifest.short_name).toBe("Brain Buddy");
     expect(manifest.start_url).toBe("/");
     expect(manifest.scope).toBe("/");
     expect(manifest.display).toBe("standalone");

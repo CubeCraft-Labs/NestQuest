@@ -141,7 +141,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # unstarted, and the typed-error path already covers
         # availability for those entries.
         if callable(getattr(api_client, "stream_events", None)):
-            event_stream = NestQuestEventStream(hass, api_client)
+            async def refresh_brain_buddy(event_type: str) -> None:
+                data = coordinator.data
+                if data and data.brain_buddy_available:
+                    if event_type != "nestquest_child_day_complete":
+                        await coordinator.async_refresh()
+
+            event_stream = NestQuestEventStream(
+                hass, api_client, on_transition=refresh_brain_buddy
+            )
             event_stream.start()
         runtime_data = NestQuestRuntimeData(
             entry_id=entry.entry_id,

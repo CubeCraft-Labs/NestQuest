@@ -18,6 +18,21 @@ import datetime
 from api.nestquest_core import core_events
 
 
+async def publish_quest_completed(
+    database: object,
+    instance_id: int,
+    was_on_time: bool | None,
+    today: datetime.date,
+    publisher: object,
+) -> None:
+    """Publish a committed completion and its possible day-complete event."""
+    event, payload = await core_events.build_quest_completed_event(
+        database, instance_id, was_on_time=was_on_time
+    )
+    publisher.publish(event, payload)
+    await publish_child_day_complete(database, payload, today, publisher)
+
+
 async def publish_quest_uncompleted(
     database: object, instance_id: int, publisher: object
 ) -> None:

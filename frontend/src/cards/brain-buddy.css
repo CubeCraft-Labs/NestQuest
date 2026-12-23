@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  color: #261d3b;
+  background: #f9f7fd;
+  font-family: "Avenir Next", system-ui, sans-serif;
+  --line: #e6dff0;
+  --muted: #625874;
+  --purple: #6039ac;
+}
+*, *::before, *::after { box-sizing: border-box; }
+main { max-width: 1600px; margin: auto; padding: clamp(1rem, 3vw, 3rem) clamp(1rem, 4vw, 4rem); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.035em; }
+h1 { margin-bottom: .9rem; font-size: clamp(2.25rem, 4.1vw, 4.6rem); font-weight: 700; overflow-wrap: anywhere; }
+h2, h3 { font-weight: 600; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible, h2:focus-visible { outline: 3px solid #8054ca; outline-offset: 3px; }
+button:disabled { cursor: default; }
+svg { width: 1.35rem; height: 1.35rem; flex: none; }
+.wall-header, .checklist-heading, .brand { display: flex; align-items: center; gap: .75rem; }
+.wall-header, .checklist-heading { justify-content: space-between; }
+.brand { font-size: clamp(1.1rem, 1.65vw, 1.6rem); font-weight: 600; }
+.brand img { width: 2.65rem; height: 2.65rem; padding: .2rem; background: #efe5ff; border-radius: .8rem; }
+.wall-header time, .checklist-heading span { color: var(--muted); font-weight: 500; font-size: clamp(.875rem, 1.2vw, 1.25rem); text-align: right; }
+.wall-body, .start { margin-top: clamp(1.25rem, 3vw, 3rem); display: grid; gap: clamp(1.5rem, 4vw, 4rem); }
+.wall-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.start {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 24rem;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  background: #ecddff;
+  border-radius: 2rem;
+}
+.start img { width: min(100%, 19rem); justify-self: center; }
+.start p, .wall-list p { color: var(--muted); font-size: 1rem; margin-top: .75rem; }
+.profiles { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.profile {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.75rem;
+  padding: .3rem .95rem .3rem .45rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: clamp(1rem, 1.45vw, 1.35rem);
+  font-weight: 600;
+}
+.profile[aria-pressed=true] { background: #eee4ff; border-color: #cbb7ef; color: #482888; }
+.avatar { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: .75rem; background: #e7d8ff; color: #563097; }
+.avatar.alternate { background: #ffe6ce; color: #80451e; }
+.focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.4rem, 3vw, 3.25rem);
+  min-height: clamp(17.5rem, 23vw, 25rem);
+  margin-top: 1.2rem;
+  background: #ecddff;
+  border: 1px solid #dfcef7;
+  border-radius: clamp(1.4rem, 2.7vw, 2.5rem);
+  box-shadow: 0 .75rem 2.5rem #6a47ad12;
+}
+.focus::before { content: ""; position: absolute; z-index: -1; right: -10%; bottom: -32%; width: 57%; aspect-ratio: 1; border-radius: 50%; background: #f6edff; }
+.focus-copy { position: relative; z-index: 1; max-width: 59%; }
+.focus img { position: absolute; right: 1%; bottom: 8%; width: 43%; max-height: 80%; object-fit: contain; pointer-events: none; }
+.focus-label, .focus-check { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; }
+.focus-label { color: #51308b; font-size: clamp(.95rem, 1.3vw, 1.4rem); }
+.focus h2 { margin: .6rem 0; font-size: clamp(2rem, 4.05vw, 4.6rem); line-height: 1; font-weight: 700; overflow-wrap: anywhere; }
+.focus p { color: #584477; font-size: clamp(.9rem, 1.25vw, 1.3rem); font-weight: 500; }
+.focus-check {
+  min-height: 3.75rem;
+  max-width: 100%;
+  margin-top: 1.15rem;
+  padding: .75rem 1.2rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--purple);
+  color: #fff;
+  font-size: clamp(1rem, 1.45vw, 1.5rem);
+}
+.focus-check:hover:not(:disabled) { background: #4b2b8d; }
+.checklist-heading h2 { font-size: clamp(1.6rem, 2.7vw, 2.8rem); }
+progress { display: block; width: 100%; height: .55rem; appearance: none; overflow: hidden; border: 0; border-radius: 1rem; background: #e8def7; margin: .75rem 0 1rem; }
+progress::-webkit-progress-bar { background: #e8def7; }
+progress::-webkit-progress-value { background: #8057cb; border-radius: 1rem; }
+progress::-moz-progress-bar { background: #8057cb; border-radius: 1rem; }
+.wall-list h3 { display: flex; align-items: center; gap: .55rem; color: #59466f; margin: .8rem 0 .45rem; font-size: clamp(1rem, 1.45vw, 1.45rem); }
+.wall-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(.45rem, 1vw, .9rem);
+  width: 100%;
+  min-height: clamp(3.5rem, 4vw, 4.6rem);
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: #fff;
+  text-align: left;
+}
+button.task-row:hover:not(:disabled) { border-color: #b89be4; background: #faf6ff; }
+.task-row.highlight { border: 2px solid #a883df; background: #f6efff; }
+.task-row.done { background: #fbfafc; }
+.task-main { flex: 1; min-width: 0; display: grid; gap: .1rem; }
+.task-main strong { font-size: clamp(1rem, 1.5vw, 1.5rem); font-weight: 600; overflow-wrap: anywhere; }
+.task-main small { font-size: clamp(.8rem, .95vw, 1rem); font-weight: 500; color: var(--muted); }
+.next-tag { color: #4e2c89; font-size: .85rem; font-weight: 600; padding: .3rem .45rem; background: #e9dafa; border-radius: .45rem; }
+.task-icon, .done-mark, .box-mark { display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; border-radius: .55rem; }
+.task-icon { background: #f1e9fe; color: #6840a8; }
+.done-mark { color: #28664a; background: #e9f6ed; }
+.box-mark { border: 1.5px solid #b79edc; background: #fff; }
+.error { margin-top: .85rem; color: #73293e; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .wall-body { grid-template-columns: 1fr; }
+  .focus img { max-width: 12.5rem; }
+  .profile { min-height: 3.4rem; }
+}
+@media (max-width: 440px) {
+  .start { min-height: 0; grid-template-columns: 1fr; }
+  .wall-header time { max-width: 11rem; }
+  .checklist-heading span { white-space: nowrap; }
+  .focus-check { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .focus img.wink { animation: wink .48s ease-out; }
+  @keyframes wink { 38% { transform: translateY(-.45rem) rotate(4deg); } }
+}

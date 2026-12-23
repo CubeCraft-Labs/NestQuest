@@ -1,11 +1,11 @@
 {
-  "name": "NestQuest Admin",
-  "short_name": "NestQuest",
+  "name": "Brain Buddy Admin",
+  "short_name": "Brain Buddy",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f4f6",
-  "theme_color": "#3b3ab8",
+  "background_color": "#f9f7fd",
+  "theme_color": "#6039ac",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

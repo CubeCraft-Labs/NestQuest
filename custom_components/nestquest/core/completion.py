@@ -258,9 +258,9 @@ def _validate_actor(
     ``actor_child_id`` and forbids ``actor_user_id``.  Any other
     ``actor_source`` (including ``'service'``) is rejected.
     """
-    if actor_source not in ("user", "panel"):
+    if actor_source not in ("user", "panel", "ios"):
         raise ValueError(
-            f"actor_source must be 'user' or 'panel', got {actor_source!r}"
+            f"actor_source must be 'user', 'panel' or 'ios', got {actor_source!r}"
         )
     if actor_source == "user":
         if not isinstance(actor_user_id, str) or not actor_user_id.strip():
@@ -271,13 +271,13 @@ def _validate_actor(
             )
         return "user", actor_user_id.strip(), None
     if actor_user_id is not None:
-        raise ValueError("actor_source 'panel' must not carry actor_user_id")
+        raise ValueError(f"actor_source {actor_source!r} must not carry actor_user_id")
     if actor_child_id is None:
         raise ValueError(
-            "actor_source 'panel' requires actor_child_id"
+            f"actor_source {actor_source!r} requires actor_child_id"
         )
     return (
-        "panel",
+        actor_source,
         None,
         _validate_int_id(actor_child_id, "actor_child_id"),
     )

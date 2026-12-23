@@ -495,6 +495,62 @@ async def _add_skip_on_away(
         await stamp_schema_version(database, target_version)
 
 
+# v10 keeps the append-only history and adds iOS as a distinct child actor.
+_BRAIN_BUDDY_EVENTS_SQL = COMPLETION_EVENTS_TABLE_SQL.replace(
+    "IN ('user', 'panel')", "IN ('user', 'panel', 'ios')"
+).replace("actor_source = 'panel'", "actor_source IN ('panel', 'ios')")
+
+MIGRATION_10_BRAIN_BUDDY = [
+    f"CREATE TABLE brain_buddy_completion_events {_BRAIN_BUDDY_EVENTS_SQL}",
+    """
+    INSERT INTO brain_buddy_completion_events
+        (id, instance_id, child_id, event_type, actor_source, actor_user_id,
+         actor_child_id, occurred_at, was_on_time)
+    SELECT id, instance_id, child_id, event_type, actor_source, actor_user_id,
+           actor_child_id, occurred_at, was_on_time
+    FROM completion_events ORDER BY id
+    """,
+    "DROP TABLE completion_events",
+    "ALTER TABLE brain_buddy_completion_events RENAME TO completion_events",
+    """
+    CREATE TABLE brain_buddy_profiles (
+        child_id INTEGER PRIMARY KEY REFERENCES children(id) ON DELETE CASCADE
+    )
+    """,
+    """
+    CREATE TABLE brain_buddy_devices (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        child_id INTEGER NOT NULL REFERENCES brain_buddy_profiles(child_id)
+            ON DELETE CASCADE,
+        code_hash TEXT UNIQUE,
+        code_expires_at INTEGER,
+        token_hash TEXT UNIQUE,
+        device_name TEXT,
+        paired_at TEXT,
+        CHECK (
+            (code_hash IS NOT NULL AND code_expires_at IS NOT NULL
+                AND token_hash IS NULL AND device_name IS NULL AND paired_at IS NULL)
+            OR
+            (code_hash IS NULL AND code_expires_at IS NULL
+                AND token_hash IS NOT NULL AND device_name IS NOT NULL AND paired_at IS NOT NULL)
+        )
+    )
+    """,
+    """
+    CREATE UNIQUE INDEX brain_buddy_pending_per_child
+        ON brain_buddy_devices (child_id) WHERE token_hash IS NULL
+    """,
+    """
+    CREATE TRIGGER brain_buddy_disable_inactive_child
+    AFTER UPDATE OF is_active ON children
+    WHEN NEW.is_active = 0
+    BEGIN
+        DELETE FROM brain_buddy_profiles WHERE child_id = NEW.id;
+    END
+    """,
+]
+
+
 #: The ordered migration list.  Append-only: never edit an applied
 #: entry, add the next one instead.  (Migration 1's content was
 #: rewritten pre-release per D-007 — no version 1 database shipped.)
@@ -525,6 +581,7 @@ MIGRATIONS: Sequence[MigrationStep] = [
     # Migration 9 (schema 9): presence_schedules -> presence_patterns,
     # each schedule copied across as a 'home' pattern.
     MIGRATION_9_PRESENCE_PATTERNS,
+    MIGRATION_10_BRAIN_BUDDY,
 ]
 
 

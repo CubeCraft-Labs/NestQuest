@@ -116,6 +116,8 @@ def test_fresh_file_migration_creates_all_v1_tables(tmp_path) -> None:
             "quest_instances",
             "completion_events",
             "nestquest_meta_state",
+            "brain_buddy_profiles",
+            "brain_buddy_devices",
             VERSION_TABLE,
         }
         assert _tables(database) == expected
@@ -186,7 +188,7 @@ def test_migration_list_shape() -> None:
     assert MIGRATIONS[6] == SCHEMA_V7_META_STATE_DDL
     assert callable(MIGRATIONS[7])
     assert MIGRATIONS[8] is MIGRATION_9_PRESENCE_PATTERNS
-    assert len(MIGRATIONS) == 9
+    assert len(MIGRATIONS) == 10
 
 
 # ---------------------------------------------------------------------------
@@ -911,7 +913,7 @@ def test_v8_presence_is_unchanged_after_migration_9(tmp_path) -> None:
             }
             assert answers == {True, False}
 
-        assert _migrate(database) == 9
+        assert _migrate(database) == len(MIGRATIONS)
 
         engine = _v9_engine(database)
         after = {
@@ -929,7 +931,7 @@ def test_migration_9_copies_every_schedule_verbatim(tmp_path) -> None:
     database = _open_db(tmp_path / "v8-copy.db")
     try:
         _seed_v8_database(database)
-        assert _migrate(database) == 9
+        assert _migrate(database) == len(MIGRATIONS)
 
         tables = _tables(database)
         assert "presence_schedules" not in tables
@@ -994,7 +996,7 @@ def test_fresh_file_walks_through_and_retires_presence_schedules(
         assert "presence_schedules" in _tables(database)
         assert "presence_patterns" not in _tables(database)
 
-        assert _migrate(database) == 9
+        assert _migrate(database) == len(MIGRATIONS)
         assert "presence_schedules" not in _tables(database)
         assert _counts(database)["presence_patterns"] == 0
     finally:
@@ -1049,7 +1051,7 @@ def test_failed_migration_9_keeps_the_schedules(tmp_path) -> None:
         )
         assert rows == list(_V8_SCHEDULES)
 
-        assert _migrate(database) == 9
+        assert _migrate(database) == len(MIGRATIONS)
         assert _counts(database)["presence_patterns"] == len(_V8_SCHEDULES)
     finally:
         _run(database.close())

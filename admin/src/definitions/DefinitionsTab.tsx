@@ -142,14 +142,14 @@ function emptyDueTimes(): Record<WindowName, string> {
 }
 
 /** Draft defaults take `today` ("YYYY-MM-DD") in the application timezone. */
-function newDraft(activeChildren: AdminChild[], today: string): Draft {
+function newDraft(activeChildren: AdminChild[], today: string, initialChildId?: number): Draft {
   const [, month, day] = today.split("-").map(Number);
   return {
     title: "",
     icon: null,
     emoji: "",
     faText: "",
-    assigneeIds: activeChildren.length === 1 ? [activeChildren[0].id] : [],
+    assigneeIds: activeChildren.filter((child) => child.id === initialChildId || activeChildren.length === 1).map((child) => child.id),
     repeats: "daily",
     interval: "1",
     weekdays: [weekdayOf(today)],
@@ -469,12 +469,14 @@ function Field({ label, id, children }: { label: string; id: string; children: R
 function EditSheet({
   target,
   activeChildren,
+  initialChildId,
   onCancel,
   onSaved,
   onDeleted,
 }: {
   target: "new" | QuestDefinition;
   activeChildren: AdminChild[];
+  initialChildId?: number;
   onCancel: () => void;
   onSaved: () => void;
   onDeleted: (result: DefinitionDeleteResult) => void;
@@ -482,7 +484,7 @@ function EditSheet({
   const timeZone = useAppTimezone();
   const [draft, setDraft] = useState<Draft>(() => {
     const today = todayIn(timeZone);
-    return target === "new" ? newDraft(activeChildren, today) : draftFrom(target, activeChildren, today);
+    return target === "new" ? newDraft(activeChildren, today, initialChildId) : draftFrom(target, activeChildren, today);
   });
   // The active selection as loaded: while it is unchanged, the PATCH omits
   // assignee_child_ids, because the API replaces the whole set and inactive
@@ -532,7 +534,8 @@ function EditSheet({
       return;
     }
     if (event.key !== "Tab" || !sheetRef.current) return;
-    const focusable = Array.from(sheetRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    const focusable = Array.from(sheetRef.current.querySelectorAll<HTMLElement>(FOCUSABLE + ", summary"))
+      .filter((node) => !node.closest("details:not([open])") || node.tagName === "SUMMARY");
     if (focusable.length === 0) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -637,141 +640,6 @@ function EditSheet({
             />
           </Field>
 
-          <Field label="Icon" id="defs-label-icon">
-            <div className="defs-icon-grid" role="radiogroup" aria-labelledby="defs-label-icon">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={noIcon}
-                aria-label="No icon"
-                className={noIcon ? "defs-icon defs-icon--on" : "defs-icon"}
-                onClick={() => update({ icon: null, emoji: "", faText: "" })}
-              >
-                <TaskGlyph size={18} />
-              </button>
-              {DEFINITION_ICONS.map((icon) => {
-                const { name, label } = icon;
-                const on = normalizeDefinitionIconName(draft.icon) === name;
-                return (
-                  <button
-                    key={name}
-                    type="button"
-                    role="radio"
-                    aria-checked={on}
-                    aria-label={label}
-                    data-icon-option={name}
-                    className={on ? "defs-icon defs-icon--on" : "defs-icon"}
-                    onClick={() => update({ icon: lucideIconKey(name), emoji: "", faText: "" })}
-                  >
-                    <GlyphSvg icon={icon} size={18} />
-                  </button>
-                );
-              })}
-            </div>
-            <span className="defs-sublabel" id="defs-label-icon-fa">
-              Font Awesome
-            </span>
-            <input
-              className="defs-input"
-              type="search"
-              aria-label="Search Font Awesome icons"
-              placeholder="Search or type an icon name, e.g. dog"
-              value={draft.faText}
-              onChange={(e) => {
-                setFaPage(0);
-                update({ faText: e.target.value, icon: faTypedIconKey(e.target.value), emoji: "" });
-              }}
-            />
-            {draft.faText.trim() && draft.icon === null ? (
-              <p className="defs-hint defs-hint--error" role="alert">
-                {faTextProblem(draft.faText)}
-              </p>
-            ) : null}
-            {draft.faText.trim() ? (
-              faResults.length > 0 ? (
-                <>
-                  <div
-                    className="defs-icon-grid defs-icon-grid--results"
-                    role="radiogroup"
-                    aria-label="Font Awesome search results"
-                  >
-                    {faResults.slice(faStart, faEnd).map((icon) => {
-                      const { name, label } = icon;
-                      const on = faIconName(draft.icon) === name;
-                      return (
-                        <button
-                          key={name}
-                          type="button"
-                          role="radio"
-                          aria-checked={on}
-                          aria-label={label}
-                          data-icon-option={faIconKey(name)}
-                          className={
-                            on ? "defs-icon defs-icon-result defs-icon--on" : "defs-icon defs-icon-result"
-                          }
-                          onClick={() => update({ icon: faIconKey(name), emoji: "" })}
-                        >
-                          <GlyphSvg icon={icon} size={18} />
-                          <span className="defs-icon-label">{label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="defs-hint">
-                    Showing {faStart + 1}–{faEnd} of {faResults.length}
-                  </p>
-                  {faResults.length > FA_RESULTS_PAGE ? (
-                    <div className="defs-show-more">
-                      {faPage > 0 ? (
-                        <button type="button" className="defs-retry" onClick={() => setFaPage((page) => page - 1)}>
-                          Previous
-                        </button>
-                      ) : null}
-                      {faEnd < faResults.length ? (
-                        <button type="button" className="defs-retry" onClick={() => setFaPage((page) => page + 1)}>
-                          Show more
-                        </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </>
-              ) : null
-            ) : (
-              <div className="defs-icon-grid" role="radiogroup" aria-labelledby="defs-label-icon-fa">
-                {FA_DEFINITION_ICONS.map((icon) => {
-                  const { name, label } = icon;
-                  const on = faIconName(draft.icon) === name;
-                  return (
-                    <button
-                      key={name}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      aria-label={label}
-                      data-icon-option={faIconKey(name)}
-                      className={on ? "defs-icon defs-icon--on" : "defs-icon"}
-                      onClick={() => update({ icon: faIconKey(name), emoji: "", faText: "" })}
-                    >
-                      <GlyphSvg icon={icon} size={18} />
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-            <label className="defs-due">
-              <span>Emoji</span>
-              <input
-                className="defs-input"
-                aria-label="Emoji"
-                placeholder="e.g. 🐶"
-                value={draft.emoji}
-                onChange={(e) =>
-                  update({ emoji: e.target.value, icon: emojiIconKey(e.target.value), faText: "" })
-                }
-              />
-            </label>
-          </Field>
-
           <Field label="Assigned children" id="defs-label-children">
             <button
               type="button"
@@ -825,6 +693,24 @@ function EditSheet({
                 Kept unless you change the selection.
               </p>
             ) : null}
+          </Field>
+
+          <Field label="Time of day" id="defs-label-window">
+            <div className="defs-segmented">
+              {WINDOW_ORDER.map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  aria-pressed={draft.windows.includes(w)}
+                  className={
+                    draft.windows.includes(w) ? "defs-segment defs-segment--on" : "defs-segment"
+                  }
+                  onClick={() => update({ windows: toggle(draft.windows, w) })}
+                >
+                  {WINDOW_LABELS[w]}
+                </button>
+              ))}
+            </div>
           </Field>
 
           <Field label="Repeats" id="defs-label-repeats">
@@ -920,75 +806,197 @@ function EditSheet({
             <OccurrencePreview ruleKey={previewKey} />
           </Field>
 
-          <Field label="Start date" id="defs-label-start">
-            <input
-              className="defs-input"
-              type="date"
-              aria-labelledby="defs-label-start"
-              value={draft.startDate}
-              onChange={(e) => update({ startDate: e.target.value })}
-            />
-          </Field>
+          <details className="defs-more">
+            <summary>More options</summary>
+            <div className="defs-more-fields">
+              <Field label="Start date" id="defs-label-start">
+                <input
+                  className="defs-input"
+                  type="date"
+                  aria-labelledby="defs-label-start"
+                  value={draft.startDate}
+                  onChange={(e) => update({ startDate: e.target.value })}
+                />
+              </Field>
 
-          <Field label="Due time" id="defs-label-due">
-            {orderedWindows.length === 0 ? (
-              <p className="defs-hint">Pick a window to set its due time.</p>
-            ) : (
-              <div className="defs-due-times">
-                {orderedWindows.map((w) => (
-                  <label key={w} className="defs-due">
-                    <span>{WINDOW_LABELS[w]}</span>
-                    <input
-                      className="defs-input"
-                      type="time"
-                      aria-label={`${WINDOW_LABELS[w]} due time`}
-                      value={draft.dueTimes[w]}
-                      onChange={(e) =>
-                        update({ dueTimes: { ...draft.dueTimes, [w]: e.target.value } })
-                      }
-                    />
-                  </label>
-                ))}
-              </div>
-            )}
-          </Field>
+              <Field label="Due time" id="defs-label-due">
+                {orderedWindows.length === 0 ? (
+                  <p className="defs-hint">Pick a window to set its due time.</p>
+                ) : (
+                  <div className="defs-due-times">
+                    {orderedWindows.map((w) => (
+                      <label key={w} className="defs-due">
+                        <span>{WINDOW_LABELS[w]}</span>
+                        <input
+                          className="defs-input"
+                          type="time"
+                          aria-label={`${WINDOW_LABELS[w]} due time`}
+                          value={draft.dueTimes[w]}
+                          onChange={(e) =>
+                            update({ dueTimes: { ...draft.dueTimes, [w]: e.target.value } })
+                          }
+                        />
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </Field>
 
-          <Field label="Window" id="defs-label-window">
-            <div className="defs-segmented">
-              {WINDOW_ORDER.map((w) => (
+              <div className="defs-toggle-row">
+                <div>
+                  <div className="defs-toggle-title" id="defs-label-skip">
+                    Skip on away days
+                  </div>
+                  <div className="defs-toggle-sub">No instance when the child is absent</div>
+                </div>
                 <button
-                  key={w}
                   type="button"
-                  aria-pressed={draft.windows.includes(w)}
-                  className={
-                    draft.windows.includes(w) ? "defs-segment defs-segment--on" : "defs-segment"
-                  }
-                  onClick={() => update({ windows: toggle(draft.windows, w) })}
+                  role="switch"
+                  aria-checked={draft.skipOnAway}
+                  aria-labelledby="defs-label-skip"
+                  className={draft.skipOnAway ? "defs-switch defs-switch--on" : "defs-switch"}
+                  onClick={() => update({ skipOnAway: !draft.skipOnAway })}
                 >
-                  {WINDOW_LABELS[w]}
+                  <span className="defs-switch-knob" />
                 </button>
-              ))}
-            </div>
-          </Field>
-
-          <div className="defs-toggle-row">
-            <div>
-              <div className="defs-toggle-title" id="defs-label-skip">
-                Skip on away days
               </div>
-              <div className="defs-toggle-sub">No instance when the child is absent</div>
+
+              <Field label="Icon" id="defs-label-icon">
+                <div className="defs-icon-grid" role="radiogroup" aria-labelledby="defs-label-icon">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={noIcon}
+                    aria-label="No icon"
+                    className={noIcon ? "defs-icon defs-icon--on" : "defs-icon"}
+                    onClick={() => update({ icon: null, emoji: "", faText: "" })}
+                  >
+                    <TaskGlyph size={18} />
+                  </button>
+                  {DEFINITION_ICONS.map((icon) => {
+                    const { name, label } = icon;
+                    const on = normalizeDefinitionIconName(draft.icon) === name;
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        aria-label={label}
+                        data-icon-option={name}
+                        className={on ? "defs-icon defs-icon--on" : "defs-icon"}
+                        onClick={() => update({ icon: lucideIconKey(name), emoji: "", faText: "" })}
+                      >
+                        <GlyphSvg icon={icon} size={18} />
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="defs-sublabel" id="defs-label-icon-fa">
+                  Font Awesome
+                </span>
+                <input
+                  className="defs-input"
+                  type="search"
+                  aria-label="Search Font Awesome icons"
+                  placeholder="Search or type an icon name, e.g. dog"
+                  value={draft.faText}
+                  onChange={(e) => {
+                    setFaPage(0);
+                    update({ faText: e.target.value, icon: faTypedIconKey(e.target.value), emoji: "" });
+                  }}
+                />
+                {draft.faText.trim() && draft.icon === null ? (
+                  <p className="defs-hint defs-hint--error" role="alert">
+                    {faTextProblem(draft.faText)}
+                  </p>
+                ) : null}
+                {draft.faText.trim() ? (
+                  faResults.length > 0 ? (
+                    <>
+                      <div
+                        className="defs-icon-grid defs-icon-grid--results"
+                        role="radiogroup"
+                        aria-label="Font Awesome search results"
+                      >
+                        {faResults.slice(faStart, faEnd).map((icon) => {
+                          const { name, label } = icon;
+                          const on = faIconName(draft.icon) === name;
+                          return (
+                            <button
+                              key={name}
+                              type="button"
+                              role="radio"
+                              aria-checked={on}
+                              aria-label={label}
+                              data-icon-option={faIconKey(name)}
+                              className={
+                                on ? "defs-icon defs-icon-result defs-icon--on" : "defs-icon defs-icon-result"
+                              }
+                              onClick={() => update({ icon: faIconKey(name), emoji: "" })}
+                            >
+                              <GlyphSvg icon={icon} size={18} />
+                              <span className="defs-icon-label">{label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="defs-hint">
+                        Showing {faStart + 1}–{faEnd} of {faResults.length}
+                      </p>
+                      {faResults.length > FA_RESULTS_PAGE ? (
+                        <div className="defs-show-more">
+                          {faPage > 0 ? (
+                            <button type="button" className="defs-retry" onClick={() => setFaPage((page) => page - 1)}>
+                              Previous
+                            </button>
+                          ) : null}
+                          {faEnd < faResults.length ? (
+                            <button type="button" className="defs-retry" onClick={() => setFaPage((page) => page + 1)}>
+                              Show more
+                            </button>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </>
+                  ) : null
+                ) : (
+                  <div className="defs-icon-grid" role="radiogroup" aria-labelledby="defs-label-icon-fa">
+                    {FA_DEFINITION_ICONS.map((icon) => {
+                      const { name, label } = icon;
+                      const on = faIconName(draft.icon) === name;
+                      return (
+                        <button
+                          key={name}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          aria-label={label}
+                          data-icon-option={faIconKey(name)}
+                          className={on ? "defs-icon defs-icon--on" : "defs-icon"}
+                          onClick={() => update({ icon: faIconKey(name), emoji: "", faText: "" })}
+                        >
+                          <GlyphSvg icon={icon} size={18} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                <label className="defs-due">
+                  <span>Emoji</span>
+                  <input
+                    className="defs-input"
+                    aria-label="Emoji"
+                    placeholder="e.g. 🐶"
+                    value={draft.emoji}
+                    onChange={(e) =>
+                      update({ emoji: e.target.value, icon: emojiIconKey(e.target.value), faText: "" })
+                    }
+                  />
+                </label>
+              </Field>
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={draft.skipOnAway}
-              aria-labelledby="defs-label-skip"
-              className={draft.skipOnAway ? "defs-switch defs-switch--on" : "defs-switch"}
-              onClick={() => update({ skipOnAway: !draft.skipOnAway })}
-            >
-              <span className="defs-switch-knob" />
-            </button>
-          </div>
+          </details>
         </div>
 
         {error ? (
@@ -1078,11 +1086,14 @@ function EditSheet({
 
 /* ── Screen ─────────────────────────────────────────────────────────── */
 
-export default function DefinitionsTab() {
+export default function DefinitionsTab({ initialChildId, startWithNew = false }: {
+  initialChildId?: number;
+  startWithNew?: boolean;
+} = {}) {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [filter, setFilter] = useState<number | "all">("all");
-  const [sheet, setSheet] = useState<SheetTarget>(null);
+  const [filter, setFilter] = useState<number | "all">(initialChildId ?? "all");
+  const [sheet, setSheet] = useState<SheetTarget>(startWithNew ? "new" : null);
 
   useEffect(() => {
     let cancelled = false;
@@ -1132,14 +1143,15 @@ export default function DefinitionsTab() {
   } else {
     const { definitions } = state;
     sub = `${definitions.length} definitions · ${activeChildren.length} children`;
+    const selected = activeChildren.some((child) => child.id === filter) ? filter : "all";
     const shown =
-      filter === "all"
+      selected === "all"
         ? definitions
-        : definitions.filter((d) => d.assignees.some((a) => a.id === filter));
+        : definitions.filter((d) => d.assignees.some((a) => a.id === selected));
     const editingId = sheet !== null && sheet !== "new" ? sheet.id : null;
     body = (
       <>
-        <FilterChips options={activeChildren} filter={filter} onChange={setFilter} />
+        <FilterChips options={activeChildren} filter={selected} onChange={setFilter} />
         {shown.length > 0 ? (
           <ul className="defs-card defs-list" aria-label="Task definitions">
             {shown.map((definition) => (
@@ -1188,6 +1200,7 @@ export default function DefinitionsTab() {
           key={sheet === "new" ? "new" : sheet.id}
           target={sheet}
           activeChildren={activeChildren}
+          initialChildId={typeof filter === "number" ? filter : undefined}
           onCancel={() => setSheet(null)}
           onSaved={() => {
             setSheet(null);

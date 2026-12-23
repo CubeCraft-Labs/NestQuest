@@ -87,6 +87,8 @@ class ChildDaySnapshot:
     #: from it).  ``None`` when the child is present today or no
     #: present day exists within the presence engine's scan cap.
     next_present: str | None = None
+    brain_buddy_enabled: bool = False
+    brain_buddy_next_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -101,6 +103,8 @@ class NestQuestSnapshot:
     #: its place, api/host_zone.py).  The panel cards format their
     #: visible date and clock in it; it never re-resolves the day itself.
     timezone: str = ""
+    brain_buddy_available: bool = False
+    brain_buddy_window: str | None = None
 
 
 def _cycle_day(
@@ -172,6 +176,8 @@ async def build_snapshot(
     database: NestQuestDatabase,
     settings: NestQuestSettings,
     now: datetime.datetime,
+    *,
+    only_child_id: int | None = None,
 ) -> NestQuestSnapshot:
     """Build the household panel snapshot for ``today`` at the ``now`` instant.
 
@@ -201,7 +207,12 @@ async def build_snapshot(
     today = now.date()
     today_iso = today.isoformat()
 
-    children = await ChildrenDao(database).list_active()
+    child_dao = ChildrenDao(database)
+    if only_child_id is None:
+        children = await child_dao.list_active()
+    else:
+        child = await child_dao.get(only_child_id)
+        children = [child] if child is not None and child.is_active else []
 
     patterns: dict[int, list[PresencePattern]] = {}
     overrides: dict[int, list[PresenceOverride]] = {}
