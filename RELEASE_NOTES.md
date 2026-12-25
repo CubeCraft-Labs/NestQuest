@@ -1,5 +1,28 @@
 # NestQuest Release Notes
 
+## Version 0.11.1 — 2026-12-24
+
+### Brain Buddy family pilot
+
+- Only members of `nestquest-admins` can manage enrollment, issue pairing
+  codes, or view and revoke paired devices. Check the parent account's
+  group membership before pairing from Today.
+- Today refreshes at each minute boundary while visible and when reopened.
+  The selected child stays in view as the household changes routines or
+  starts a new day.
+- The parent checklist now follows the wall's Morning, Afternoon and
+  Evening order, with untimed tasks last in each routine.
+- The six-task pilot checklist fits on a 1024×600 wall display. Longer
+  checklists still scroll.
+
+### Upgrade and rollback
+
+Version 0.11.1 keeps the database at schema 10. Upgrades from 0.11.0
+need no migration. For upgrades from schema 9, follow the
+[pilot backup and rollout steps](deploy/RUNBOOK.md#brain-buddy-family-pilot).
+Rolling back to 0.11.0 would remove the administrator check on enrollment
+and device management.
+
 ## Version 0.11.0 — 2026-12-22
 
 ### Scope

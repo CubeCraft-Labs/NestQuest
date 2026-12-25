@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AdminDialog from "../AdminDialog";
 import { ApiForbiddenError } from "../api/client";
 import { ApiRequestError } from "../api/definitions";
 import { uncompleteInstance } from "../api/instances";
+import { WINDOW_ORDER } from "../definitions/format";
 import { ChevronRightGlyph, PlusGlyph } from "../definitions/glyphs";
 import {
   fetchSnapshot,
@@ -18,6 +19,7 @@ import { CalendarGlyph, PhoneGlyph } from "./glyphs";
 import "./TodayTab.css";
 
 const CYCLE_LENGTH_DAYS = 14;
+const MINUTE_MS = 60_000;
 export const SCROLL_BOTTOM_PADDING = "92px";
 export const PERMISSION_NOTE = "Undo is admin-only. A panel tap can never reverse a completion.";
 
@@ -28,6 +30,12 @@ type LoadState =
 
 function isOverdueOpen(instance: SnapshotInstance) {
   return instance.overdue && instance.state === "open";
+}
+
+function checklistOrder(a: SnapshotInstance, b: SnapshotInstance) {
+  return WINDOW_ORDER.indexOf(a.window) - WINDOW_ORDER.indexOf(b.window)
+    || (a.due_time ?? "99:99").localeCompare(b.due_time ?? "99:99")
+    || a.id - b.id;
 }
 
 function StatRow({ snapshot }: { snapshot: AdminSnapshot }) {
@@ -125,11 +133,26 @@ export default function TodayTab({
   const undoingRef = useRef(false);
   const [undoError, setUndoError] = useState<string | null>(null);
 
-  function refresh() {
+  const refresh = useCallback(() => {
     setAttempt((current) => current + 1);
-  }
+  }, []);
 
   useTransitions(refresh);
+
+  // Time passing emits no event. Let the API resolve the household date,
+  // current routine and overdue tasks at each minute boundary.
+  useEffect(() => {
+    if (state.kind !== "ready") return;
+    function refreshIfVisible() {
+      if (!document.hidden) refresh();
+    }
+    const timer = window.setTimeout(refreshIfVisible, MINUTE_MS - Date.now() % MINUTE_MS);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
+  }, [attempt, state.kind, refresh]);
 
   useEffect(() => {
     let cancelled = false;
@@ -175,7 +198,7 @@ export default function TodayTab({
   const routineDone = current.some((task) => task.state === "completed") &&
     !current.some((task) => task.state === "open");
   const next = child?.instances.find((task) => task.id === child.next_instance_id && task.state === "open");
-  const open = child?.instances.filter((task) => task.state === "open") ?? [];
+  const open = child?.instances.filter((task) => task.state === "open").sort(checklistOrder) ?? [];
   const completed = (child?.instances.filter((task) => task.state === "completed") ?? [])
     .sort((a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? ""));
   const missed = child?.instances.filter((task) => task.state === "missed") ?? [];
