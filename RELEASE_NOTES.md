@@ -1,5 +1,32 @@
 # NestQuest Release Notes
 
+## Version 0.11.2 — 2026-12-25
+
+### Scope
+
+Cursor now uses the renamed [Brain Buddy repository](https://github.com/CubeCraft-Labs/brain-buddy)
+as its canonical GitHub remote. This patch leaves the family pilot apps,
+API and Home Assistant integration behavior unchanged.
+
+### Requirements
+
+Home Assistant 2024.6.0 or later.
+
+### Breaking changes
+
+None. The database remains at schema 10 and the integration domain stays
+`nestquest`. No migration is needed from 0.11.1.
+
+### Known limitations
+
+Existing local clones retain their configured remote URL. Developers can
+update it with `git remote set-url origin https://github.com/CubeCraft-Labs/brain-buddy.git`.
+
+### Rollback
+
+Returning to 0.11.1 requires no database restore. That version's Cursor
+settings still reference the former repository name.
+
 ## Version 0.11.1 — 2026-12-24
 
 ### Brain Buddy family pilot
