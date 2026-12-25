@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_name": "NestQuest",
-  "canonical_repository": "https://github.com/CubeCraft-Labs/NestQuest.git",
+  "canonical_repository": "https://github.com/CubeCraft-Labs/brain-buddy.git",
   "ctxd_project": "nestquest-house-chaos-coordination",
   "runbook_file": "RUNBOOKS.MD",
   "maestro": {
