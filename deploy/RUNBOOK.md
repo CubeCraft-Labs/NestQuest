@@ -649,8 +649,9 @@ automation. Check the source integration and current deployment for
 each participating profile. Confirm the plan with the owner if an
 active restriction needs a configuration change.
 
-Enable the profile in **Settings → Brain Buddy → Manage pilot**, issue
-a pairing code, and use it in the [native iOS app](../ios/README.md).
+In the parent app, open **Today**, select the child, and choose
+**Pair an iPhone or iPad**. Enable the profile if needed, issue a pairing
+code, and use it in the [native iOS app](../ios/README.md).
 On a registered family device, try the existing Morning list on Wi-Fi
 and cellular. Check off one task on iOS and another on the wall panel.
 Verify the two views, parent history, late tasks, and revocation before
