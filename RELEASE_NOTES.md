@@ -1,5 +1,133 @@
 # NestQuest Release Notes
 
+## Version 0.11.1 — 2026-12-24
+
+### Brain Buddy family pilot
+
+- Only members of `nestquest-admins` can manage enrollment, issue pairing
+  codes, or view and revoke paired devices. Check the parent account's
+  group membership before pairing from Today.
+- Today refreshes at each minute boundary while visible and when reopened.
+  The selected child stays in view as the household changes routines or
+  starts a new day.
+- The parent checklist now follows the wall's Morning, Afternoon and
+  Evening order, with untimed tasks last in each routine.
+- The six-task pilot checklist fits on a 1024×600 wall display. Longer
+  checklists still scroll.
+
+### Upgrade and rollback
+
+Version 0.11.1 keeps the database at schema 10. Upgrades from 0.11.0
+need no migration. For upgrades from schema 9, follow the
+[pilot backup and rollout steps](deploy/RUNBOOK.md#brain-buddy-family-pilot).
+Rolling back to 0.11.0 would remove the administrator check on enrollment
+and device management.
+
+## Version 0.11.0 — 2026-12-22
+
+### Scope
+
+- Introduces Brain Buddy's family pilot for children on iPhone, iPad, and the
+  Home Assistant wall kiosk. The checklist highlights the next routine step
+  and accepts late checkoffs. Buddy winks after a successful checkoff.
+- Updates the parent dashboard, routine and calendar controls, and device
+  management. Parents choose which child profiles join the pilot and pair
+  iOS devices with a one-time code.
+- Adds an optional App Review checklist with fictional tasks and isolated
+  review state. Existing NestQuest integration identifiers and household
+  task data are preserved.
+
+### Requirements
+
+- Home Assistant 2024.6.0 or later.
+- iOS or iPadOS 16 or later for the native app. Pairing requires the Brain
+  Buddy HTTPS device route and the matching API and parent app.
+
+### Breaking changes
+
+- First API start migrates the database from schema 9 to 10. The migration
+  preserves completion history and adds storage for Brain Buddy profiles
+  and device pairing. Back up `nestquest.db` and its `-wal` and `-shm`
+  files before upgrading, or use the SQLite backup procedure in the
+  [deployment runbook](deploy/RUNBOOK.md#upgrades-and-rollback).
+
+### Known limitations
+
+- The checklist stays empty until a parent opts in a profile. Check any
+  imported Home Assistant automations that restrict network access before
+  enrolling a child.
+- Upgrade the API and parent app before publishing the matching Home
+  Assistant card bundle.
+
+### Rollback
+
+- Disable the device route and roll back the matching app components.
+  Older API builds refuse a schema-10 database. Restore the verified
+  schema-9 backup before starting 0.10.5. Coordinate with the owner if
+  restoring it would discard task or completion changes made after the
+  backup. See the [pilot runbook](deploy/RUNBOOK.md#brain-buddy-family-pilot).
+
+## Version 0.10.5 — 2026-12-08
+
+### Scope
+
+- The household quests-due-today sensor and each child's quests-due-today
+  sensor now expose the date of the snapshot they describe as `today`. This
+  lets CubeCentral distinguish current quests from cached data after a day
+  rollover. Existing sensor attributes remain available. See PR #5.
+- The UniFi quest access blueprint grants access only when the child is
+  confirmed present. It does not change existing Home Assistant automations
+  automatically. See PR #3.
+
+### Requirements
+
+- Home Assistant 2024.6.0 or later, unchanged.
+
+### Breaking changes
+
+- None. The sensor attribute is additive. Database schema remains at version
+  9. There is no migration.
+
+### Known limitations
+
+- Install and load the updated integration in Home Assistant before enabling
+  the NestQuest kiosk screen. Verify that the household sensor and every
+  roster child's quest sensor publish a current, matching snapshot date.
+
+### Rollback
+
+- The integration can roll back to 0.10.4 without a database schema restore.
+  Disable the NestQuest kiosk screen before rolling back because the older
+  integration does not expose the snapshot date.
+
+## Version 0.10.4 — 2026-10-06
+
+### Scope
+
+Patch release carrying the integration brand icons onto `main` (PR #304, task
+ac84fa96).
+
+### Behaviour
+
+- `custom_components/nestquest/brand/` now ships the transparent NestQuest logo
+  (`icon.png`/`icon@2x.png`/`logo.png`/`logo@2x.png`), so Home Assistant 2026.3+
+  shows it on the integrations page and tile after a HACS update.
+- `README.md` embeds the logo at the top (shown on the HACS repository page).
+
+### Requirements
+
+- Home Assistant floor 2024.6.0 (unchanged). The brand-image UI itself requires
+  Home Assistant 2026.3+; older versions show the generic icon.
+
+### Breaking changes
+
+- None. Schema unchanged at version 9; no migration, no database backup
+  required.
+
+### Rollback
+
+- No schema change: rolling back to 0.10.3 requires no database restore.
+
 ## Version 0.10.3 — 2026-10-06
 
 ### Scope

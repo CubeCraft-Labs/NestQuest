@@ -11,8 +11,9 @@ and keep the pilot's bundle ID stable across updates. Use Xcode to
 install on a development device or export an Ad Hoc build for the
 registered devices. [Apple device registration](https://developer.apple.com/help/account/devices/devices-overview/)
 
-A signed-in parent opens **Settings → Brain Buddy → Manage pilot**
-in the admin app, enables the child profile, and creates a pairing code.
+In the parent app, open **Today**, select the child, and choose
+**Pair an iPhone or iPad**. Enable the child profile if needed and create
+a pairing code.
 Open Brain Buddy on the device, enter the code, and give the device a
 recognizable label. For an update, install the signed build over the
 existing app and verify that the checklist opens with the existing
