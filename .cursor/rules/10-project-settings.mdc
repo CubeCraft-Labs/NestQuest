@@ -9,7 +9,7 @@ The shared policy adds workflow guidance; it does not replace this project's
 applicable agent instructions, approved product/design constraints, tests,
 reviewer isolation or branch/release topology. Preserve stronger project gates.
 
-Canonical repository: https://github.com/CubeCraft-Labs/NestQuest.git
+Canonical repository: https://github.com/CubeCraft-Labs/brain-buddy.git
 CTXD: nestquest-house-chaos-coordination; all procedure updates only in its RUNBOOKS.MD.
 Maestro: NestQuest - House Chaos Coordination (b523d2de-fcce-41f6-a610-066fa8a0e827), workspace fe2d4776-2689-4c5b-ba26-d388c691fad8.
 Use local Cursor connection maestro-maniacs-mansion-mcp; the server launcher's
