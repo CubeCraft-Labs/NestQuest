@@ -116,6 +116,12 @@ button.task-row:hover:not(:disabled) { border-color: #b89be4; background: #faf6f
 .box-mark { border: 1.5px solid #b79edc; background: #fff; }
 .error { margin-top: .85rem; color: #73293e; }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (min-width: 761px) and (max-height: 700px) {
+  main { padding-block: .75rem; }
+  .wall-body { margin-top: .75rem; }
+  progress { margin-block: .5rem; }
+  .wall-list h3 { margin-block: .5rem .25rem; }
+}
 @media (max-width: 760px) {
   .wall-body { grid-template-columns: 1fr; }
   .focus img { max-width: 12.5rem; }

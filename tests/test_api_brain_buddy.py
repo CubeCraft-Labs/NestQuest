@@ -7,9 +7,45 @@ import datetime
 from types import SimpleNamespace
 
 from api import routes_panel
-from api.auth import require_admin_jwt
+from api.auth import require_admin
+from tests.admin_jwt_harness import make_token
 
 from test_api_panel import _PanelRunner, _events_for_instance, _seed_household
+
+
+async def test_parent_operations_require_admin_group(admin_client):
+    client = admin_client
+    parent = {"Authorization": f"Bearer {make_token()}"}
+    child = await client.post(
+        "/api/v1/admin/children", headers=parent, json={"display_name": "Ada"}
+    )
+    child_id = child.json()["id"]
+    profiles = "/api/v1/admin/brain-buddy/profiles"
+    profile = f"{profiles}/{child_id}"
+    devices = profile + "/devices"
+    pair = "/api/v1/brain-buddy/pair"
+    await client.put(profile, headers=parent, json={"enabled": True})
+    code = (await client.post(profile + "/code", headers=parent)).json()["code"]
+    paired = await client.post(pair, json={"code": code, "device_name": "Tablet"})
+    assert paired.status_code == 200
+    original = (await client.get(devices, headers=parent)).json()["devices"]
+    device = f"{devices}/{original[0]['id']}"
+    pending = (await client.post(profile + "/code", headers=parent)).json()["code"]
+
+    non_admin = {"Authorization": f"Bearer {make_token(groups=['other'])}"}
+    for headers, status in [({}, 401), (non_admin, 403)]:
+        assert (await client.get(profiles, headers=headers)).status_code == status
+        denied = await client.put(profile, headers=headers, json={"enabled": False})
+        assert denied.status_code == status
+        assert (await client.post(profile + "/code", headers=headers)).status_code == status
+        assert (await client.get(devices, headers=headers)).status_code == status
+        assert (await client.delete(device, headers=headers)).status_code == status
+
+    assert (await client.get(profiles, headers=parent)).json()["enabled_child_ids"] == [child_id]
+    assert (await client.get(devices, headers=parent)).json()["devices"] == original
+    second = await client.post(pair, json={"code": pending, "device_name": "Phone"})
+    assert second.status_code == 200
+    assert (await client.delete(device, headers=parent)).status_code == 204
 
 
 async def test_parent_pairing_and_child_checkoffs(tmp_path, monkeypatch):
@@ -27,7 +63,7 @@ async def test_parent_pairing_and_child_checkoffs(tmp_path, monkeypatch):
         assert (await client.put(own, json={"enabled": True})).status_code == 401
         assert (await client.get(checklist, headers=panel)).status_code == 401
 
-        runner.app.dependency_overrides[require_admin_jwt] = lambda: SimpleNamespace()
+        runner.app.dependency_overrides[require_admin] = lambda: SimpleNamespace()
         assert (await client.get(admin)).json() == {"enabled_child_ids": []}
         assert (await client.post(own + "/code")).status_code == 409
         assert (await client.put(own, json={"enabled": True})).json() == {"enabled": True}

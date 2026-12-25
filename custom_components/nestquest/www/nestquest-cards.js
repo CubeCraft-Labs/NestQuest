@@ -1,4 +1,4 @@
-const j = globalThis, h2 = j.ShadowRoot && (j.ShadyCSS === void 0 || j.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, f2 = /* @__PURE__ */ Symbol(), L2 = /* @__PURE__ */ new WeakMap();
+const j = globalThis, z2 = j.ShadowRoot && (j.ShadyCSS === void 0 || j.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, f2 = /* @__PURE__ */ Symbol(), L2 = /* @__PURE__ */ new WeakMap();
 let c1 = class {
   constructor(l, c, e) {
     if (this._$cssResult$ = !0, e !== f2) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -7,7 +7,7 @@ let c1 = class {
   get styleSheet() {
     let l = this.o;
     const c = this.t;
-    if (h2 && l === void 0) {
+    if (z2 && l === void 0) {
       const e = c !== void 0 && c.length === 1;
       e && (l = L2.get(c)), l === void 0 && ((this.o = l = new CSSStyleSheet()).replaceSync(this.cssText), e && L2.set(c, l));
     }
@@ -25,17 +25,17 @@ const w = (a) => new c1(typeof a == "string" ? a : a + "", void 0, f2), e1 = (a,
   })(s) + a[i + 1], a[0]);
   return new c1(c, a, f2);
 }, p1 = (a, l) => {
-  if (h2) a.adoptedStyleSheets = l.map((c) => c instanceof CSSStyleSheet ? c : c.styleSheet);
+  if (z2) a.adoptedStyleSheets = l.map((c) => c instanceof CSSStyleSheet ? c : c.styleSheet);
   else for (const c of l) {
     const e = document.createElement("style"), s = j.litNonce;
     s !== void 0 && e.setAttribute("nonce", s), e.textContent = c.cssText, a.appendChild(e);
   }
-}, b2 = h2 ? (a) => a : (a) => a instanceof CSSStyleSheet ? ((l) => {
+}, b2 = z2 ? (a) => a : (a) => a instanceof CSSStyleSheet ? ((l) => {
   let c = "";
   for (const e of l.cssRules) c += e.cssText;
   return w(c);
 })(a) : a;
-const { is: z1, defineProperty: h1, getOwnPropertyDescriptor: f1, getOwnPropertyNames: k1, getOwnPropertySymbols: M1, getPrototypeOf: u1 } = Object, K = globalThis, w2 = K.trustedTypes, L1 = w2 ? w2.emptyScript : "", b1 = K.reactiveElementPolyfillSupport, F = (a, l) => a, o2 = { toAttribute(a, l) {
+const { is: h1, defineProperty: z1, getOwnPropertyDescriptor: f1, getOwnPropertyNames: k1, getOwnPropertySymbols: M1, getPrototypeOf: u1 } = Object, K = globalThis, w2 = K.trustedTypes, L1 = w2 ? w2.emptyScript : "", b1 = K.reactiveElementPolyfillSupport, F = (a, l) => a, o2 = { toAttribute(a, l) {
   switch (l) {
     case Boolean:
       a = a ? L1 : null;
@@ -63,7 +63,7 @@ const { is: z1, defineProperty: h1, getOwnPropertyDescriptor: f1, getOwnProperty
       }
   }
   return c;
-} }, a1 = (a, l) => !z1(a, l), y2 = { attribute: !0, type: String, converter: o2, reflect: !1, useDefault: !1, hasChanged: a1 };
+} }, a1 = (a, l) => !h1(a, l), y2 = { attribute: !0, type: String, converter: o2, reflect: !1, useDefault: !1, hasChanged: a1 };
 Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), K.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let $ = class extends HTMLElement {
   static addInitializer(l) {
@@ -75,7 +75,7 @@ let $ = class extends HTMLElement {
   static createProperty(l, c = y2) {
     if (c.state && (c.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(l) && ((c = Object.create(c)).wrapped = !0), this.elementProperties.set(l, c), !c.noAccessor) {
       const e = /* @__PURE__ */ Symbol(), s = this.getPropertyDescriptor(l, e, c);
-      s !== void 0 && h1(this.prototype, l, s);
+      s !== void 0 && z1(this.prototype, l, s);
     }
   }
   static getPropertyDescriptor(l, c, e) {
@@ -259,10 +259,10 @@ const v1 = (a, l) => {
   let s, i = l === 2 ? "<svg>" : l === 3 ? "<math>" : "", n = E;
   for (let o = 0; o < c; o++) {
     const t = a[o];
-    let d, z, m = -1, p = 0;
-    for (; p < t.length && (n.lastIndex = p, z = n.exec(t), z !== null); ) p = n.lastIndex, n === E ? z[1] === "!--" ? n = x2 : z[1] !== void 0 ? n = C2 : z[2] !== void 0 ? (n1.test(z[2]) && (s = RegExp("</" + z[2], "g")), n = C) : z[3] !== void 0 && (n = C) : n === C ? z[0] === ">" ? (n = s ?? E, m = -1) : z[1] === void 0 ? m = -2 : (m = n.lastIndex - z[2].length, d = z[1], n = z[3] === void 0 ? C : z[3] === '"' ? S2 : B2) : n === S2 || n === B2 ? n = C : n === x2 || n === C2 ? n = E : (n = C, s = void 0);
-    const h = n === C && a[o + 1].startsWith("/>") ? " " : "";
-    i += n === E ? t + w1 : m >= 0 ? (e.push(d), t.slice(0, m) + s1 + t.slice(m) + g + h) : t + g + (m === -2 ? o : h);
+    let d, h, m = -1, p = 0;
+    for (; p < t.length && (n.lastIndex = p, h = n.exec(t), h !== null); ) p = n.lastIndex, n === E ? h[1] === "!--" ? n = x2 : h[1] !== void 0 ? n = C2 : h[2] !== void 0 ? (n1.test(h[2]) && (s = RegExp("</" + h[2], "g")), n = C) : h[3] !== void 0 && (n = C) : n === C ? h[0] === ">" ? (n = s ?? E, m = -1) : h[1] === void 0 ? m = -2 : (m = n.lastIndex - h[2].length, d = h[1], n = h[3] === void 0 ? C : h[3] === '"' ? S2 : B2) : n === S2 || n === B2 ? n = C : n === x2 || n === C2 ? n = E : (n = C, s = void 0);
+    const z = n === C && a[o + 1].startsWith("/>") ? " " : "";
+    i += n === E ? t + w1 : m >= 0 ? (e.push(d), t.slice(0, m) + s1 + t.slice(m) + g + z) : t + g + (m === -2 ? o : z);
   }
   return [o1(a, i + (a[c] || "<?>") + (l === 2 ? "</svg>" : l === 3 ? "</math>" : "")), e];
 };
@@ -271,7 +271,7 @@ class U {
     let s;
     this.parts = [];
     let i = 0, n = 0;
-    const o = l.length - 1, t = this.parts, [d, z] = v1(l, c);
+    const o = l.length - 1, t = this.parts, [d, h] = v1(l, c);
     if (this.el = U.createElement(d, e), S.currentNode = this.el.content, c === 2 || c === 3) {
       const m = this.el.content.firstChild;
       m.replaceWith(...m.childNodes);
@@ -279,14 +279,14 @@ class U {
     for (; (s = S.nextNode()) !== null && t.length < o; ) {
       if (s.nodeType === 1) {
         if (s.hasAttributes()) for (const m of s.getAttributeNames()) if (m.endsWith(s1)) {
-          const p = z[n++], h = s.getAttribute(m).split(g), k = /([.?@])?(.*)/.exec(p);
-          t.push({ type: 1, index: i, name: k[2], strings: h, ctor: k[1] === "." ? x1 : k[1] === "?" ? C1 : k[1] === "@" ? B1 : J }), s.removeAttribute(m);
+          const p = h[n++], z = s.getAttribute(m).split(g), k = /([.?@])?(.*)/.exec(p);
+          t.push({ type: 1, index: i, name: k[2], strings: z, ctor: k[1] === "." ? x1 : k[1] === "?" ? C1 : k[1] === "@" ? B1 : J }), s.removeAttribute(m);
         } else m.startsWith(g) && (t.push({ type: 6, index: i }), s.removeAttribute(m));
         if (n1.test(s.tagName)) {
           const m = s.textContent.split(g), p = m.length - 1;
           if (p > 0) {
             s.textContent = W ? W.emptyScript : "";
-            for (let h = 0; h < p; h++) s.append(m[h], R()), S.nextNode(), t.push({ type: 2, index: ++i });
+            for (let z = 0; z < p; z++) s.append(m[z], R()), S.nextNode(), t.push({ type: 2, index: ++i });
             s.append(m[p], R());
           }
         }
@@ -1287,10 +1287,10 @@ const E2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", H2 = "M50 3 44.5 2
       `sensor.nestquest_${l}_completion_pct_today`
     ), n = this._state(
       `binary_sensor.nestquest_${l}_present_today`
-    ), o = e?.attributes ?? {}, t = P2(a2(e?.state, 0)), d = P2(a2(s?.state, 0)), z = i ? a2(i.state, Number.NaN) : Number.NaN, m = Number.isFinite(z) ? T2(z) : t > 0 ? T2(d / t * 100) : 0;
+    ), o = e?.attributes ?? {}, t = P2(a2(e?.state, 0)), d = P2(a2(s?.state, 0)), h = i ? a2(i.state, Number.NaN) : Number.NaN, m = Number.isFinite(h) ? T2(h) : t > 0 ? T2(d / t * 100) : 0;
     let p = !0;
-    const h = o.present;
-    typeof h == "boolean" ? p = h : n && (p = String(n.state ?? "").trim().toLowerCase() === "on");
+    const z = o.present;
+    typeof z == "boolean" ? p = z : n && (p = String(n.state ?? "").trim().toLowerCase() === "on");
     let k = "";
     const f = o.child_name;
     if (typeof f == "string" && f.trim())
@@ -1536,25 +1536,25 @@ const N2 = (a, l, c) => {
     const s = t4(a), { values: i, keys: n } = this.dt(l, c, e);
     if (!Array.isArray(s)) return this.ut = n, i;
     const o = this.ut ??= [], t = [];
-    let d, z, m = 0, p = s.length - 1, h = 0, k = i.length - 1;
-    for (; m <= p && h <= k; ) if (s[m] === null) m++;
+    let d, h, m = 0, p = s.length - 1, z = 0, k = i.length - 1;
+    for (; m <= p && z <= k; ) if (s[m] === null) m++;
     else if (s[p] === null) p--;
-    else if (o[m] === n[h]) t[h] = B(s[m], i[h]), m++, h++;
+    else if (o[m] === n[z]) t[z] = B(s[m], i[z]), m++, z++;
     else if (o[p] === n[k]) t[k] = B(s[p], i[k]), p--, k--;
     else if (o[m] === n[k]) t[k] = B(s[m], i[k]), H(a, t[k + 1], s[m]), m++, k--;
-    else if (o[p] === n[h]) t[h] = B(s[p], i[h]), H(a, s[m], s[p]), p--, h++;
-    else if (d === void 0 && (d = N2(n, h, k), z = N2(o, m, p)), d.has(o[m])) if (d.has(o[p])) {
-      const f = z.get(n[h]), u = f !== void 0 ? s[f] : null;
+    else if (o[p] === n[z]) t[z] = B(s[p], i[z]), H(a, s[m], s[p]), p--, z++;
+    else if (d === void 0 && (d = N2(n, z, k), h = N2(o, m, p)), d.has(o[m])) if (d.has(o[p])) {
+      const f = h.get(n[z]), u = f !== void 0 ? s[f] : null;
       if (u === null) {
         const y = H(a, s[m]);
-        B(y, i[h]), t[h] = y;
-      } else t[h] = B(u, i[h]), H(a, s[m], u), s[f] = null;
-      h++;
+        B(y, i[z]), t[z] = y;
+      } else t[z] = B(u, i[z]), H(a, s[m], u), s[f] = null;
+      z++;
     } else s2(s[p]), p--;
     else s2(s[m]), m++;
-    for (; h <= k; ) {
+    for (; z <= k; ) {
       const f = H(a, t[k + 1]);
-      B(f, i[h]), t[h++] = f;
+      B(f, i[z]), t[z++] = f;
     }
     for (; m <= p; ) {
       const f = s[m++];
@@ -3679,19 +3679,19 @@ const N2 = (a, l, c) => {
 ], D = { kind: "fallback", key: null }, m4 = 8, I2 = new Map(o4.map((a) => [a.name, a])), p4 = new Map(
   [...d4, ...r4].map((a) => [a.name, a])
 );
-function z4(a) {
+function h4(a) {
   const l = [...a];
   return l.length === 0 || l.length > m4 ? !1 : !l.some((c) => new RegExp("[\\s<>&]|\\p{Cc}", "u").test(c));
 }
-function h4(a) {
+function z4(a) {
   if (!a || !a.trim()) return D;
   const l = a.indexOf(":");
   if (l === -1) return I2.get(a) ?? D;
   const c = a.slice(0, l), e = a.slice(l + 1);
-  return c === "lucide" ? I2.get(e) ?? D : c === "fa" ? p4.get(e) ?? D : c === "emoji" && z4(e) ? { kind: "emoji", key: a, text: e } : D;
+  return c === "lucide" ? I2.get(e) ?? D : c === "fa" ? p4.get(e) ?? D : c === "emoji" && h4(e) ? { kind: "emoji", key: a, text: e } : D;
 }
 function d2(a, l) {
-  const c = h4(a);
+  const c = z4(a);
   switch (c.kind) {
     case "lucide":
       return r`<svg
@@ -5279,20 +5279,20 @@ const W2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", S4 = "polygon(50% 
       const o = n[1], t = l[i]?.attributes ?? {};
       let d = "";
       typeof t.child_name == "string" && t.child_name.trim() ? d = t.child_name.trim() : d = i2(o);
-      let z = !0;
+      let h = !0;
       if (typeof t.present == "boolean")
-        z = t.present;
+        h = t.present;
       else {
         const f = this._state(
           `binary_sensor.nestquest_${o}_present_today`
         );
-        z = f === null || String(f.state ?? "").trim().toLowerCase() !== "off";
+        h = f === null || String(f.state ?? "").trim().toLowerCase() !== "off";
       }
       const m = this._state(
         `sensor.nestquest_${o}_quests_completed_today`
-      ), p = b(L(l[i]?.state, 0)), h = b(L(m?.state, 0));
+      ), p = b(L(l[i]?.state, 0)), z = b(L(m?.state, 0));
       let k = null;
-      if (!z) {
+      if (!h) {
         const f = this._state(
           `binary_sensor.nestquest_${o}_present_today`
         ), u = j2(
@@ -5304,16 +5304,16 @@ const W2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", S4 = "polygon(50% 
       s.push({
         slug: o,
         name: d,
-        present: z,
+        present: h,
         due: p,
-        completed: h,
+        completed: z,
         returnsWeekday: k
       });
     }
     return s.sort((i, n) => i.name.localeCompare(n.name));
   }
   _renderHeader(l) {
-    const c = this._childSlug(), e = l.kind === "away", s = e ? l.name : this._childName(c) ?? (c ? i2(c) : null), { due: i, completed: n } = this._childCounts(c), o = this._remaining(), t = this._partyCounts(), d = s ? `${s}'s Quest Log` : "Quest Log", z = (s?.charAt(0) || "?").toUpperCase();
+    const c = this._childSlug(), e = l.kind === "away", s = e ? l.name : this._childName(c) ?? (c ? i2(c) : null), { due: i, completed: n } = this._childCounts(c), o = this._remaining(), t = this._partyCounts(), d = s ? `${s}'s Quest Log` : "Quest Log", h = (s?.charAt(0) || "?").toUpperCase();
     return r`
       <header class="header">
         ${this._boardPath() ? r`
@@ -5328,7 +5328,7 @@ const W2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", S4 = "polygon(50% 
             ` : M}
         <span class="crest${e ? " away" : ""}" aria-hidden="true">
           <span class="crest-face">
-            <span class="initial">${z}</span>
+            <span class="initial">${h}</span>
           </span>
         </span>
         <div class="titles">
@@ -5369,14 +5369,14 @@ const W2 = "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", S4 = "polygon(50% 
       const t = 644 - (l.key === "afternoon" && this._otherChildren().length > 0 ? 160 : 0), d = Math.min(
         24,
         Math.max(8, Math.floor((t - i * 74) / Math.max(i - 1, 1)))
-      ), z = Math.min(
+      ), h = Math.min(
         116,
         Math.max(58, Math.floor((t - (i - 1) * d) / i))
-      ), m = Math.max(56, Math.min(72, z - 2));
-      let p = `--nq-p-quest-gap: ${d}px; --nq-p-quest-min-height: ${z}px; --nq-p-button-height: ${m}px`;
+      ), m = Math.max(56, Math.min(72, h - 2));
+      let p = `--nq-p-quest-gap: ${d}px; --nq-p-quest-min-height: ${h}px; --nq-p-button-height: ${m}px`;
       if (i >= 5) {
-        const h = Math.max(0, Math.min(22, Math.floor((z - m - 2) / 2))), k = Math.max(44, Math.min(64, z - 2 * h - 2));
-        p += `; --nq-p-quest-pad: ${h}px; --nq-p-tile-size: ${k}px`;
+        const z = Math.max(0, Math.min(22, Math.floor((h - m - 2) / 2))), k = Math.max(44, Math.min(64, h - 2 * z - 2));
+        p += `; --nq-p-quest-pad: ${z}px; --nq-p-tile-size: ${k}px`;
       }
       n = p;
     }
@@ -5732,7 +5732,7 @@ Y({
   name: "NestQuest Admin",
   description: "Parent phone view for today, tasks, schedule, and history."
 });
-const O4 = ':host{display:block;color:#261d3b;background:#f9f7fd;font-family:Avenir Next,system-ui,sans-serif;--line: #e6dff0;--muted: #625874;--purple: #6039ac}*,*:before,*:after{box-sizing:border-box}main{max-width:1600px;margin:auto;padding:clamp(1rem,3vw,3rem) clamp(1rem,4vw,4rem)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.035em}h1{margin-bottom:.9rem;font-size:clamp(2.25rem,4.1vw,4.6rem);font-weight:700;overflow-wrap:anywhere}h2,h3{font-weight:600}button{color:inherit;font:inherit;cursor:pointer}button:focus-visible,h2:focus-visible{outline:3px solid #8054ca;outline-offset:3px}button:disabled{cursor:default}svg{width:1.35rem;height:1.35rem;flex:none}.wall-header,.checklist-heading,.brand{display:flex;align-items:center;gap:.75rem}.wall-header,.checklist-heading{justify-content:space-between}.brand{font-size:clamp(1.1rem,1.65vw,1.6rem);font-weight:600}.brand img{width:2.65rem;height:2.65rem;padding:.2rem;background:#efe5ff;border-radius:.8rem}.wall-header time,.checklist-heading span{color:var(--muted);font-weight:500;font-size:clamp(.875rem,1.2vw,1.25rem);text-align:right}.wall-body,.start{margin-top:clamp(1.25rem,3vw,3rem);display:grid;gap:clamp(1.5rem,4vw,4rem)}.wall-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.start{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;min-height:24rem;padding:clamp(1.25rem,4vw,4rem);background:#ecddff;border-radius:2rem}.start img{width:min(100%,19rem);justify-self:center}.start p,.wall-list p{color:var(--muted);font-size:1rem;margin-top:.75rem}.profiles{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.profile{display:inline-flex;align-items:center;gap:.55rem;min-height:3.75rem;padding:.3rem .95rem .3rem .45rem;border-radius:1rem;border:1px solid var(--line);background:#fff;font-size:clamp(1rem,1.45vw,1.35rem);font-weight:600}.profile[aria-pressed=true]{background:#eee4ff;border-color:#cbb7ef;color:#482888}.avatar{display:grid;place-items:center;width:2.5rem;height:2.5rem;flex:none;border-radius:.75rem;background:#e7d8ff;color:#563097}.avatar.alternate{background:#ffe6ce;color:#80451e}.focus{position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow:hidden;padding:clamp(1.4rem,3vw,3.25rem);min-height:clamp(17.5rem,23vw,25rem);margin-top:1.2rem;background:#ecddff;border:1px solid #dfcef7;border-radius:clamp(1.4rem,2.7vw,2.5rem);box-shadow:0 .75rem 2.5rem #6a47ad12}.focus:before{content:"";position:absolute;z-index:-1;right:-10%;bottom:-32%;width:57%;aspect-ratio:1;border-radius:50%;background:#f6edff}.focus-copy{position:relative;z-index:1;max-width:59%}.focus img{position:absolute;right:1%;bottom:8%;width:43%;max-height:80%;object-fit:contain;pointer-events:none}.focus-label,.focus-check{display:inline-flex;align-items:center;gap:.55rem;font-weight:600}.focus-label{color:#51308b;font-size:clamp(.95rem,1.3vw,1.4rem)}.focus h2{margin:.6rem 0;font-size:clamp(2rem,4.05vw,4.6rem);line-height:1;font-weight:700;overflow-wrap:anywhere}.focus p{color:#584477;font-size:clamp(.9rem,1.25vw,1.3rem);font-weight:500}.focus-check{min-height:3.75rem;max-width:100%;margin-top:1.15rem;padding:.75rem 1.2rem;border:0;border-radius:1rem;background:var(--purple);color:#fff;font-size:clamp(1rem,1.45vw,1.5rem)}.focus-check:hover:not(:disabled){background:#4b2b8d}.checklist-heading h2{font-size:clamp(1.6rem,2.7vw,2.8rem)}progress{display:block;width:100%;height:.55rem;appearance:none;overflow:hidden;border:0;border-radius:1rem;background:#e8def7;margin:.75rem 0 1rem}progress::-webkit-progress-bar{background:#e8def7}progress::-webkit-progress-value{background:#8057cb;border-radius:1rem}progress::-moz-progress-bar{background:#8057cb;border-radius:1rem}.wall-list h3{display:flex;align-items:center;gap:.55rem;color:#59466f;margin:.8rem 0 .45rem;font-size:clamp(1rem,1.45vw,1.45rem)}.wall-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}.task-row{display:flex;align-items:center;gap:clamp(.45rem,1vw,.9rem);width:100%;min-height:clamp(3.5rem,4vw,4.6rem);padding:.45rem .8rem;border:1px solid var(--line);border-radius:.85rem;background:#fff;text-align:left}button.task-row:hover:not(:disabled){border-color:#b89be4;background:#faf6ff}.task-row.highlight{border:2px solid #a883df;background:#f6efff}.task-row.done{background:#fbfafc}.task-main{flex:1;min-width:0;display:grid;gap:.1rem}.task-main strong{font-size:clamp(1rem,1.5vw,1.5rem);font-weight:600;overflow-wrap:anywhere}.task-main small{font-size:clamp(.8rem,.95vw,1rem);font-weight:500;color:var(--muted)}.next-tag{color:#4e2c89;font-size:.85rem;font-weight:600;padding:.3rem .45rem;background:#e9dafa;border-radius:.45rem}.task-icon,.done-mark,.box-mark{display:grid;place-items:center;width:2rem;height:2rem;flex:none;border-radius:.55rem}.task-icon{background:#f1e9fe;color:#6840a8}.done-mark{color:#28664a;background:#e9f6ed}.box-mark{border:1.5px solid #b79edc;background:#fff}.error{margin-top:.85rem;color:#73293e}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:760px){.wall-body{grid-template-columns:1fr}.focus img{max-width:12.5rem}.profile{min-height:3.4rem}}@media(max-width:440px){.start{min-height:0;grid-template-columns:1fr}.wall-header time{max-width:11rem}.checklist-heading span{white-space:nowrap}.focus-check{padding-inline:.65rem}}@media(prefers-reduced-motion:no-preference){.focus img.wink{animation:wink .48s ease-out}@keyframes wink{38%{transform:translateY(-.45rem) rotate(4deg)}}}', Q2 = [
+const O4 = ':host{display:block;color:#261d3b;background:#f9f7fd;font-family:Avenir Next,system-ui,sans-serif;--line: #e6dff0;--muted: #625874;--purple: #6039ac}*,*:before,*:after{box-sizing:border-box}main{max-width:1600px;margin:auto;padding:clamp(1rem,3vw,3rem) clamp(1rem,4vw,4rem)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.035em}h1{margin-bottom:.9rem;font-size:clamp(2.25rem,4.1vw,4.6rem);font-weight:700;overflow-wrap:anywhere}h2,h3{font-weight:600}button{color:inherit;font:inherit;cursor:pointer}button:focus-visible,h2:focus-visible{outline:3px solid #8054ca;outline-offset:3px}button:disabled{cursor:default}svg{width:1.35rem;height:1.35rem;flex:none}.wall-header,.checklist-heading,.brand{display:flex;align-items:center;gap:.75rem}.wall-header,.checklist-heading{justify-content:space-between}.brand{font-size:clamp(1.1rem,1.65vw,1.6rem);font-weight:600}.brand img{width:2.65rem;height:2.65rem;padding:.2rem;background:#efe5ff;border-radius:.8rem}.wall-header time,.checklist-heading span{color:var(--muted);font-weight:500;font-size:clamp(.875rem,1.2vw,1.25rem);text-align:right}.wall-body,.start{margin-top:clamp(1.25rem,3vw,3rem);display:grid;gap:clamp(1.5rem,4vw,4rem)}.wall-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.start{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;min-height:24rem;padding:clamp(1.25rem,4vw,4rem);background:#ecddff;border-radius:2rem}.start img{width:min(100%,19rem);justify-self:center}.start p,.wall-list p{color:var(--muted);font-size:1rem;margin-top:.75rem}.profiles{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.profile{display:inline-flex;align-items:center;gap:.55rem;min-height:3.75rem;padding:.3rem .95rem .3rem .45rem;border-radius:1rem;border:1px solid var(--line);background:#fff;font-size:clamp(1rem,1.45vw,1.35rem);font-weight:600}.profile[aria-pressed=true]{background:#eee4ff;border-color:#cbb7ef;color:#482888}.avatar{display:grid;place-items:center;width:2.5rem;height:2.5rem;flex:none;border-radius:.75rem;background:#e7d8ff;color:#563097}.avatar.alternate{background:#ffe6ce;color:#80451e}.focus{position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow:hidden;padding:clamp(1.4rem,3vw,3.25rem);min-height:clamp(17.5rem,23vw,25rem);margin-top:1.2rem;background:#ecddff;border:1px solid #dfcef7;border-radius:clamp(1.4rem,2.7vw,2.5rem);box-shadow:0 .75rem 2.5rem #6a47ad12}.focus:before{content:"";position:absolute;z-index:-1;right:-10%;bottom:-32%;width:57%;aspect-ratio:1;border-radius:50%;background:#f6edff}.focus-copy{position:relative;z-index:1;max-width:59%}.focus img{position:absolute;right:1%;bottom:8%;width:43%;max-height:80%;object-fit:contain;pointer-events:none}.focus-label,.focus-check{display:inline-flex;align-items:center;gap:.55rem;font-weight:600}.focus-label{color:#51308b;font-size:clamp(.95rem,1.3vw,1.4rem)}.focus h2{margin:.6rem 0;font-size:clamp(2rem,4.05vw,4.6rem);line-height:1;font-weight:700;overflow-wrap:anywhere}.focus p{color:#584477;font-size:clamp(.9rem,1.25vw,1.3rem);font-weight:500}.focus-check{min-height:3.75rem;max-width:100%;margin-top:1.15rem;padding:.75rem 1.2rem;border:0;border-radius:1rem;background:var(--purple);color:#fff;font-size:clamp(1rem,1.45vw,1.5rem)}.focus-check:hover:not(:disabled){background:#4b2b8d}.checklist-heading h2{font-size:clamp(1.6rem,2.7vw,2.8rem)}progress{display:block;width:100%;height:.55rem;appearance:none;overflow:hidden;border:0;border-radius:1rem;background:#e8def7;margin:.75rem 0 1rem}progress::-webkit-progress-bar{background:#e8def7}progress::-webkit-progress-value{background:#8057cb;border-radius:1rem}progress::-moz-progress-bar{background:#8057cb;border-radius:1rem}.wall-list h3{display:flex;align-items:center;gap:.55rem;color:#59466f;margin:.8rem 0 .45rem;font-size:clamp(1rem,1.45vw,1.45rem)}.wall-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}.task-row{display:flex;align-items:center;gap:clamp(.45rem,1vw,.9rem);width:100%;min-height:clamp(3.5rem,4vw,4.6rem);padding:.45rem .8rem;border:1px solid var(--line);border-radius:.85rem;background:#fff;text-align:left}button.task-row:hover:not(:disabled){border-color:#b89be4;background:#faf6ff}.task-row.highlight{border:2px solid #a883df;background:#f6efff}.task-row.done{background:#fbfafc}.task-main{flex:1;min-width:0;display:grid;gap:.1rem}.task-main strong{font-size:clamp(1rem,1.5vw,1.5rem);font-weight:600;overflow-wrap:anywhere}.task-main small{font-size:clamp(.8rem,.95vw,1rem);font-weight:500;color:var(--muted)}.next-tag{color:#4e2c89;font-size:.85rem;font-weight:600;padding:.3rem .45rem;background:#e9dafa;border-radius:.45rem}.task-icon,.done-mark,.box-mark{display:grid;place-items:center;width:2rem;height:2rem;flex:none;border-radius:.55rem}.task-icon{background:#f1e9fe;color:#6840a8}.done-mark{color:#28664a;background:#e9f6ed}.box-mark{border:1.5px solid #b79edc;background:#fff}.error{margin-top:.85rem;color:#73293e}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(min-width:761px)and (max-height:700px){main{padding-block:.75rem}.wall-body{margin-top:.75rem}progress{margin-block:.5rem}.wall-list h3{margin-block:.5rem .25rem}}@media(max-width:760px){.wall-body{grid-template-columns:1fr}.focus img{max-width:12.5rem}.profile{min-height:3.4rem}}@media(max-width:440px){.start{min-height:0;grid-template-columns:1fr}.wall-header time{max-width:11rem}.checklist-heading span{white-space:nowrap}.focus-check{padding-inline:.65rem}}@media(prefers-reduced-motion:no-preference){.focus img.wink{animation:wink .48s ease-out}@keyframes wink{38%{transform:translateY(-.45rem) rotate(4deg)}}}', Q2 = [
   { id: "morning", label: "Morning", icon: "lucide:sun" },
   { id: "afternoon", label: "Afternoon", icon: "fa:cloud-sun" },
   { id: "evening", label: "Evening", icon: "lucide:moon" }
@@ -5852,9 +5852,9 @@ const X = class X extends x {
     </li>`;
   }
   render() {
-    const l = this.hass?.states ?? {}, c = l["sensor.nestquest_household_quests_due_today"], e = J2(c) ? c.attributes : void 0, s = e?.brain_buddy_roster ?? [], i = s.find((f) => f.child_id === this.selectedId), n = i && l[`sensor.nestquest_${i.slug}_quests_due_today`], o = i && (n?.attributes?.child_id === i.child_id ? n : Object.values(l).find((f) => f.attributes?.child_id === i.child_id && Array.isArray(f.attributes?.instances))), t = J2(o), d = (t ? o.attributes?.instances ?? [] : []).slice().sort((f, u) => (f.due_time ?? "99:99").localeCompare(u.due_time ?? "99:99") || f.id - u.id), z = Q2.find((f) => f.id === e?.brain_buddy_window), m = t ? o.attributes?.brain_buddy_next_id : null, p = z && d.find((f) => f.window === z.id && !this.isDone(f) && (f.id === m || m === this.reactionId && m !== null)), h = d.filter((f) => this.isDone(f)).length;
+    const l = this.hass?.states ?? {}, c = l["sensor.nestquest_household_quests_due_today"], e = J2(c) ? c.attributes : void 0, s = e?.brain_buddy_roster ?? [], i = s.find((f) => f.child_id === this.selectedId), n = i && l[`sensor.nestquest_${i.slug}_quests_due_today`], o = i && (n?.attributes?.child_id === i.child_id ? n : Object.values(l).find((f) => f.attributes?.child_id === i.child_id && Array.isArray(f.attributes?.instances))), t = J2(o), d = (t ? o.attributes?.instances ?? [] : []).slice().sort((f, u) => (f.due_time ?? "99:99").localeCompare(u.due_time ?? "99:99") || f.id - u.id), h = Q2.find((f) => f.id === e?.brain_buddy_window), m = t ? o.attributes?.brain_buddy_next_id : null, p = h && d.find((f) => f.window === h.id && !this.isDone(f) && (f.id === m || m === this.reactionId && m !== null)), z = d.filter((f) => this.isDone(f)).length;
     let k = p?.title;
-    return k || (t ? d.length ? h === d.length ? k = "All done for today!" : z && d.some((f) => f.window === z.id) ? k = `${z.label} routine done` : k = "No task up next" : k = o.attributes?.present === !1 ? "No tasks while you’re away" : "Nothing scheduled today" : k = "Checklist unavailable"), r`<main @pointerdown=${this.resetIdleTimer} @keydown=${this.resetIdleTimer}>
+    return k || (t ? d.length ? z === d.length ? k = "All done for today!" : h && d.some((f) => f.window === h.id) ? k = `${h.label} routine done` : k = "No task up next" : k = o.attributes?.present === !1 ? "No tasks while you’re away" : "Nothing scheduled today" : k = "Checklist unavailable"), r`<main @pointerdown=${this.resetIdleTimer} @keydown=${this.resetIdleTimer}>
       <header class="wall-header">
         <div class="brand"><img src=${t2} alt="">Brain Buddy</div>
         <time datetime=${this.now.toISOString()}>${G4(this.now, e?.timezone)}</time>
@@ -5869,7 +5869,7 @@ const X = class X extends x {
               ${p ? r`<span class="focus-label">${j4}Next up</span>` : M}
               <h2 tabindex="-1" aria-live="polite">${k}</h2>
               ${p ? r`
-                <p>${z?.label}${p.due_time ? ` · ${l1(p.due_time)}` : ""}</p>
+                <p>${h?.label}${p.due_time ? ` · ${l1(p.due_time)}` : ""}</p>
                 <button type="button" class="focus-check" ?disabled=${this.pendingId !== null}
                   @click=${() => {
       this.complete(i, p, !0);
@@ -5883,10 +5883,10 @@ const X = class X extends x {
         </div>
         <section class="wall-list" aria-label="Today's checklist">
           <div class="checklist-heading"><h2>Today’s checklist</h2>
-            ${t ? r`<span>${h} of ${d.length} done</span>` : M}
+            ${t ? r`<span>${z} of ${d.length} done</span>` : M}
           </div>
-          ${t ? r`<progress value=${h} max=${d.length || 1}
-            aria-label=${`${h} of ${d.length} tasks done`}></progress>
+          ${t ? r`<progress value=${z} max=${d.length || 1}
+            aria-label=${`${z} of ${d.length} tasks done`}></progress>
             ${Q2.map((f) => {
       const u = d.filter((y) => y.window === f.id);
       return u.length ? r`<section>
@@ -5913,8 +5913,8 @@ X.properties = {
   error: { state: !0 },
   now: { state: !0 }
 }, X.styles = w(O4);
-let z2 = X;
-customElements.define("brain-buddy-card", z2);
+let h2 = X;
+customElements.define("brain-buddy-card", h2);
 Y({ type: "brain-buddy-card", name: "Brain Buddy", description: "Daily routine checklists for participating children." });
 function m1(a) {
   return typeof a == "string" ? a.trim() : "";

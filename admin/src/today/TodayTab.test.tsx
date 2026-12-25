@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import TodayTab, { PERMISSION_NOTE } from "./TodayTab";
 import type { AdminSnapshot, SnapshotInstance } from "../api/snapshot";
 import { TransitionsProvider } from "../api/useTransitions";
@@ -119,6 +119,8 @@ describe("TodayTab", () => {
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
@@ -134,6 +136,71 @@ describe("TodayTab", () => {
     expect(screen.getByRole("heading", { name: "Today" })).toBeTruthy();
     expect(screen.getByText("Wednesday, September 23")).toBeTruthy();
     expect(screen.getByText("Cycle day 5 of 14")).toBeTruthy();
+  });
+
+  it("orders open tasks by routine, due time (untimed last), then instance id", async () => {
+    const instances = [
+      instance({ id: 4, title: "Brush teeth", window: "evening", due_time: "19:30" }),
+      instance({ id: 5, title: "Breakfast" }),
+      instance({ id: 8, title: "Water bottle", due_time: "07:50" }),
+      instance({ id: 7, title: "Pack lunch", due_time: "07:50" }),
+      instance({ id: 11, title: "Brush teeth", due_time: "07:30", overdue: true }),
+      instance({ id: 2, title: "Backpack", window: "afternoon" }),
+    ];
+    fetchMock.mockResolvedValue(jsonResponse({
+      ...SNAPSHOT, children: [{ ...SNAPSHOT.children[0], instances }],
+    }));
+    render(<TodayTab />);
+    const list = await screen.findByRole("list", { name: "To do" });
+    expect(within(list).getAllByRole("listitem").map((row) => row.dataset.testid))
+      .toEqual(["task-11", "task-7", "task-8", "task-5", "task-2", "task-4"]);
+  });
+
+  it.each([
+    ["2026-09-23T15:59:59Z", "afternoon", "2026-09-23", "Homework"],
+    ["2026-09-23T20:59:59Z", "evening", "2026-09-23", "Read"],
+    ["2026-09-24T03:59:59Z", "morning", "2026-09-24", "Get dressed"],
+  ] as const)("refreshes at the household minute boundary after %s without a transition", async (
+    before, window, date, title,
+  ) => {
+    // New York household, Los Angeles browser. Only the API decides what's next.
+    vi.useFakeTimers({ now: new Date(before) });
+    fetchMock.mockResolvedValueOnce(jsonResponse({ effective_timezone: "America/New_York" }))
+      .mockResolvedValueOnce(jsonResponse(SNAPSHOT))
+      .mockResolvedValueOnce(jsonResponse({
+        ...SNAPSHOT, today_iso: date, current_window: window,
+        children: [SNAPSHOT.children[0], {
+          ...SNAPSHOT.children[1], completed_today: 0, next_instance_id: 25,
+          instances: [instance({ id: 25, child_id: 2, title, window })],
+        }],
+      }));
+    await act(async () => { render(<AppTimezoneProvider><TodayTab /></AppTimezoneProvider>); });
+    fireEvent.click(screen.getByRole("button", { name: "Maeve" }));
+    expect(screen.getByText("4 of 4 done")).toBeTruthy();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    expect(screen.getByText("Maeve’s checklist")).toBeTruthy();
+    expect(screen.getByText("0 of 4 done")).toBeTruthy();
+    expect(screen.getByText(`Next up · ${title}`)).toBeTruthy();
+    if (date !== SNAPSHOT.today_iso) expect(screen.getByText("Thursday, September 24")).toBeTruthy();
+  });
+
+  it("pauses minute refreshes while hidden and catches up on return", async () => {
+    vi.useFakeTimers();
+    const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+    fetchMock.mockImplementation(async () => jsonResponse(SNAPSHOT));
+    await act(async () => { render(<TodayTab />); });
+    hidden.mockReturnValue(true);
+    fireEvent(document, new Event("visibilitychange"));
+    await act(async () => { await vi.advanceTimersByTimeAsync(120_000); });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    hidden.mockReturnValue(false);
+    await act(async () => { fireEvent(document, new Event("visibilitychange")); });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    cleanup();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it("stat row shows done, remaining and overdue totals", async () => {

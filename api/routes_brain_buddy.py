@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, Field, StringConstraints
 
 from api import host_zone
-from api.auth import require_admin_jwt
+from api.auth import require_admin
 from api.brain_buddy_review import TOKEN_PREFIX
 from api.nestquest_core import (
     core_brain_buddy,
@@ -24,7 +24,7 @@ from api.transitions import publish_quest_completed
 
 admin_router = APIRouter(
     prefix="/api/v1/admin/brain-buddy",
-    dependencies=[Depends(require_admin_jwt)],
+    dependencies=[Depends(require_admin)],
 )
 child_router = APIRouter(prefix="/api/v1/brain-buddy")
 
